@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0153">0.15.3</a></li>
 <li><a href="#0152">0.15.2</a></li>
 <li><a href="#0151">0.15.1</a></li>
 <li><a href="#0150">0.15.0</a></li>
@@ -288,6 +289,13 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0153">0.15.3<a class="anchor" href="#0153" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.29.0 SVG 지원에 맞춤(그림 점검): <code>.svg</code>/<code>.svgz</code> 를 더 이상 "LaTeX이 못 받는 형식"으로만 보지 않는다. 변환본(<code>이름-svg.pdf</code>·<code>.png</code>)이 원본보다 새것이면 <code>준비됨</code>, 없지만 변환 도구(inkscape·rsvg-convert·ImageMagick)가 있으면 <code>△ 컴파일 때 PDF로 변환됨(도구)</code>(준비된 것으로 센다), 도구가 없으면 <code>✗ SVG 변환 도구 없음 — …</code>. 도구 찾는 자리는 ndhmd4tex 와 같게(PATH, Homebrew, Inkscape.app, Windows Program Files). 변환 자체는 앱이 하지 않는다.</li>
+<li>ndhmd4tex 0.28.0 의 <code>\$</code>(리터럴 달러)에 맞춤: 인라인 수식 규칙을 <code>\$</code> 는 수식이 아니고 수식 안의 <code>\$</code> 는 닫는 <code>$</code> 가 아니게 고쳤다. 편집창은 <code>\$5</code>를 수식색으로 칠하지 않고, <code>$a\$b$</code> 는 한 수식으로 칠하며, 수식 미리보기·참조 판별도 같은 규칙을 쓴다.</li>
+<li>시험(샌드박스): 가짜 rsvg-convert 로 ndhmd4tex 0.29.0 이 <code>fig-svg.pdf</code> 를 옆에 만들고 <code>\includegraphics{fig-svg.pdf}</code> 를 내는 것, 그림 점검 분류(변환본 있음/도구만 있음/도구 없음), <code>\$</code> 칠하기. 실제 inkscape 와 macOS·Windows 의 도구 탐색은 확인하지 못함.</li>
+<li>알아 둘 것(코드 변경 없음): 0.28.0 의 블록 각주(<code>[^id]:</code> 뒤에 들여쓴 여러 문단·환경)는 서랍·참조 이동·점검이 정의 줄(<code>[^id]:</code>)만 보므로 문제없이 동작한다. 다만 편집창은 들여쓴 이어지는 줄을 각주 글로 칠하지 않는다.</li>
+</ul>
 <h2 id="0152">0.15.2<a class="anchor" href="#0152" aria-label="링크">#</a></h2>
 <ul>
 <li>ndhmd4tex 0.27.0 인라인 규칙에 맞춤: 편집창이 <code>_산세_</code> · <code>__산세 굵게__</code> 를 옅은 바탕색(굵게는 굵은 글씨 추가)으로 칠한다. 변환기와 같은 경계 규칙(여는 <code>_</code> 앞이 단어 글자가 아닐 때, 닫는 <code>_</code> 뒤가 ASCII 영숫자·<code>_</code> 가 아닐 때)이라 <code>snake_case</code>·<code>한글_변수_이름</code>은 칠하지 않는다. 링크·맨 주소 안의 <code>_</code> 도 건너뛴다(변환기가 주소를 먼저 보호하므로). 파이프 표 미리보기도 같은 규칙으로 산세 글꼴을 흉내 낸다.</li>
