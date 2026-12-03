@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd2html-0100">ndhmd2html 0.10.0</a></li>
 <li><a href="#ndhmd4tex-0290">ndhmd4tex 0.29.0</a></li>
 <li><a href="#ndhmd2html-090">ndhmd2html 0.9.0</a></li>
 <li><a href="#ndhmd4tex-0281--ndhmd2html-081">ndhmd4tex 0.28.1 / ndhmd2html 0.8.1</a></li>
@@ -204,6 +205,13 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd2html-0100">ndhmd2html 0.10.0<a class="anchor" href="#ndhmd2html-0100" aria-label="링크">#</a></h2>
+<ul>
+<li><code>--pdf</code>: LaTeX 없이 HTML 을 거쳐 바로 PDF 를 만든다(Chrome/Edge/Chromium 을 PATH 와 흔한 설치 위치에서 찾고, 파이썬 <code>playwright</code> 가 있으면 먼저 쓴다). <code>--paper</code>, <code>--margin</code>, <code>--keep-html</code>. 제목이 있으면 표제를 넣고, 쪽번호는 아래 가운데에 넣는다. 스타일은 HTML 변환과 같은 <code>&lt;이름&gt;_simple.css</code>(사용자 정의 환경·span 의 모양)와 한 번 만들어 두고 덮어쓰지 않는 <code>&lt;이름&gt;_print.css</code>(글꼴·쪽 나눔·<code>@page</code>)를 읽고, 그 뒤에 <code>--css</code> 를 얹는다. 각주는 문서 끝에 모이고 목차에 쪽번호는 없다(브라우저 인쇄의 한계). 가이드 1.7 절.</li>
+<li><code>--unknown-macros span|literal|drop</code>: 모르는 LaTeX 매크로를 <code>&lt;span class="tex-이름"&gt;</code>(기본)·글자 그대로·생략 중에서 고른다. <code>--pdf</code> 에서는 기본 literal.</li>
+<li><code>--pdf</code> 에서 <code>\newpage</code> <code>\clearpage</code> <code>\pagebreak</code> 는 쪽 나눔, <code>\vspace</code> <code>\hspace</code> <code>\smallskip</code> <code>\medskip</code> <code>\bigskip</code> 는 실제 간격이 된다.</li>
+<li>한 줄짜리 <code>\section{…}</code> 류(<code>chapter</code>~<code>subparagraph</code>, <code>*</code> 포함)를 모든 출력에서 mapping 의 <code>headings</code> 대로 헤딩으로 읽는다.</li>
+</ul>
 <h2 id="ndhmd4tex-0290">ndhmd4tex 0.29.0<a class="anchor" href="#ndhmd4tex-0290" aria-label="링크">#</a></h2>
 <ul>
 <li>SVG(<code>.svg</code>, <code>.svgz</code>) 그림을 외부 도구로 PDF로 바꿔 넣는다. <code>svg_tools</code>(기본 inkscape, rsvg-convert, magick)의 순서대로 PATH와 흔한 설치 위치(맥 <code>/Applications/Inkscape.app/…</code>, Homebrew, snap, 윈도 <code>Program Files*</code>)에서 찾아 시도한다. 결과는 원본 옆의 <code>그림-svg.pdf</code>(magick 은 래스터라 300 dpi <code>그림-svg.png</code>)이고 <code>.tex</code>에는 그 이름이 들어간다. 원본은 보관하고, 변환본이 더 새로우면 다시 만들지 않는다. 모두 실패하면 시도한 도구를 알리고 이전처럼 그림을 넘긴다. <code>svg: off</code>(YAML <code>off</code>/<code>no</code> 포함)로 끈다. wmf·<code>.ai</code>·<code>.psd</code>는 다루지 않는다. 가이드 형식 변환 절.</li>

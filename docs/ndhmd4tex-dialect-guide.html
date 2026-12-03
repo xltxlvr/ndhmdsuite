@@ -41,6 +41,7 @@
 <li><a href="#id-15---syncinfo-pdf에서-원본-md로-역방향-검색">1.5. --syncinfo — PDF에서 원본 md로 역방향 검색</a></li>
 <li><a href="#id-151---preview-at-고친-자리만-약식으로-조판하기-0262">1.5.1. --preview-at — 고친 자리만 약식으로 조판하기 (0.26.2)</a></li>
 <li><a href="#id-16---latexmk-ksruncltex-대신-표준-도구로-컴파일하기">1.6. --latexmk — ksruncltex 대신 표준 도구로 컴파일하기</a></li>
+<li><a href="#id-17-ndhmd2html---pdf-latex-없이-바로-pdf로">1.7. ndhmd2html --pdf — LaTeX 없이 바로 PDF로</a></li>
 </ul></details></li>
 <li><details><summary><a href="#id-2-front-matter">2. Front matter</a></summary><ul>
 <li><a href="#id-21-yaml-값에-백슬래시를-쓸-때">2.1. YAML 값에 백슬래시를 쓸 때</a></li>
@@ -478,6 +479,18 @@ latexmkoption: "-xelatex -synctex=1"</code></pre>
 <p>이 절의 <code>-synctex=1</code> 예시들은 <strong><code>--syncinfo</code> 없이 SyncTeX만 켜고 싶을 때</strong> 여전히 유효하다. <code>--syncinfo</code>를 함께 쓴다면 이렇게 직접 안 넣어도 된다 — 1.5절에서 설명하듯 자동으로 붙는다(이미 넣어 뒀다면 그 값을 그대로 쓴다).</p>
 <p><code>compileoption:</code>이 있으면(값이 빈 문자열이어도 <strong>키가 존재하기만 하면</strong>) 이 자동 전환은 일어나지 않는다 — 그 원고는 여전히 <code>ksruncltex</code>를 쓴다는 뜻으로 해석한다. 둘 다 없는 원고는 당연히 지금까지처럼 <code>ksruncltex</code> 그대로다. <code>--latexmk</code>를 명시적으로 쳤을 때(값을 주든 안 주든)의 동작은 이 자동 전환과 무관하게 위에서 설명한 그대로다.</p>
 <hr />
+<h3 id="id-17-ndhmd2html---pdf-latex-없이-바로-pdf로">1.7. <code>ndhmd2html --pdf</code> — LaTeX 없이 바로 PDF로<a class="anchor" href="#id-17-ndhmd2html---pdf-latex-없이-바로-pdf로" aria-label="링크">#</a></h3>
+<p>LaTeX의 섬세한 조판이 필요 없는 가벼운 문서는 ndhmd2html이 HTML을 거쳐 PDF까지 만들 수 있다. Chrome, Edge, Chromium 중 하나가 있으면 된다(PATH와 윈도·맥의 흔한 설치 위치에서 찾는다. 파이썬 <code>playwright</code>가 깔려 있으면 그것을 먼저 쓴다).</p>
+<pre><code class="language-bash">python3 ndhmd2html.py 글.md --pdf              # 글.pdf
+python3 ndhmd2html.py 글.md --pdf --paper A5 --margin "18mm 16mm" --toc</code></pre>
+<ul>
+<li><strong>매크로</strong>: 모르는 LaTeX 매크로는 HTML의 <code>&lt;span class="tex-이름"&gt;</code>이 아니라 <strong>글자 그대로</strong> (<code>\foo{인자}</code>) 찍는다. 이 동작만 따로 <code>--unknown-macros literal|span|drop</code>으로 고를 수 있다. <code>\textbf</code> <code>\emph</code> <code>\texttt</code> 같은 흔한 것과 <code>\section</code> 류(한 줄짜리 문단)는 옮기고, <code>\newpage</code> <code>\clearpage</code>는 쪽 나눔, <code>\vspace</code> <code>\hspace</code> <code>\smallskip</code> <code>\medskip</code> <code>\bigskip</code>는 실제 간격이 된다(<code>\vspace{1\baselineskip}</code>도 된다).</li>
+<li><strong>수식</strong>은 MathJax가 그린다. 인터넷이 없으면 <code>--mathjax file:///…/tex-mml-chtml.js</code>로 내려받은 사본을 지정한다.</li>
+<li><strong>표</strong>는 마크다운 표·grid 표와 raw <code>tabular</code>/<code>tblr</code>(ndhmd2html 0.9.0 이후)를 옮긴다.</li>
+<li><strong>한계</strong>: 브라우저가 인쇄하므로 각주는 쪽 아래가 아니라 문서 끝에 모이고, 목차에 쪽번호는 없다. 쪽번호는 아래 가운데에 들어간다. 이런 것이 중요한 문서는 <code>ndhmd4tex</code>로 LaTeX을 거친다.</li>
+<li><strong>스타일</strong>: HTML 변환과 같은 <code>글_simple.css</code>를 쓴다. 사용자 정의 환경(<code>:::{inyongmun}</code> → <code>.inyongmun</code>)이나 <code>span</code> 클래스의 모양은 그 파일에서 고치면 HTML과 PDF에 함께 적용된다(새 class는 빈 규칙으로 덧붙는다). PDF 전용 기본값(글꼴, 쪽 나눔 규칙, <code>@page</code>)은 <code>글_print.css</code>에 한 번 만들어 두고 덮어쓰지 않으니 거기서 고친다. 읽는 순서는 <code>_simple.css</code> → <code>_print.css</code> → <code>--css 파일</code>이다. <code>--paper</code>/<code>--margin</code>을 주면 그 값이 <code>@page</code>보다 앞선다.</li>
+<li>중간 HTML(<code>글.pdf-tmp.html</code>)만 지운다. <code>--keep-html</code>이면 남긴다.</li>
+</ul>
 <h2 id="id-2-front-matter">2. Front matter<a class="anchor" href="#id-2-front-matter" aria-label="링크">#</a></h2>
 <p>파일 맨 앞에 <code>---</code>로 감싼 YAML 블록을 쓴다.</p>
 <pre><code class="language-markdown">---

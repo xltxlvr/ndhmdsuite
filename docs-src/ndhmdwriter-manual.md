@@ -1,6 +1,6 @@
 ---
 title: ndhmdWriter 사용자 설명서 (참조편) — 초고
-author: ndhmdWriter 0.15.3 기준
+author: ndhmdWriter 0.15.4 기준
 toplevel: chapter
 setup: [articlelike.nmd,defaultnoto.nmd]
 classoption+: chapter
@@ -1435,6 +1435,7 @@ ndhmd4tex 0.22부터 원고에 ` ```external tool=도구이름, caption=…, lab
 `컴파일` 메뉴의 `책을 HTML로 변환`(책 루트, 포함을 모두 펼침)과 `이 파일만 HTML로 변환`(지금 연 파일)이 ndhmd2html을 한 번 돌린다. LaTeX 단계가 없어 PDF 컴파일보다 빠르다.
 
 - **옵션 창.** 변환 전에 작은 창이 떠서 ndhmd2html의 옵션 줄(기본 `--toc --title-block`)을 고치게 한다. `--toc`·`--title-block`·`--xhtml`(EPUB용)·`--no-number-sections`·`--keep-raw`·`--css URL`·`--no-mathjax` 등이 있고, `옵션 도움말 (--help)`로 전체를 볼 수 있다. 공백이 든 값은 따옴표로 묶는다. 파일 인자는 절대 경로나 원고 폴더 기준 경로로 적는다.
+- **`--pdf`로 TeX 없이 PDF**(ndhmd2html 0.10.0, 0.15.4). 옵션에 `--pdf`(필요하면 `--paper A5`, `--margin "20mm"`)를 적으면 HTML을 거쳐 헤드리스 Chrome/Edge/Chromium(또는 playwright)으로 PDF를 만든다. 앱은 이때 결과 파일을 `.html`이 아니라 `.pdf`로 보고, 끝나면 시스템 PDF 뷰어로 연다(상태줄 `HTML 거친 PDF 변환 완료`). **주의:** `-o`를 주지 않으면 PDF 이름이 `<원고>.pdf`라서, TeX 컴파일이 만든 같은 이름의 PDF를 덮어쓴다. 둘 다 두려면 `-o 이름-web.pdf`를 같이 적는다. 쪽·간격 매크로는 옮기지만 TeX 조판과 모양이 같지는 않다(수식은 MathJax 로딩이 안 되면 글자 그대로 나온다).
 - **저장·확인 생략.** `이 옵션을 기본값으로 저장`(기본 켜짐)을 두면 다음 창에 그 옵션이 채워진다. `다음부터 이 창을 띄우지 않기`를 켜면 저장된 옵션으로 곧바로 변환한다. 창은 `컴파일 ▸ HTML 변환 옵션…`에서 언제든 다시 볼 수 있다.
 - **문헌 목록(`--bibharvest`).** front matter에 `bibliography:`가 있고 `.bbl`이 biber 형식이면, ndhmd2html은 `bbl2bibitem.lua`가 만든 `<이름>-thebib.tex`를 읽어 목록을 만든다. 이 파일이 없거나 `.bbl`보다 오래되면 변환 경고에 그 사실이 나오는데, 앱은 변환이 끝난 뒤 `문헌 목록 준비` 창으로 **`--bibharvest`를 주고 다시 변환할지** 묻는다(`준비하고 다시 변환`/`그대로 두기`). 이는 texlua로 스크립트를 돌리며 이전 컴파일이 만든 `<이름>.tex`가 있어야 한다. 옵션 칸에 `--bibharvest`를 직접 적어 두면 묻지 않는다. 환경설정의 `HTML 변환 때마다 biber 문헌 목록을 새로 준비`를 켜면 늘 주지만 변환마다 다시 만들므로 느릴 수 있다. 시험은 가짜 ndhmd2html로 묻기·다시 변환·직접 적은 경우·환경설정 동작만 했고, 실제 `bbl2bibitem.lua` 실행은 확인하지 못했다.
 - **결과.** 출력은 원고 옆의 `이름.html`(`--xhtml`이면 `.xhtml`, `-o`가 있으면 그것)과 `이름_simple.css`이다. 이미 있는 CSS는 덮어쓰지 않는다. 변환 뒤 `변환 뒤 브라우저로 열기`(기본 켜짐)로 기본 브라우저에 연다. `변환한 HTML 열기`로 마지막 결과를 다시 열 수 있다. 앱 안에는 HTML 미리보기가 없다 — 브라우저가 실제 독자가 볼 모습과 같고, MathJax도 브라우저가 처리한다.

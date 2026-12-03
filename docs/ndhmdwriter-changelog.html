@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0154">0.15.4</a></li>
 <li><a href="#0153">0.15.3</a></li>
 <li><a href="#0152">0.15.2</a></li>
 <li><a href="#0151">0.15.1</a></li>
@@ -289,6 +290,12 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0154">0.15.4<a class="anchor" href="#0154" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd2html 0.10.0 의 <code>--pdf</code>(HTML → 헤드리스 브라우저 → PDF) 대응: HTML 변환 옵션에 <code>--pdf</code> 를 적으면 결과 파일을 <code>.pdf</code>(<code>-o</code> 가 있으면 그 경로)로 보고, 성공하면 PDF 를 열며 상태줄·실패 창도 PDF 로 표시한다. 이전에는 없는 <code>.html</code> 을 찾다가 "출력이 없습니다"로 실패한 것으로 보였을 것이다. 전용 메뉴·대화상자는 만들지 않았다.</li>
+<li>시험(샌드박스): ndhmd2html 0.10.0 + ndhmd4tex 0.29.0 + playwright 로 <code>--pdf</code> 변환이 성공하고 <code>main.pdf</code> 가 만들어지며 앱이 그것을 결과로 잡아 여는 것까지. 이 샌드박스는 MathJax 를 받지 못해 수식은 글자 그대로이고(20초 대기 뒤 경고), macOS·Windows 의 브라우저 탐색은 확인하지 못함.</li>
+<li>알아 둘 것: <code>-o</code> 없이 <code>--pdf</code> 를 쓰면 <code>&lt;원고&gt;.pdf</code> 가 TeX 컴파일 결과 PDF 와 같은 이름이라 덮어쓴다.</li>
+</ul>
 <h2 id="0153">0.15.3<a class="anchor" href="#0153" aria-label="링크">#</a></h2>
 <ul>
 <li>ndhmd4tex 0.29.0 SVG 지원에 맞춤(그림 점검): <code>.svg</code>/<code>.svgz</code> 를 더 이상 "LaTeX이 못 받는 형식"으로만 보지 않는다. 변환본(<code>이름-svg.pdf</code>·<code>.png</code>)이 원본보다 새것이면 <code>준비됨</code>, 없지만 변환 도구(inkscape·rsvg-convert·ImageMagick)가 있으면 <code>△ 컴파일 때 PDF로 변환됨(도구)</code>(준비된 것으로 센다), 도구가 없으면 <code>✗ SVG 변환 도구 없음 — …</code>. 도구 찾는 자리는 ndhmd4tex 와 같게(PATH, Homebrew, Inkscape.app, Windows Program Files). 변환 자체는 앱이 하지 않는다.</li>
