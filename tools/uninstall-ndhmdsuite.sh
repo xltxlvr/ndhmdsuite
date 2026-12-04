@@ -38,7 +38,7 @@ rm_path "$HOME/Library/ndhmd4tex"
 
 # 변환 도구
 rm_path sudo /usr/local/bin/ndhmd4tex /usr/local/bin/ndhmd2html /usr/local/bin/ndhmdsync \
-             /usr/local/bin/_internal /usr/local/bin/ndhmd-default.nmd
+             /usr/local/bin/ndhmd2typst /usr/local/bin/_internal /usr/local/bin/ndhmd-default.nmd
 
 # ksruncltex
 rm_path "$HOME/Library/TeXShop/Engines/ksRunCluttex.engine"
