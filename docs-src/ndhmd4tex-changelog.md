@@ -1,5 +1,9 @@
 # ndhmd4tex 변경 이력
 
+## ndhmd2typst 0.1.3
+
+- 시제품 ndhmd2typst.py, ndhmd.typ 새로 도입. Python에서 `typst`가 필요하다. 
+
 ## ndhmd2html 0.10.0
 
 - `--pdf`: LaTeX 없이 HTML 을 거쳐 바로 PDF 를 만든다(Chrome/Edge/Chromium 을 PATH 와 흔한 설치 위치에서 찾고, 파이썬 `playwright` 가 있으면 먼저 쓴다). `--paper`, `--margin`, `--keep-html`. 제목이 있으면 표제를 넣고, 쪽번호는 아래 가운데에 넣는다. 스타일은 HTML 변환과 같은 `<이름>_simple.css`(사용자 정의 환경·span 의 모양)와 한 번 만들어 두고 덮어쓰지 않는 `<이름>_print.css`(글꼴·쪽 나눔·`@page`)를 읽고, 그 뒤에 `--css` 를 얹는다. 각주는 문서 끝에 모이고 목차에 쪽번호는 없다(브라우저 인쇄의 한계). 가이드 1.7 절.

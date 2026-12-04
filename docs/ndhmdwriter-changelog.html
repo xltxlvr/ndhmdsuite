@@ -29,6 +29,9 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0160">0.16.0</a></li>
+<li><a href="#0156">0.15.6</a></li>
+<li><a href="#0155">0.15.5</a></li>
 <li><a href="#0154">0.15.4</a></li>
 <li><a href="#0153">0.15.3</a></li>
 <li><a href="#0152">0.15.2</a></li>
@@ -290,6 +293,25 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0160">0.16.0<a class="anchor" href="#0160" aria-label="링크">#</a></h2>
+<ul>
+<li><strong>사용자 한자 사전</strong>(<code>hanja_core.py</code> 0.4.0 필요): libhangul 에 없는 고유명사 등을 등록해 F9 후보에 쓴다. <code>도구 ▶ 사용자 한자 사전…</code>(편집창 우클릭 메뉴에도)에서 등록·수정·삭제·전체 삭제(확인 한 번, 기본 <code>아니오</code>)·검색·다시 읽기. 항목은 사전 DB·최근 기록과 따로 <code>hanja_custom.json</code>(<code>{hangul, hanja, memo}</code>, 같은 읽기에 여러 개 가능)에 저장하고 바로 F9 에 반영된다. 사전 DB 를 다시 만들어도 남는다.</li>
+<li><strong>후보 순서</strong>: 같은 읽기에서 사용자 사전이 libhangul 보다 먼저(<code>최근 입력한 한자 우선</code>이 켜져 있어도), 사용자 항목끼리는 등록 순서. 후보 창 뜻풀이 자리에 <code>사용자 사전 — 메모</code>. 낱말 앞에서부터 가장 긴 접두를 먼저 찾는 F9 의 기존 규칙은 그대로다. 한자 → 음(거꾸로) 조회도 사용자 사전을 먼저 본다.</li>
+<li><strong>등록·수정 창의 한자 칸에서 F9(<code>Ctrl+\</code>)</strong>: 커서 앞의 한글을 편집창과 같은 후보(사용자 사전 → libhangul)로 바꾼다. 한자 칸이 비어 있는 채로 처음 들어가면 한글 칸의 글을 옮겨 주므로 <code>홍</code> F9→洪, <code>길</code> F9→吉, <code>동</code> F9→童 으로 <code>洪吉童</code> 을 조합할 수 있다. 사전 DB 가 아직 없으면 만든 뒤 F9 를 다시 누르라고 안내한다.</li>
+<li>파일 쓰기는 임시 파일 후 교체, 다른 곳에서 바뀐 파일은 조회·변경 전에 다시 읽으며, 깨진 파일은 덮어쓰기 전에 <code>.broken</code> 으로 남긴다. 옛 <code>hanja_core.py</code> 면 F9 는 그대로 되고 이 사전만 빠진다. 영어 UI 문구 등록.</li>
+<li>시험(샌드박스): libhangul 사전 DB 를 실제로 만들어 후보 순서(사전과 같은 한자도 사용자 것이 앞, recent_first 에서도), 접두 규칙(<code>안녕 홍길동</code>·<code>홍길동입니다</code>), 역조회, 중복·잘못된 입력 거부, 수정·삭제·전체 삭제, 외부 수정 반영, 깨진 파일 보존. Writer 에서 등록 창 한자 칸 F9 로 <code>洪吉童</code> 조합, 창의 등록·수정·삭제·전체 삭제·검색, 편집창 F9 에 사용자 항목이 먼저 나오는 것, 영어 UI 에 한글 잔존 없음. 못 한 것: 실제 키보드·한글 입력기(조합 중 F9, macOS 의 <code>fn+F9</code>)로 후보 창이 키를 받는 것(샌드박스는 키보드 잡기를 지원하지 않아 키 이벤트를 직접 보냄), 어두운 테마에서의 모양.</li>
+</ul>
+<h2 id="0156">0.15.6<a class="anchor" href="#0156" aria-label="링크">#</a></h2>
+<ul>
+<li>서랍 <code>컴파일 참고</code> 구역에 Typst <code>.typ</code> 를 보인다. 작업공간 최상위의 <code>.typ</code> 중 사람이 고치는 것(<code>&lt;원고&gt;-typst_style.typ</code> 꾸밈 파일, 직접 둔 공용 스타일)만 나오고, ndhmd2typst 가 매번 새로 쓰는 <code>ndhmd.typ</code> 와 같은 이름의 원고가 있는 <code>&lt;원고&gt;-typst.typ</code> 는 <code>.tex</code> 산출물처럼 숨긴다(<code>Workspace.is_typst_product</code>). 클릭하면 훑어보고, 우클릭은 <code>.sty</code> 와 같다(시스템 편집기로 열기·파일명 복사·탐색기에서 보기; 삭제 없음). 훑어보기의 텍스트 목록에 <code>.typ</code> 를 더했다. 편집창에서의 직접 편집은 하지 않는다.</li>
+<li>작업공간 청소는 건드리지 않았다(Typst 산출물을 지울지는 나중에 결정).</li>
+<li>시험(샌드박스): <code>ndhmd.typ</code>·<code>main-typst.typ</code>·<code>main-typst_style.typ</code>·<code>mybook.typ</code>·<code>other-typst.typ</code>·<code>.hid.typ</code> 가 있는 폴더에서 서랍에 꾸밈·공용·원고 없는 <code>-typst.typ</code> 만 나오는 것(<code>ndhmd.typ</code>·변환 결과·숨김 파일은 안 나옴), 툴팁, 훑어보기 창에 내용이 읽히는 것. 영어 표시는 문구 등록만.</li>
+</ul>
+<h2 id="0155">0.15.5<a class="anchor" href="#0155" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd2typst 시제품(0.1.1) 연결: <code>컴파일</code> 메뉴에 <code>책을 Typst 파일로 변환</code>·<code>책을 Typst 거쳐 PDF로 변환</code>을 더했다. 책 루트를 <code>-o &lt;원고&gt;-typst.typ</code>(PDF는 <code>--pdf</code> 를 더해 <code>&lt;원고&gt;-typst.pdf</code>)로 돌리므로 TeX 컴파일 PDF 를 덮어쓰지 않는다. 변환기는 Ndhmd2htmlTool 과 같은 순서(저장된 위치 → PATH → ndhmd4tex 폴더)로 찾고 없으면 위치를 묻는다. PDF 는 끝나면 시스템 뷰어로 열고, <code>경고:</code>·<code>알림:</code> 줄이 있으면 콘솔 창으로 보인다. 옵션 창·"이 파일만" 변환은 없다(시제품이 <code>--inherit-meta</code> 등을 받지 않음).</li>
+<li>시험(샌드박스): 가짜 ndhmd2typst 로 인자(<code>-o … [--pdf] 원고</code>), 결과 이름, 상태줄, 경고 콘솔, PDF 열기 호출까지. 진짜 ndhmd2typst 는 <code>ndhmd.typ</code>·typst 패키지·인터넷이 없어 돌려 보지 못했고, 영어 UI 표시는 문구 등록만 했다.</li>
+</ul>
 <h2 id="0154">0.15.4<a class="anchor" href="#0154" aria-label="링크">#</a></h2>
 <ul>
 <li>ndhmd2html 0.10.0 의 <code>--pdf</code>(HTML → 헤드리스 브라우저 → PDF) 대응: HTML 변환 옵션에 <code>--pdf</code> 를 적으면 결과 파일을 <code>.pdf</code>(<code>-o</code> 가 있으면 그 경로)로 보고, 성공하면 PDF 를 열며 상태줄·실패 창도 PDF 로 표시한다. 이전에는 없는 <code>.html</code> 을 찾다가 "출력이 없습니다"로 실패한 것으로 보였을 것이다. 전용 메뉴·대화상자는 만들지 않았다.</li>
