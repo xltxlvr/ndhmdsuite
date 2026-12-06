@@ -952,6 +952,15 @@ extra_macros:
 <pre><code class="language-markdown">앞`&lt;br&gt;`{=html}뒤</code></pre>
 <pre><code>앞뒤</code></pre>
 <p>블록 단위로 raw LaTeX을 넣을 때는 이 문법이 아니라 10장의 <code>raw</code> / <code>tex</code> / <code>latex</code> 코드 펜스를 쓴다. 이 스팬은 문단을 나눌 수 없는 <strong>문장 중간</strong>을 위한 것이다.</p>
+<p><strong>출력마다 다른 raw 조각(블록).</strong> 펜스의 언어 칸에 <code>{=포맷}</code>을 쓰면(Pandoc의 raw 블록 표시) 그 포맷을 받는 출력에서만 통과하고 나머지 출력에서는 통째로 버려진다. 인라인 <code>...</code>{=포맷}과 같은 규칙이다.</p>
+<pre><code class="language-markdown">```{=typst}
+#pagebreak()
+```
+
+```{=html}
+&lt;div class="note"&gt;HTML에만 들어간다&lt;/div&gt;
+```</code></pre>
+<p>받는 포맷은 출력마다 다르다 — <code>ndhmd4tex</code>는 <code>latex</code>·<code>tex</code>·<code>raw</code>(<code>raw_inline_formats</code>), <code>ndhmd2html</code>은 <code>html</code>·<code>html5</code>·<code>xhtml</code>(그리고 <code>latex</code>/<code>tex</code>는 raw LaTeX 블록과 같은 취급)이고, <code>ndhmd2typst</code>는 <code>typst</code>를 받는다. 일반 <code>```typst</code> 펜스는 이 뜻이 <strong>아니다</strong>: 그것은 언제나 Typst 코드를 <em>보여 주는</em> 코드 블록이다(<code>```tex</code>·<code>```raw</code>만 예전부터 raw 통과). 코드를 보여 주는 것과 출력에 심는 것이 헷갈리지 않도록 raw는 <code>{=포맷}</code>으로만 쓴다.</p>
 <h3 id="id-72-물결표-정책">7.2. 물결표(<code>~</code>) 정책<a class="anchor" href="#id-72-물결표-정책" aria-label="링크">#</a></h3>
 <p><code>~</code>와 <code>\~</code>는 <strong>둘 다 원문 그대로 LaTeX 소스에 나간다.</strong> 변환기는 자리만 지키고, 그것이 묶음빈칸인지 물결표인지는 LaTeX 쪽이 정한다.</p>
 <div class="tablewrap"><table>
