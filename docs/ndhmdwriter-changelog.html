@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0161">0.16.1</a></li>
 <li><a href="#0160">0.16.0</a></li>
 <li><a href="#0156">0.15.6</a></li>
 <li><a href="#0155">0.15.5</a></li>
@@ -293,6 +294,11 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0161">0.16.1<a class="anchor" href="#0161" aria-label="링크">#</a></h2>
+<ul>
+<li>칠하기 오류 수정: <code>* 가나다라 *마바사아*</code> 처럼 목록 부호가 <code>*</code> 이고 본문에 <code>*기울임*</code> 이 있으면, 목록 부호의 <code>*</code> 가 이탤릭의 여는 별표로 잡혀 <code>* 가나다라 *</code> 이 기울어 보이고 진짜 <code>*마바사아*</code> 는 기울지 않던 것을 고쳤다. 변환기는 목록 부호를 떼고 본문만 강조 규칙에 넣으므로, 편집창도 줄머리 목록 부호 자리(<code>*</code> <code>-</code> <code>+</code> 와 뒤 공백)를 강조 규칙에서 막는다.</li>
+<li>시험(샌드박스): 보고된 줄(<code>* 가나다라 *마바사아*  **자차카타**</code>)에서 <code>*마바사아*</code> 만 기울고 <code>**자차카타**</code> 는 굵게, <code>-</code>·<code>+</code>·들여쓴 <code>*</code> 목록, 번호 목록, 목록이 아닌 <code>*기울임 시작*</code> 줄, <code>**굵게**</code> 와 <code>*기울임*</code> 혼합이 그대로인 것.</li>
+</ul>
 <h2 id="0160">0.16.0<a class="anchor" href="#0160" aria-label="링크">#</a></h2>
 <ul>
 <li><strong>사용자 한자 사전</strong>(<code>hanja_core.py</code> 0.4.0 필요): libhangul 에 없는 고유명사 등을 등록해 F9 후보에 쓴다. <code>도구 ▶ 사용자 한자 사전…</code>(편집창 우클릭 메뉴에도)에서 등록·수정·삭제·전체 삭제(확인 한 번, 기본 <code>아니오</code>)·검색·다시 읽기. 항목은 사전 DB·최근 기록과 따로 <code>hanja_custom.json</code>(<code>{hangul, hanja, memo}</code>, 같은 읽기에 여러 개 가능)에 저장하고 바로 F9 에 반영된다. 사전 DB 를 다시 만들어도 남는다.</li>
