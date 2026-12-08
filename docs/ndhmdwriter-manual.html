@@ -129,11 +129,22 @@
 </ul></details></li>
 <li><a href="#app-messages">부록 B. 화면 문구 모음</a></li>
 <li><a href="#app-limits">부록 C. 알려진 한계와 주의점</a></li>
+<li><details><summary><a href="#app-regex">부록 D. 정규식 안내 (Qt)</a></summary><ul>
+<li><a href="#sec-regex-where">11.10 어디서 어느 엔진을 쓰나</a></li>
+<li><a href="#sec-regex-options">11.11 이 에디터가 정하는 것</a></li>
+<li><a href="#sec-regex-hangul">11.12 한글 원고에서 조심할 것</a></li>
+<li><a href="#sec-regex-syntax">11.13 문법 요약</a></li>
+<li><a href="#sec-regex-replace">11.14 바꿀 내용 쓰기</a></li>
+<li><a href="#sec-regex-examples">11.15 쓸 만한 예</a></li>
+<li><a href="#sec-regex-errors">11.16 흔한 오류</a></li>
+<li><a href="#sec-regex-python">11.17 파이썬 re와 다른 점</a></li>
+<li><a href="#sec-regex-more">11.18 더 읽을 곳</a></li>
+</ul></details></li>
 <li><details><summary><a href="#app-review">부록 E. 초고 검토 메모 (삭제 예정)</a></summary><ul>
-<li><a href="#e1-기존-문서도움말과의-불일치">11.10 E.1 기존 문서·도움말과의 불일치</a></li>
-<li><a href="#e2-동작이-의심스러운-곳-실행-확인-필요">11.11 E.2 동작이 의심스러운 곳 (실행 확인 필요)</a></li>
-<li><a href="#e3-코드에서-확인하지-못한-것">11.12 E.3 코드에서 확인하지 못한 것</a></li>
-<li><a href="#e4-앞으로-설명서를-더-낫게-하려면">11.13 E.4 앞으로 설명서를 더 낫게 하려면</a></li>
+<li><a href="#e1-기존-문서도움말과의-불일치">11.19 E.1 기존 문서·도움말과의 불일치</a></li>
+<li><a href="#e2-동작이-의심스러운-곳-실행-확인-필요">11.20 E.2 동작이 의심스러운 곳 (실행 확인 필요)</a></li>
+<li><a href="#e3-코드에서-확인하지-못한-것">11.21 E.3 코드에서 확인하지 못한 것</a></li>
+<li><a href="#e4-앞으로-설명서를-더-낫게-하려면">11.22 E.4 앞으로 설명서를 더 낫게 하려면</a></li>
 </ul></details></li>
 </ul>
     </nav>
@@ -361,7 +372,7 @@
 <li><strong>컴파일이 끝나면(성공이든 실패든) 서랍을 한 번 갱신한다.</strong> 그래서 파일이 새로 생기면 곧바로 구역이 나타난다. 이번 컴파일 중에 새로 만들어졌거나 고쳐진 파일이 있으면 상태표시줄에 <code>·  ⚠ 서랍 ▸ 컴파일 참고: 이름</code>이 덧붙는다(서랍이 닫혀 있으면 <code>⚠ 이름 생김</code>). 이전 컴파일에서 남은 채 이번에 건드려지지 않은 파일은 구역에는 보이지만 상태표시줄에는 알리지 않는다.</li>
 <li><strong>내용을 본다.</strong> 항목을 <strong>한 번 클릭</strong>하면 편집창에 띄우지 않고 별도 창으로 내용을 훑어본다(<a class="ref ref-ref" href="#sec-peek">7.15</a>절, 읽기 전용). 우클릭: <code>훑어보기…</code> · <code>시스템 편집기로 열기</code> · <code>파일명 복사</code> · <code>탐색기에서 보기</code> · <code>삭제…</code>(확인 뒤 삭제, 다음 컴파일에서 필요하면 다시 만들어진다).</li>
 <li><strong><code>.sty</code>·<code>.cls</code>와 “컴파일되지 않은 <code>.tex</code>”도 이 구역에 보인다</strong>(0.4.119, <code>.cls</code>는 0.5beta12). 작업공간 <strong>최상위</strong>의 모든 <code>.sty</code>·<code>.cls</code> 파일, 그리고 같은 이름의 원고(<code>.md</code> <code>.nmd</code> <code>.mmd</code> <code>.txt</code>)도 같은 이름의 <code>.pdf</code>도 없는 <code>.tex</code>(손으로 쓴 조각이나 남의 tex)가 항목으로 나온다. 원고에서 변환된 <code>.tex</code>나 컴파일해서 <code>.pdf</code>가 있는 <code>.tex</code>는 나오지 않는다. 구역 머리글의 <code>⚠</code>와 경고색은 컴파일 참고 파일이 있을 때만 붙는다. 이 파일들의 우클릭은 <code>훑어보기…</code> · <code>시스템 편집기로 열기</code>(그 확장자에 연결된 프로그램) · <code>파일명 복사</code> · <code>탐색기에서 보기</code>이며, 사용자의 파일이므로 앱에서 지우는 항목은 없다(<code>삭제…</code>는 <code>ksruncltex_missingchar.txt</code>에만 있다).</li>
-<li><strong>Typst <code>.typ</code>도 이 구역에 보인다</strong>(0.15.6). 작업공간 <strong>최상위</strong>의 <code>.typ</code> 중 사람이 고치는 것 — <code>&lt;원고&gt;-typst_style.typ</code>(꾸밈 파일)과 직접 둔 공용 스타일(<code>mybook.typ</code> 등) — 이 나온다. ndhmd2typst가 매번 새로 쓰는 <code>ndhmd.typ</code>와, 같은 이름의 원고가 있는 <code>&lt;원고&gt;-typst.typ</code>(변환 결과)는 <code>.tex</code> 산출물처럼 나오지 않는다. 우클릭 메뉴와 <code>삭제…</code> 없음은 <code>.sty</code>와 같고, 편집창에서 직접 편집하지는 않는다(Typst 문법은 칠하지 않는다). 작업공간 청소는 Typst 산출물을 아직 다루지 않는다.</li>
+<li><strong>Typst <code>.typ</code>도 이 구역에 보인다</strong>(0.15.6). 작업공간 <strong>최상위</strong>의 <code>.typ</code> 중 사람이 고치는 것 — <code>&lt;원고&gt;-typst_style.typ</code>(꾸밈 파일)과 직접 둔 공용 스타일(<code>mybook.typ</code> 등) — 이 나온다. 변환할 때마다 새로 쓰는 <code>ndhmd.typ</code>(기본 함수 정의; 고치지 않는다, 0.16.2부터 보인다)도 나온다. 같은 이름의 원고가 있는 <code>&lt;원고&gt;-typst.typ</code>(변환 결과)만 <code>.tex</code> 산출물처럼 나오지 않는다. Typst 변환이 끝나면 서랍이 저절로 다시 읽혀 새로 생긴 <code>ndhmd.typ</code>·꾸밈 파일이 바로 보인다. 우클릭 메뉴와 <code>삭제…</code> 없음은 <code>.sty</code>와 같고, 편집창에서 직접 편집하지는 않는다(Typst 문법은 칠하지 않는다). 작업공간 청소는 Typst 산출물을 다루지 않는다(지우기는 <code>Typst 산출물 지우기…</code>, <a class="ref ref-ref" href="#sec-typst">8.6</a>절).</li>
 <li>컴파일 참고 파일은 이름이 <code>ksruncltex_missingchar.txt</code>인 작업공간 <strong>최상위</strong> 파일만 해당한다. 같은 이름이 하위 폴더에 있으면 그 폴더 구역에서 보인다. 파일 내용의 형식은 앱이 해석하지 않는다(있는 그대로 보여 준다).</li>
 </ul>
 <h3 id="sec-drawer-filter"><span class="secnum">3.3.4</span> 거르기<a class="anchor" href="#sec-drawer-filter" aria-label="링크">#</a></h3>
@@ -721,7 +732,7 @@
 <ul>
 <li><code>바꾸기</code>: <strong>편집창에 선택이 있으면 그 선택</strong>을 바꾸고 다음으로 이동한다. 선택이 없으면 바꾸지 않고 다음 찾기만 한다(선택이 찾은 일치인지는 확인하지 않으므로 직접 고른 글도 바뀐다).</li>
 <li><code>모두 바꾸기</code>: 일치 전부를 한 번에 바꾸며 <strong>실행 취소 한 번</strong>으로 전체가 취소된다.</li>
-<li>정규식 모드에서는 바꿀 내용에 <code>$1</code>, <code>${1}</code>, <code>\1</code> 모두 쓸 수 있다(없는 그룹 번호는 글자 그대로 둔다). 정규식 모드에서는 <code>\n</code>이 줄바꿈, <code>\t</code>가 탭, <code>\\</code>가 역슬래시 하나다(0.5.5). 평문 모드에서는 바꿀 내용을 글자 그대로 쓴다. 정규식 문법은 Qt의 QRegularExpression이다.</li>
+<li>정규식 모드에서는 바꿀 내용에 <code>$1</code>, <code>${1}</code>, <code>\1</code> 모두 쓸 수 있다(없는 그룹 번호는 글자 그대로 둔다). 정규식 모드에서는 <code>\n</code>이 줄바꿈, <code>\t</code>가 탭, <code>\\</code>가 역슬래시 하나다(0.5.5). 평문 모드에서는 바꿀 내용을 글자 그대로 쓴다. 정규식 문법은 Qt의 QRegularExpression이다(<a class="ref ref-ref" href="#app-regex">부록 D. 정규식 안내 (Qt)</a>절).</li>
 <li><strong>여러 줄에 걸친 찾기</strong>(0.5.5). 현재 파일과 <code>선택 범위</code>의 정규식 찾기는 줄 하나가 아니라 <strong>글 전체</strong>에서 맞추므로 <code>\n</code>이 든 패턴이 된다(예: <code>([a-z])\n([a-z])</code> → <code>$1 $2</code> 로 줄을 이어 붙인다). <code>^</code>/<code>$</code>는 줄머리·줄끝이고, <code>.</code>은 줄바꿈에 맞지 않는다(줄을 넘으려면 <code>\n</code>이나 <code>(?s)</code>). 바꿀 글은 일치한 자리의 앞뒤 문맥을 그대로 두고 만들므로 lookbehind·<code>\b</code>도 어긋나지 않는다. 길이 0인 일치는 건너뛴다. 평문 모드의 찾기는 지금처럼 줄 안에서만 찾는다. <strong>작업공간 범위는 아직 줄 단위이다</strong>(아래).</li>
 </ul>
 <h2 id="sec-replace-selection"><span class="secnum">5.3</span> 선택 범위에서 찾기·바꾸기<a class="anchor" href="#sec-replace-selection" aria-label="링크">#</a></h2>
@@ -1326,6 +1337,7 @@
 <li><strong>PDF.</strong> 끝나면 시스템 PDF 뷰어로 연다. 파이썬에 <code>typst</code> 패키지(<code>pip install typst</code>)가 필요하고, 처음 컴파일할 때 mitex 패키지를 내려받으므로 인터넷이 필요하다.</li>
 <li><strong>알림.</strong> 변환기가 안 되는 기능(문헌, raw LaTeX, <code>tabular</code>/<code>tblr</code>, TikZ 등)을 만나면 <code>경고:</code>를 내며, 끝난 뒤 콘솔 창으로 보인다. 실패하면 오류가 그대로 보인다.</li>
 <li>변환기는 PATH → ndhmd4tex가 있는 폴더 순으로 찾고, 못 찾으면 위치를 묻는다. PDF↔원고 찾기와 조판 미리보기는 TeX 쪽 전용이다.</li>
+<li><strong>지우고 다시 변환(<code>컴파일 ▶ Typst 산출물 지우기…</code>, 0.16.2).</strong> 변환기를 고치거나 시험할 때 깨끗한 상태에서 다시 돌리려고 만든 것이다. 이 책(원고)에서 변환이 만든 파일 가운데 <strong>지금 있는 것</strong>을 나열하고 지운다: <code>ndhmd.typ</code>, <code>&lt;원고&gt;-typst.typ</code>, <code>&lt;원고&gt;-typst.pdf</code>. 꾸밈 파일 <code>&lt;원고&gt;-typst_style.typ</code>은 처음 한 번만 만들고 사람이 고치는 것이라 <strong>체크 상자를 켠 때만</strong> 함께 지우며(기본은 끔), 지우면 다음 변환 때 변환기가 새 뼈대를 만든다. 단추는 <code>지우기</code>, <code>지우고 다시 변환(PDF)</code>(지운 뒤 곧바로 <code>Typst 거쳐 PDF로 변환</code>), 취소이며 기본은 취소이다. 휴지통 없이 영구 삭제이고, PDF 뷰어가 파일을 잡고 있어 못 지우면 지우지 못한 파일을 알려 준다. 다른 책의 산출물·직접 둔 공용 스타일·<code>--style</code>로 복사해 온 파일은 건드리지 않는다.</li>
 </ul>
 <h2 id="sec-convert"><span class="secnum">8.7</span> 변환·덤프·.tex 열기<a class="anchor" href="#sec-convert" aria-label="링크">#</a></h2>
 <ul>
@@ -1691,9 +1703,189 @@ ndhmdWriter --goto 줄 파일경로</code></pre>
 <li><strong>파이프 표 미리보기는 근사이다.</strong> 수식·<code>\ref</code>는 원문 그대로 나오고 폭·선도 실제 조판과 다르다(<a class="ref ref-ref" href="#sec-preview-table">6.3.3</a>절). 실제 모양은 컴파일해야 보인다.</li>
 <li><strong>상호참조 이동은 줄 단위이다.</strong> 같은 줄의 여러 참조는 구별해 가지 못한다(<a class="ref ref-ref" href="#sec-crossref-check">8.9.2</a>절). <code>[#라벨]</code> 같은 접두어 참조는 본문에서 Ctrl+클릭으로 가지 않는다(<code>[글자](#라벨)</code>만 간다).</li>
 </ol>
+<h1 id="app-regex" class="unnumbered">부록 D. 정규식 안내 (Qt)<a class="anchor" href="#app-regex" aria-label="링크">#</a></h1>
+<p>찾기 바의 <code>정규식</code> 체크(<a class="ref ref-ref" href="#sec-findbar">5.1</a>절)를 켜면 <strong>Qt의 <code>QRegularExpression</code></strong>으로 찾는다. 문법은 <strong>PCRE2</strong>(Perl 호환 정규식)이다. 이 부록은 그 문법 가운데 원고를 다듬을 때 쓸 만한 것과, 이 에디터가 정규식을 돌리는 방식, 한글 원고에서 걸려 넘어지기 쉬운 곳을 모았다. 본문에 적은 동작 말고 정규식 문법 자체는 PCRE2 문서가 정본이다(끝의 “더 읽을 곳”).</p>
+<h2 id="sec-regex-where"><span class="secnum">11.10</span> 어디서 어느 엔진을 쓰나<a class="anchor" href="#sec-regex-where" aria-label="링크">#</a></h2>
+<p>같은 패턴이 <strong>범위에 따라 다른 엔진</strong>으로 돌아간다. 한글을 다룰 때 결과가 달라지는 이유이다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>자리</th><th>엔진</th><th>줄·글 단위</th></tr>
+</thead>
+<tbody>
+<tr><td>찾기·바꾸기 — <code>현재 파일</code>, <code>선택 범위</code></td><td><strong>Qt (PCRE2)</strong></td><td>글 전체에서 맞춘다(<code>\n</code>이 든 패턴 가능)</td></tr>
+<tr><td>찾기·바꾸기 — <code>작업공간</code></td><td>파이썬 <code>re</code></td><td>찾기는 줄 단위, 바꾸기는 파일 전체(<a class="ref ref-ref" href="#sec-workspace-find">5.4</a>절)</td></tr>
+<tr><td>장별로 자르기의 정규식 기준(<a class="ref ref-ref" href="#sec-split-merge">3.3.8</a>절)</td><td>파이썬 <code>re</code></td><td>줄마다 <code>search</code></td></tr>
+<tr><td>원고 mappingrule의 인라인 규칙 <code>pattern:</code></td><td>파이썬 <code>re</code>(ndhmd4tex)</td><td>이 앱이 아니라 변환기가 쓴다</td></tr>
+</tbody>
+</table></div>
+<p>이 부록의 나머지는 <strong>Qt 쪽(현재 파일·선택 범위)</strong> 이야기이고, 파이썬 <code>re</code>와 다른 곳은 따로 짚는다.</p>
+<h2 id="sec-regex-options"><span class="secnum">11.11</span> 이 에디터가 정하는 것<a class="anchor" href="#sec-regex-options" aria-label="링크">#</a></h2>
+<ul>
+<li><strong>줄머리·줄끝.</strong> <code>^</code>와 <code>$</code>는 글 전체의 처음·끝이 아니라 <strong>줄머리·줄끝</strong>이다(멀티라인). 글 전체의 처음·끝은 <code>\A</code>, <code>\z</code>로 쓴다.</li>
+<li><strong>줄바꿈.</strong> <code>.</code>은 줄바꿈에 <strong>맞지 않는다.</strong> 줄을 넘으려면 <code>\n</code>을 쓰거나 패턴 앞에 <code>(?s)</code>를 붙인다. 줄바꿈은 <code>\n</code> 하나로 본다.</li>
+<li><strong>대소문자.</strong> <code>대소문자</code> 체크를 끄면 대소문자를 구분하지 않고, 이때 영문 말고 <code>É</code>/<code>é</code> 같은 글자도 같게 본다. 패턴 안에서 <code>(?i)</code>·<code>(?-i)</code>로 일부만 바꿀 수도 있다.</li>
+<li><strong>유니코드.</strong> 글자 하나는 코드 포인트 하나이다. <code>.</code>은 한글 한 글자에 맞는다.</li>
+<li><strong>빈 일치.</strong> 길이 0인 일치(<code>^</code>만 쓰는 패턴 등)는 건너뛴다. 한 번에 <strong>2000개까지만</strong> 세고 칠한다.</li>
+<li><strong>틀린 패턴.</strong> 상태 라벨이 <code>정규식 오류</code>가 되고 아무것도 칠하지 않는다.</li>
+</ul>
+<h2 id="sec-regex-hangul"><span class="secnum">11.12</span> 한글 원고에서 조심할 것<a class="anchor" href="#sec-regex-hangul" aria-label="링크">#</a></h2>
+<p>Qt의 <code>\w</code>, <code>\d</code>, <code>\s</code>, <code>\b</code>, <code>[[:alpha:]]</code>는 기본으로 <strong>ASCII만</strong> 뜻한다(유니코드 속성 옵션이 꺼져 있다). 시험한 결과는 다음과 같다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>패턴</th><th>글</th><th>결과</th></tr>
+</thead>
+<tbody>
+<tr><td><code>\w+</code></td><td><code>한글abc_12</code></td><td><code>abc_12</code>만 맞는다 — 한글은 <code>\w</code>가 아니다</td></tr>
+<tr><td><code>\d+</code></td><td><code>제12장 １２</code></td><td><code>12</code>만 맞는다 — 전각 숫자 <code>１２</code>는 맞지 않는다</td></tr>
+<tr><td><code>\s</code></td><td>보통 공백과 전각 공백(U+3000)</td><td>전각 공백은 맞지 않는다</td></tr>
+<tr><td><code>\bAI\b</code></td><td><code>한글AI가 AIR</code></td><td><code>한글AI가</code>의 <code>AI</code>에 맞고 <code>AIR</code>에는 맞지 않는다</td></tr>
+</tbody>
+</table></div>
+<p>마지막 줄은 좋은 쪽이다. 한글이 단어 글자가 아니므로 한글에 붙은 영어 낱말도 <code>\b</code>로 따로 집을 수 있다. 반대로 한글을 <code>\w</code>로 잡을 수는 없으니 아래처럼 쓴다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>하고 싶은 것</th><th>쓸 것</th></tr>
+</thead>
+<tbody>
+<tr><td>한글 음절</td><td><code>[가-힣]</code></td></tr>
+<tr><td>한글 자모까지(옛 한글 포함)</td><td><code>\p{Hangul}</code></td></tr>
+<tr><td>한자</td><td><code>\p{Han}</code></td></tr>
+<tr><td>글자 아무것(한글·영문·한자…)</td><td><code>\p{L}</code></td></tr>
+<tr><td>숫자 아무것</td><td><code>\p{N}</code>(아라비아 숫자만 <code>\d</code> 또는 <code>[0-9]</code>)</td></tr>
+<tr><td>전각 공백</td><td><code>\x{3000}</code></td></tr>
+<tr><td>공백 종류 전반(전각 포함)</td><td><code>\p{Zs}</code></td></tr>
+<tr><td>코드 포인트 하나</td><td><code>\x{AC00}</code>(<code>가</code>은 쓸 수 없다)</td></tr>
+</tbody>
+</table></div>
+<p><code>\w</code> <code>\d</code> <code>\s</code> <code>\b</code>를 통째로 유니코드로 바꾸고 싶으면 <strong>패턴 맨 앞에 <code>(*UCP)</code></strong> 를 붙인다. <code>(*UCP)\w+</code>는 <code>한글abc_12</code> 전체에 맞는다. 단, 이 <code>(*UCP)</code>는 PCRE2 문법이라 <strong>파이썬 <code>re</code>(작업공간·장별로 자르기)에서는 오류</strong>가 난다. 파이썬 <code>re</code>는 문자열 패턴의 <code>\w</code>가 처음부터 한글에 맞으므로 거기서는 필요 없다. 두 엔진에서 같은 결과를 내려면 <code>\w</code> 대신 <code>[가-힣A-Za-z0-9_]</code>처럼 글자 범위를 직접 쓴다.</p>
+<p>맥에서 온 글처럼 한글이 <strong>자모로 풀린 꼴(NFD)</strong> 이면 <code>[가-힣]</code>이 맞지 않는다. 이럴 때는 <code>\p{Hangul}</code>을 쓰거나 먼저 정규화 도구(<code>NFC</code>, <a class="ref ref-ref" href="#sec-normalize">7.5</a>절)를 돌린다.</p>
+<h2 id="sec-regex-syntax"><span class="secnum">11.13</span> 문법 요약<a class="anchor" href="#sec-regex-syntax" aria-label="링크">#</a></h2>
+<p>자주 쓰는 것만 추렸다. 모두 현재 파일·선택 범위(PCRE2)에서 확인한 것이다.</p>
+<h3 id="글자와-글자-모임"><span class="secnum">11.13.1</span> 글자와 글자 모임<a class="anchor" href="#글자와-글자-모임" aria-label="링크">#</a></h3>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>쓰기</th><th>뜻</th></tr>
+</thead>
+<tbody>
+<tr><td><code>.</code></td><td>줄바꿈이 아닌 글자 하나</td></tr>
+<tr><td><code>\d</code> <code>\D</code></td><td>숫자 / 숫자가 아닌 것(ASCII)</td></tr>
+<tr><td><code>\w</code> <code>\W</code></td><td>영문자·숫자·밑줄 / 그 밖(ASCII, 위 “한글 원고” 참고)</td></tr>
+<tr><td><code>\s</code> <code>\S</code></td><td>공백류(스페이스·탭·줄바꿈 등, ASCII) / 그 밖</td></tr>
+<tr><td><code>\h</code></td><td>가로 공백(스페이스·탭) — 줄바꿈은 포함하지 않는다</td></tr>
+<tr><td><code>\R</code></td><td>줄바꿈 하나(<code>\n</code>, <code>\r\n</code> 모두)</td></tr>
+<tr><td><code>\t</code> <code>\n</code> <code>\r</code> <code>\f</code></td><td>탭·줄바꿈·복귀·쪽 바꿈</td></tr>
+<tr><td><code>\xHH</code> <code>\x{HHHH}</code></td><td>코드 포인트를 16진수로</td></tr>
+<tr><td><code>\p{…}</code> <code>\P{…}</code></td><td>유니코드 속성(<code>\p{Hangul}</code>, <code>\p{Han}</code>, <code>\p{L}</code>, <code>\p{Zs}</code>)과 그 부정</td></tr>
+<tr><td><code>[abc]</code> <code>[a-z]</code> <code>[^abc]</code></td><td>글자 모임·범위·부정</td></tr>
+<tr><td><code>\Q…\E</code></td><td>그 사이는 모두 글자 그대로</td></tr>
+<tr><td><code>\</code> + 기호</td><td><code>. * + ? ( ) [ ] { } ^ $ \</code> 같은 기호를 글자 그대로 (<code>\.</code> <code>\*</code> <code>\[</code>)</td></tr>
+</tbody>
+</table></div>
+<h3 id="자리와-횟수"><span class="secnum">11.13.2</span> 자리와 횟수<a class="anchor" href="#자리와-횟수" aria-label="링크">#</a></h3>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>쓰기</th><th>뜻</th></tr>
+</thead>
+<tbody>
+<tr><td><code>^</code> <code>$</code></td><td>줄머리 / 줄끝 (이 에디터는 멀티라인)</td></tr>
+<tr><td><code>\A</code> <code>\z</code></td><td>글 전체의 처음 / 끝</td></tr>
+<tr><td><code>\b</code> <code>\B</code></td><td>단어 경계 / 경계가 아닌 자리(ASCII 기준)</td></tr>
+<tr><td><code>*</code> <code>+</code> <code>?</code></td><td>0번 이상 / 1번 이상 / 0번 또는 1번</td></tr>
+<tr><td><code>{n}</code> <code>{n,}</code> <code>{n,m}</code></td><td>정확히 n번 / n번 이상 / n번 이상 m번 이하</td></tr>
+<tr><td><code>*?</code> <code>+?</code> <code>??</code> <code>{n,m}?</code></td><td><strong>게으른</strong>(가장 짧게) 맞춤 — 기본은 가장 길게</td></tr>
+<tr><td><code>*+</code> <code>++</code> <code>?+</code></td><td>한 번 맞춘 것을 되물리지 않는 <strong>소유</strong> 수량자</td></tr>
+</tbody>
+</table></div>
+<p>게으른 맞춤은 <code>*기울임*</code>처럼 짝을 찾을 때 쓴다. 예를 들어 <code>\*(.+?)\*</code>는 한 줄의 별표 짝을 하나씩 잡고, <code>\*(.+)\*</code>는 첫 별표에서 마지막 별표까지 한 덩어리로 잡는다.</p>
+<h3 id="묶음과-앞뒤-조건"><span class="secnum">11.13.3</span> 묶음과 앞뒤 조건<a class="anchor" href="#묶음과-앞뒤-조건" aria-label="링크">#</a></h3>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>쓰기</th><th>뜻</th></tr>
+</thead>
+<tbody>
+<tr><td><code>(…)</code></td><td>캡처 그룹(1번부터 센다)</td></tr>
+<tr><td><code>(?:…)</code></td><td>묶기만 하고 번호를 매기지 않는다</td></tr>
+<tr><td><code>(?&lt;이름&gt;…)</code> <code>(?P&lt;이름&gt;…)</code></td><td>이름 붙은 그룹(이름은 글자·숫자·밑줄; 영문 이름이 가장 안전하다)</td></tr>
+<tr><td><code>\1</code> <code>\k&lt;이름&gt;</code></td><td>앞의 그룹과 같은 글</td></tr>
+<tr><td><code>(?=…)</code> <code>(?!…)</code></td><td>바로 뒤가 …이다 / 아니다(앞을 내다보기)</td></tr>
+<tr><td><code>(?&lt;=…)</code> <code>(?&lt;!…)</code></td><td>바로 앞이 …이다 / 아니다(뒤를 돌아보기, 길이가 정해진 것만)</td></tr>
+<tr><td><code>(?&gt;…)</code></td><td>한 번 맞추면 되물리지 않는 묶음</td></tr>
+<tr><td><code>(?i)</code> <code>(?s)</code> <code>(?x)</code></td><td>대소문자 무시 / <code>.</code>이 줄바꿈도 / 패턴 안의 공백·<code>#</code> 주석 허용</td></tr>
+</tbody>
+</table></div>
+<p>여럿 중 하나는 세로줄로 가른다. <code>가|나</code>는 <code>가</code> 또는 <code>나</code>에 맞고, 그룹 안(<code>(가|나)다</code>)에서 쓰면 그 안에서만 고른다.</p>
+<p>앞뒤 조건은 <strong>글자를 소비하지 않으므로</strong> 일치한 글에 들지 않는다. <code>(?&lt;=제 )\d+</code>는 <code>제 12</code>에서 <code>12</code>만 잡는다. 바꿀 때 <code>\b</code>나 look-behind가 어긋나지 않도록 에디터는 일치한 자리의 앞뒤 글을 그대로 두고 맞춘다(<a class="ref ref-ref" href="#sec-replace-file">5.2</a>절).</p>
+<h2 id="sec-regex-replace"><span class="secnum">11.14</span> 바꿀 내용 쓰기<a class="anchor" href="#sec-regex-replace" aria-label="링크">#</a></h2>
+<p>정규식 모드에서 <code>바꿀 내용</code> 칸은 다음을 알아듣는다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>쓰기</th><th>뜻</th></tr>
+</thead>
+<tbody>
+<tr><td><code>$1</code> <code>${1}</code> <code>\1</code></td><td>1번 그룹이 맞춘 글(셋 다 같다; <code>${1}</code> 뒤에 숫자가 이어질 때 쓴다)</td></tr>
+<tr><td><code>$0</code> <code>\0</code></td><td>일치한 글 전체</td></tr>
+<tr><td><code>\n</code> <code>\t</code></td><td>줄바꿈 / 탭</td></tr>
+<tr><td><code>\\</code></td><td>역슬래시 하나</td></tr>
+<tr><td>그 밖</td><td>글자 그대로 — <code>$</code>·<code>&amp;</code>·<code>\e</code> 같은 것은 특별하지 않다</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>없는 그룹</strong>(<code>$9</code>)은 오타를 막으려고 글자 그대로 남긴다.</li>
+<li><strong>이름 붙은 그룹은 이름으로 부를 수 없다.</strong> <code>$이름</code>·<code>${이름}</code>은 글자 그대로 나오니 번호로 쓴다(이름 붙은 그룹도 번호가 있다).</li>
+<li><strong>TeX 명령에 주의.</strong> 바꿀 글에 <code>\textbf{$1}</code>을 쓰면 <code>\t</code>가 <strong>탭</strong>이 되어 <code>&lt;탭&gt;extbf{…}</code>가 나온다. <code>\newcommand</code>는 <code>\n</code>이 줄바꿈이 된다. <strong>역슬래시를 두 번</strong>(<code>\\textbf{$1}</code>, <code>\\newcommand</code>) 써야 한 글자가 나온다. <code>\emph</code>·<code>\section</code>처럼 <code>t</code>·<code>n</code>으로 시작하지 않는 명령은 그대로 나온다.</li>
+<li>정규식 체크를 끄면(평문 모드) 찾을 내용도 바꿀 내용도 <strong>글자 그대로</strong>다. TeX 명령을 바꿀 때는 이쪽이 안전하다. 단 <strong>작업공간 범위</strong>의 바꾸기는 평문에서도 파이썬 치환 규칙을 쓴다(<a class="ref ref-ref" href="#sec-workspace-find">5.4</a>절).</li>
+</ul>
+<h2 id="sec-regex-examples"><span class="secnum">11.15</span> 쓸 만한 예<a class="anchor" href="#sec-regex-examples" aria-label="링크">#</a></h2>
+<p>현재 파일에서 실제로 돌려 본 것이다(<code>찾을 내용</code> → <code>바꿀 내용</code>).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>하고 싶은 것</th><th>찾을 내용</th><th>바꿀 내용</th></tr>
+</thead>
+<tbody>
+<tr><td>줄 끝 공백·탭 지우기</td><td><code>[ \t]+$</code></td><td>(비워 둔다)</td></tr>
+<tr><td>이어진 빈 줄 둘 이상을 한 줄로</td><td><code>\n{3,}</code></td><td><code>\n\n</code></td></tr>
+<tr><td>한글 문장 중간에서 끊긴 줄 이어 붙이기</td><td><code>([가-힣])\n([가-힣])</code></td><td><code>$1$2</code></td></tr>
+<tr><td>전각 공백을 보통 공백으로</td><td><code>\x{3000}</code></td><td>(스페이스 하나)</td></tr>
+<tr><td>한글에 붙은 <code>AI</code>만 골라 바꾸기</td><td><code>\bAI\b</code></td><td><code>[AI]</code></td></tr>
+<tr><td>제목 줄 끝에 느낌표 붙이기</td><td><code>^(#+) +(.+)$</code></td><td><code>$1 ${2}!</code></td></tr>
+</tbody>
+</table></div>
+<p>이어 붙이는 예(셋째 줄)는 한글만 이어 붙이므로 줄 끝이 마침표·영문인 줄은 건드리지 않는다. 여러 줄을 한꺼번에 다룰 때는 먼저 <strong><code>선택 범위</code></strong>로 구간을 잡고 시험한 뒤 <code>모두 바꾸기</code>를 누른다. <code>모두 바꾸기</code>는 실행 취소 한 번으로 되돌아간다.</p>
+<h2 id="sec-regex-errors"><span class="secnum">11.16</span> 흔한 오류<a class="anchor" href="#sec-regex-errors" aria-label="링크">#</a></h2>
+<p>상태 라벨이 <code>정규식 오류</code>가 되는 흔한 까닭이다.</p>
+<ul>
+<li><strong>짝이 맞지 않는 괄호.</strong> <code>(abc</code>, <code>[abc</code>. 글자 그대로 찾으려면 <code>\(</code>·<code>\[</code>로 쓴다.</li>
+<li><strong>앞이 없는 수량자.</strong> <code>*a</code>, <code>+a</code>. Markdown의 <code>*</code>를 찾을 때는 <code>\*</code>로 쓴다.</li>
+<li><strong>지원하지 않는 이스케이프.</strong> <code>가</code>·<code>\U</code>·<code>\L</code>·<code>\l</code>은 PCRE2에 없다. 코드 포인트는 <code>\x{AC00}</code>로 쓴다.</li>
+<li><strong>길이가 가변인 look-behind.</strong> <code>(?&lt;=a+)b</code>처럼 길이가 정해지지 않은 뒤돌아보기는 거절된다(<code>(?&lt;=a|bc)</code>처럼 선택지마다 길이가 정해진 것은 된다).</li>
+<li><strong>기호를 찾는데 정규식이 켜져 있다.</strong> <code>[#sec:x]</code>, <code>$$</code>, <code>(p.~23)</code>을 그대로 찾을 때는 정규식 체크를 끄는 것이 가장 쉽다.</li>
+</ul>
+<h2 id="sec-regex-python"><span class="secnum">11.17</span> 파이썬 <code>re</code>와 다른 점<a class="anchor" href="#sec-regex-python" aria-label="링크">#</a></h2>
+<p>같은 패턴을 현재 파일(Qt)과 작업공간(파이썬)에서 모두 쓰려면 다음 차이를 알아 둔다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>항목</th><th>Qt (PCRE2)</th><th>파이썬 <code>re</code></th></tr>
+</thead>
+<tbody>
+<tr><td><code>\w</code> <code>\d</code> <code>\s</code> <code>\b</code></td><td>ASCII만(<code>(*UCP)</code>로 유니코드)</td><td>유니코드(한글 포함)</td></tr>
+<tr><td>이름 붙은 그룹</td><td><code>(?&lt;이름&gt;…)</code>, <code>(?P&lt;이름&gt;…)</code> 둘 다</td><td><code>(?P&lt;이름&gt;…)</code>만</td></tr>
+<tr><td><code>(*UCP)</code> 같은 시작 지시어</td><td>쓸 수 있다</td><td>오류</td></tr>
+<tr><td><code>\Q…\E</code>, <code>\h</code>, <code>\R</code></td><td>쓸 수 있다</td><td>쓸 수 없다</td></tr>
+<tr><td><code>^</code> <code>$</code></td><td>이 에디터는 줄머리·줄끝</td><td>작업공간 찾기는 줄 단위로 돌고, 바꾸기는 파일 전체의 처음·끝</td></tr>
+<tr><td>바꿀 내용의 <code>$1</code> <code>${1}</code></td><td>알아듣는다</td><td>이 앱이 <code>\g&lt;1&gt;</code>로 바꿔 넘긴다(작업공간)</td></tr>
+</tbody>
+</table></div>
+<p>두 엔진에서 같게 돌아가는 부분만 쓰려면 <code>\w</code>·<code>\b</code> 대신 글자 범위(<code>[가-힣]</code>)를 직접 쓰고, 이름 붙은 그룹은 <code>(?P&lt;이름&gt;…)</code>으로 쓰며, <code>\Q…\E</code>·<code>(*UCP)</code>는 피한다.</p>
+<h2 id="sec-regex-more"><span class="secnum">11.18</span> 더 읽을 곳<a class="anchor" href="#sec-regex-more" aria-label="링크">#</a></h2>
+<ul>
+<li>Qt 문서 <code>QRegularExpression</code> — &lt;https://doc.qt.io/qt-6/qregularexpression.html&gt;</li>
+<li>PCRE2 패턴 문법 — &lt;https://www.pcre.org/current/doc/html/pcre2pattern.html&gt;</li>
+<li>파이썬 <code>re</code> — &lt;https://docs.python.org/ko/3/library/re.html&gt;</li>
+</ul>
+<p>이 부록의 시험 결과는 Qt 6(PySide6)에서 확인한 것이며, 쓰는 Qt·PCRE2 판에 따라 드문 문법(<code>\N{U+…}</code> 등)은 다를 수 있다.</p>
 <h1 id="app-review" class="unnumbered">부록 E. 초고 검토 메모 (삭제 예정)<a class="anchor" href="#app-review" aria-label="링크">#</a></h1>
 <p>이 설명서를 쓰면서 <strong>코드와 기존 문서가 어긋나 보이는 곳</strong>과 <strong>확인하지 못한 곳</strong>을 모았다. 설명서 본문에는 코드가 실제로 하는 쪽을 적었다.</p>
-<h2 id="e1-기존-문서도움말과의-불일치"><span class="secnum">11.10</span> E.1 기존 문서·도움말과의 불일치<a class="anchor" href="#e1-기존-문서도움말과의-불일치" aria-label="링크">#</a></h2>
+<h2 id="e1-기존-문서도움말과의-불일치"><span class="secnum">11.19</span> E.1 기존 문서·도움말과의 불일치<a class="anchor" href="#e1-기존-문서도움말과의-불일치" aria-label="링크">#</a></h2>
 <ol>
 <li><strong>바꾸기 단축키</strong> — <code>Ctrl+H</code>가 맞다. 도움말 표를 <code>Ctrl+H</code>로 고쳤다(0.4.101). macOS에서는 이 키가 듣지 않으므로 메뉴만 쓴다. 〔해결〕</li>
 <li><strong>새 원고 단축키</strong> — <code>Ctrl+N</code>이 맞다. <code>workplace.md</code>의 <code>Ctrl+O</code>는 정정 대상. 〔결정됨〕</li>
@@ -1708,7 +1900,7 @@ ndhmdWriter --goto 줄 파일경로</code></pre>
 <li><strong>환경설정의 “PDF 뷰어 역방향 검색” 툴팁</strong> — “SumatraPDF·Skim”만 말하고 리눅스(Okular)는 언급하지 않는다.</li>
 <li><strong>소스 안의 낡은 설명</strong> — <code>Workspace</code>의 “계층은 나중에 SQLite 인덱스가 담당” 등은 현재 구현(DB 없이 <code>{{}}</code> 줄만 읽음)과 다르다. 설명서에는 쓰지 않았다.</li>
 </ol>
-<h2 id="e2-동작이-의심스러운-곳-실행-확인-필요"><span class="secnum">11.11</span> E.2 동작이 의심스러운 곳 (실행 확인 필요)<a class="anchor" href="#e2-동작이-의심스러운-곳-실행-확인-필요" aria-label="링크">#</a></h2>
+<h2 id="e2-동작이-의심스러운-곳-실행-확인-필요"><span class="secnum">11.20</span> E.2 동작이 의심스러운 곳 (실행 확인 필요)<a class="anchor" href="#e2-동작이-의심스러운-곳-실행-확인-필요" aria-label="링크">#</a></h2>
 <ul>
 <li>포함 순환 시 서랍에서 파일이 사라지는지.</li>
 <li>서랍 끌어놓기에서 항목 아래쪽 가장자리에 놓을 때의 삽입 위치.</li>
@@ -1723,7 +1915,7 @@ ndhmdWriter --goto 줄 파일경로</code></pre>
 <li><code>Tab</code> 키로 여러 줄(비목록)을 선택했을 때 글이 지워지는 점.</li>
 <li>작업공간 청소가 <code>.md</code> 이외 원고에서 만든 <code>.tex</code>를 놓치는 점.</li>
 </ul>
-<h2 id="e3-코드에서-확인하지-못한-것"><span class="secnum">11.12</span> E.3 코드에서 확인하지 못한 것<a class="anchor" href="#e3-코드에서-확인하지-못한-것" aria-label="링크">#</a></h2>
+<h2 id="e3-코드에서-확인하지-못한-것"><span class="secnum">11.21</span> E.3 코드에서 확인하지 못한 것<a class="anchor" href="#e3-코드에서-확인하지-못한-것" aria-label="링크">#</a></h2>
 <ul>
 <li>QSettings 파일의 OS별 실제 위치.</li>
 <li>서랍 구역 펼침 상태의 디스크 저장 여부.</li>
@@ -1733,7 +1925,7 @@ ndhmdWriter --goto 줄 파일경로</code></pre>
 <li>SumatraPDF·Skim 쪽에서 별도로 필요한 설정이 있는지.</li>
 <li>한글 IME 조합 중의 실행 취소·수정 표시 거동, 키패드 Enter/소수점 거동.</li>
 </ul>
-<h2 id="e4-앞으로-설명서를-더-낫게-하려면"><span class="secnum">11.13</span> E.4 앞으로 설명서를 더 낫게 하려면<a class="anchor" href="#e4-앞으로-설명서를-더-낫게-하려면" aria-label="링크">#</a></h2>
+<h2 id="e4-앞으로-설명서를-더-낫게-하려면"><span class="secnum">11.22</span> E.4 앞으로 설명서를 더 낫게 하려면<a class="anchor" href="#e4-앞으로-설명서를-더-낫게-하려면" aria-label="링크">#</a></h2>
 <ul>
 <li>각 장 첫머리에 “이 장에서 다루는 화면”의 그림(스크린샷)을 넣는다. 이 초고에는 그림이 없다.</li>
 <li>색인어를 <code>[[…]]</code>로 표시하여 색인을 만든다.</li>

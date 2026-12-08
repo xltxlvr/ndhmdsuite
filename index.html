@@ -98,7 +98,7 @@
   .card a.repo{font-weight:600; text-decoration:none; font-size:.95rem}
   .card a.repo:hover{text-decoration:underline}
 
-  .vers{display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:28px}
+  .vers{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-bottom:28px}
   .ver{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px}
   .ver b{display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9rem}
   .ver span.n{font-size:1.35rem; font-weight:700; letter-spacing:-.01em; color:var(--accent)}
@@ -175,7 +175,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 4.79 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 4.80 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -255,9 +255,10 @@
         <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a></span>
       </p>
       <div class="vers">
-        <div class="ver"><b>ndhmdwriter</b><span class="n">0.16.1</span></div>
+        <div class="ver"><b>ndhmdwriter</b><span class="n">0.16.2</span></div>
         <div class="ver"><b>ndhmd4tex</b><span class="n">0.29.1</span></div>
         <div class="ver"><b>ndhmd2html</b><span class="n">0.10.1</span></div>
+        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.5</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
       </div>
@@ -265,21 +266,21 @@
         <div class="box log">
           <h3>ndhmdwriter</h3>
           <ul>
+            <li><i>0.16.2</i><span><span data-l="ko"><code>컴파일 ▶ Typst 산출물 지우기…</code> 추가, 서랍의 <code>컴파일 참고</code>에 <code>ndhmd.typ</code> 표시</span><span data-l="en">New <code>Compile ▶ Delete Typst outputs…</code>; the drawer now lists <code>ndhmd.typ</code></span></span></li>
             <li><i>0.16.1</i><span><span data-l="ko">별표(*)를 사용하는 글머리 목록에서 이탤릭 마크업을 잘못 칠하던 구문 칼러링 수정</span><span data-l="en">fix syntax coloring about itemize-asterisk and italic markups</span></span></li>
             <li><i>0.16.0</i><span><span data-l="ko">사용자 한자 사전 기능 추가</span><span data-l="en">hanja_dic user db</span></span></li>
             <li><i>0.15.6</i><span><span data-l="ko"><code>typst로 내보내기</code>(ndhmd2typst) 메뉴 추가</span><span data-l="en">support ndhmd2typst version 0.1.3</span></span></li>
             <li><i>0.15.4</i><span><span data-l="ko">ndhmd2html 0.10.0의<code>--pdf</code> 옵션 지원</span><span data-l="en">support ndhmd2html version 0.10.0</span></span></li>
-            <li><i>0.15.3</i><span><span data-l="ko">SVG 그림 파일 지원 (ndhmd4tex 0.29.0에 대응)</span><span data-l="en">support SVG image files according to ndhmd4tex 0.29.0</span></span></li>
           </ul>
         </div>
         <div class="box log">
-          <h3>ndhmd4tex · ndhmd2html</h3>
+          <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>ndhmd2typst 0.1.5</i><span><span data-l="ko">문서 언어(<code>lang: ko|en</code>)에 따라 레이블·날짜·간격이 함께 바뀜, <code>--init-setup</code> 추가</span><span data-l="en">document language (<code>lang: ko|en</code>) switches labels, dates and spacing together; new <code>--init-setup</code></span></span></li>
             <li><i>0.29.1</i><span><span data-l="ko">HTML과 typst 전용 속성을 적용한 코드 펜스. ndhmd2html 0.10.1, ndhmd2typst 0.1.4</span><span data-l="en">apply HTML or typst attributed code fences. ndhmd2html 0.10.1, ndhmd2typst 0.1.4</span></span></li>
             <li><i>ndhmd2typst 0.1.3</i><span><span data-l="ko">(시제품) 새 기능 추가</span><span data-l="en">new script which converts ndhmd to typst added</span></span></li>
             <li><i>0.29.0</i><span><span data-l="ko">SVG를 LaTeX이 알지 못하는 그림에서 제외하고 Inkscape로 pdf 변환하여 내보낸다</span><span data-l="en">SVG images are converted into PDF format via Inkscape, and include them in image-inclusion sentences</span></span></li>
             <li><i>0.28.1</i><span><span data-l="ko">에스케이프 달러가 한 줄에 여러 번 나올 때 오판하던 버그를 수정, html 변환시 tabular, tblr 지원(ndhmd2html)</span><span data-l="en">fix a bug of <code>\$</code> and support some tables in ndhmd2html</span></span></li>
-            <li><i>0.28.0</i><span><span data-l="ko">정의형 각주가 여러 줄을 허용(빈 줄은 허용하지 않음)한다</span><span data-l="en">allow definition style footnotes have multiple lines (not par)</span></span></li>
           </ul>
         </div>
       </div>
@@ -446,7 +447,7 @@
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 4.79 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 4.80 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·
