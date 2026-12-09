@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0300">ndhmd4tex 0.30.0</a></li>
 <li><a href="#ndhmd4tex-0291--ndhmd2html-0101">ndhmd4tex 0.29.1 / ndhmd2html 0.10.1</a></li>
 <li><a href="#ndhmd2html-0100">ndhmd2html 0.10.0</a></li>
 <li><a href="#ndhmd4tex-0290">ndhmd4tex 0.29.0</a></li>
@@ -206,6 +207,10 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0300">ndhmd4tex 0.30.0<a class="anchor" href="#ndhmd4tex-0300" aria-label="링크">#</a></h2>
+<ul>
+<li><code>dblfloat</code>: 2단 문서에서 양쪽 단을 가로지르는 <code>figure*</code>/<code>table*</code>. <code>:::{table dblfloat …}</code>, <code>:::{figure dblfloat …}</code>, <code>!캡션 (x.png){dblfloat}</code> 에서 단독 키(또는 <code>dblfloat=true</code>)로 쓰고, <code>dblfloat=false</code> 면 끈다. <code>:::{figure* …}</code> 처럼 이름 뒤에 <code>*</code> 를 붙여도 같다. <code>place</code> 를 안 주면 <code>htbp</code> 대신 <code>tbp</code>. 대상 환경은 <code>dblfloat_envs</code>(기본 figure, table); 템플릿이 <code>\begin{이름}</code> 을 담지 않거나 목록에 없는 환경, <code>wrap</code> 그림, 띄우지 않는 그림에서는 경고하고 무시한다. 이전에는 <code>![…]{dblfloat}</code> 가 <code>\includegraphics[dblfloat]</code> 로 새어 컴파일이 깨졌고 <code>:::{figure*}</code> 의 <code>*</code> 는 조용히 사라졌다. ndhmd2html 은 이 속성을 무시한다. 가이드 17.1절 <code>table</code> 속성 설명.</li>
+</ul>
 <h2 id="ndhmd4tex-0291--ndhmd2html-0101">ndhmd4tex 0.29.1 / ndhmd2html 0.10.1<a class="anchor" href="#ndhmd4tex-0291--ndhmd2html-0101" aria-label="링크">#</a></h2>
 <ul>
 <li>출력마다 다른 raw 조각을 코드 펜스로도 쓸 수 있다: <code>```{=typst}</code> ... <code>```</code>(Pandoc 의 raw 블록 표시). 그 포맷을 받는 출력에서만 통과하고 나머지에서는 통째로 버린다. 인라인 <code>...</code>{=포맷} 과 같은 규칙이다. ndhmd4tex 는 <code>raw_inline_formats</code>(latex tex raw)를, ndhmd2html 은 html·html5·xhtml 을 받고 latex/tex 는 raw LaTeX 블록과 같게 다룬다. 그냥 <code>```typst</code> 나 <code>```html</code> 은 이전처럼 코드를 <em>보여 주는</em> 블록이다. 이전에는 <code>```{=포맷}</code> 줄을 펜스로 알아보지 못해 안의 내용이 본문으로 읽혔다. 가이드 7.1절.</li>
