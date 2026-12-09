@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0310--ndhmd2html-0102">ndhmd4tex 0.31.0 / ndhmd2html 0.10.2</a></li>
 <li><a href="#ndhmd4tex-0300">ndhmd4tex 0.30.0</a></li>
 <li><a href="#ndhmd4tex-0291--ndhmd2html-0101">ndhmd4tex 0.29.1 / ndhmd2html 0.10.1</a></li>
 <li><a href="#ndhmd2html-0100">ndhmd2html 0.10.0</a></li>
@@ -207,6 +208,10 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0310--ndhmd2html-0102">ndhmd4tex 0.31.0 / ndhmd2html 0.10.2<a class="anchor" href="#ndhmd4tex-0310--ndhmd2html-0102" aria-label="링크">#</a></h2>
+<ul>
+<li>각주 꼬리표 <code>{markonly}</code>(→ <code>\footnotemark</code>)와 <code>{textonly}</code>(→ <code>\footnotetext{본문}</code>)를 기본 <code>notes</code> 에 추가. 본문은 <code>[^id]: …</code> 정의(또는 인라인 <code>^[…]{textonly}</code>)에서 온다. 각주가 둘 이상이면 양쪽에 같은 <code>opt=</code> 번호를 준다. description 의 용어 칸에 <code>\footnote</code> 가 있으면 본문이 사라지므로 경고하고 <code>{markonly}</code>/<code>{textonly}</code> 를 안내한다(출력은 바꾸지 않음). 용어 칸의 중괄호형 <code>{용어 [^1]{markonly}} ::</code> 처럼 한 단계의 <code>{..}</code> 를 품는 용어도 받는다. ndhmd2html 은 <code>markonly</code> 를 보통 각주로, <code>textonly</code> 를 빈 것으로 처리해 원고 하나로 된다. 가이드 각주 꼬리표 절.</li>
+</ul>
 <h2 id="ndhmd4tex-0300">ndhmd4tex 0.30.0<a class="anchor" href="#ndhmd4tex-0300" aria-label="링크">#</a></h2>
 <ul>
 <li><code>dblfloat</code>: 2단 문서에서 양쪽 단을 가로지르는 <code>figure*</code>/<code>table*</code>. <code>:::{table dblfloat …}</code>, <code>:::{figure dblfloat …}</code>, <code>!캡션 (x.png){dblfloat}</code> 에서 단독 키(또는 <code>dblfloat=true</code>)로 쓰고, <code>dblfloat=false</code> 면 끈다. <code>:::{figure* …}</code> 처럼 이름 뒤에 <code>*</code> 를 붙여도 같다. <code>place</code> 를 안 주면 <code>htbp</code> 대신 <code>tbp</code>. 대상 환경은 <code>dblfloat_envs</code>(기본 figure, table); 템플릿이 <code>\begin{이름}</code> 을 담지 않거나 목록에 없는 환경, <code>wrap</code> 그림, 띄우지 않는 그림에서는 경고하고 무시한다. 이전에는 <code>![…]{dblfloat}</code> 가 <code>\includegraphics[dblfloat]</code> 로 새어 컴파일이 깨졌고 <code>:::{figure*}</code> 의 <code>*</code> 는 조용히 사라졌다. ndhmd2html 은 이 속성을 무시한다. 가이드 17.1절 <code>table</code> 속성 설명.</li>

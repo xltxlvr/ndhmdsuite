@@ -1727,7 +1727,7 @@ index_template: '\myidx{%(text)s}{%(term)s}'</code></pre>
 <hr />
 <h3 id="id-162-각주의-종류-notes와-꼬리표">16.2. 각주의 종류 — <code>notes</code>와 꼬리표<a class="anchor" href="#id-162-각주의-종류-notes와-꼬리표" aria-label="링크">#</a></h3>
 <p>기본은 모든 각주가 <code>\footnote{…}</code>다. memoir의 <code>\sidefootnote</code>, <code>\pagenote</code>, <code>\footnoteA</code>/<code>\footnoteB</code>처럼 <strong>종류가 여럿</strong>이어야 할 때(비평판 등)는 mapping의 <code>notes</code>에 종류를 등록하고, 본문의 각주 바로 뒤에 <code>{이름}</code> 꼬리표로 고른다.</p>
-<pre><code class="language-yaml">notes:                       # 기본 등록분(default, side, page, sidepar, sidebar, verb)에 더해진다
+<pre><code class="language-yaml">notes:                       # 기본 등록분(default, side, page, sidepar, sidebar, verb, markonly, textonly)에 더해진다
   A: '\footnoteA%(opt)s{%(text)s}'
   B: '\footnoteB%(opt)s{%(text)s}'
   default: '\footnoteA%(opt)s{%(text)s}'   # 꼬리표 없는 각주의 종류를 바꾸려면</code></pre>
@@ -1739,12 +1739,15 @@ index_template: '\myidx{%(text)s}{%(term)s}'</code></pre>
 <tbody>
 <tr><td><code>{A}</code></td><td><code>notes</code>에 등록한 이름. 인라인 <code>^[…]</code>와 참조 <code>[^id]</code> 둘 다 받는다</td></tr>
 <tr><td><code>{A, opt=3}</code></td><td>번호 지정: <code>\footnoteA[3]{…}</code> (<code>opt="[3]"</code>도 된다)</td></tr>
+<tr><td><code>{markonly}</code></td><td>표지만: <code>\footnotemark</code> (본문은 내지 않는다)</td></tr>
+<tr><td><code>{textonly}</code></td><td>본문만: <code>\footnotetext{…}</code>. 본문은 정의 <code>[^id]: …</code> 에서 온다</td></tr>
 <tr><td><code>{sym}</code></td><td><code>\fnsymbol</code> 기호 각주(<code>*</code>, <code>†</code>, <code>‡</code>…). 번호는 문서 안 등장 순서대로 1, 2, 3…</td></tr>
 <tr><td><code>{sym=3}</code></td><td>기호 번호를 직접 지정(이후 자동 번호는 4부터 이어짐). <code>{sym=1}</code>로 다시 시작</td></tr>
 <tr><td><code>{A, sym}</code></td><td>종류와 함께: <code>\footnoteA</code> 계열에 같은 방식</td></tr>
 </tbody>
 </table></div>
 <ul>
+<li><strong>용어 칸의 각주.</strong> description 의 <code>{용어} ::</code> 칸은 상자 안에 조판되므로 <code>\footnote</code> 의 본문이 사라진다(번호만 남고 컴파일은 조용히 된다). 변환기는 경고만 하고 출력은 바꾸지 않는다. 용어 칸에는 <code>[^1]{markonly}</code> 를, 목록이 끝난 자리에 같은 <code>[^1]{textonly}</code> 만 한 줄로 두면 <code>\footnotemark</code> + <code>\footnotetext</code> 로 나간다(본문은 <code>[^1]: …</code> 정의에서 온다). 인라인 <code>^[…]{textonly}</code> 도 같다. 한 목록에 각주가 둘 이상이면 표지가 번호를 먼저 올려 버리므로 <strong>양쪽에 같은 번호를 직접 준다</strong>: <code>[^a]{markonly, opt=2}</code> … <code>[^a]{textonly, opt=2}</code>. <code>\caption</code>·<code>\section</code> 같은 움직이는 인자와 tabular·tcolorbox 안은 다루지 않는다. ndhmd2html 은 <code>markonly</code> 를 보통 각주로, <code>textonly</code> 를 빈 것으로 처리하므로 원고 하나로 된다.</li>
 <li>템플릿에는 <code>%(text)s</code>(본문)와 <code>%(opt)s</code>(<code>[3]</code> 또는 빈 문자열)를 쓴다. 예전 꼴 <code>%s</code> 하나만 써도 된다.</li>
 <li><strong><code>sym</code>은 일반 번호 카운터를 건드리지 않는다.</strong> 내부적으로 <code>{\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote[N]{…}}</code>로 나가며, 번호를 지정한 <code>\footnote[N]</code>은 카운터를 올리지 않기 때문에 저장·복원 코드가 필요 없다. <code>\fnsymbol</code>은 기호가 9개뿐이라 10번째부터 경고한다. 보장하는 것은 <code>\footnote</code> 계열(<code>\footnoteA</code> 포함)뿐이다.</li>
 <li>등록되지 않은 이름(<code>{sidee}</code>)은 꼬리표로 읽지 않고 <strong>경고 후 본문에 그대로 남는다</strong>(LaTeX에서는 조용히 사라지므로 오타를 알려 주는 것이다). 이 경고는 변환할 때 나온다 — <code>--lint</code>는 mapping을 읽지 않아 등록 여부를 알 수 없다. <code>{\bfseries x}</code>처럼 역슬래시가 든 것이나 <code>{}</code>는 꼬리표가 아니므로 경고 없이 예전처럼 본문에 남는다.</li>
