@@ -1,0 +1,124 @@
+# ndhmd2typst 0.1.13 (시제품)
+
+ndhmd 원고를 Typst 로 바꾼다. `ndhmd2typst.py` 와 `ndhmd.typ` 를 `ndhmd4tex.py` 가 있는 폴더(저장소의 `script/`)에 둔다.
+
+## 실행
+
+    pip install pyyaml typst
+    python ndhmd2typst.py 원고.md           # 원고.typ
+    python ndhmd2typst.py 원고.md --pdf     # PDF 까지
+    python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 에 받아서
+
+처음 컴파일할 때 Typst 가 mitex 0.2.7 패키지를 내려받으므로 인터넷 연결이 필요하다.
+`setup:` 파일을 못 찾으면 `NDHMARKDOWN_RESOURCE_DIRECTORY` 를 확인한다.
+
+## 만들어지는 파일
+
+| 파일 | 내용 | 덮어쓰기 |
+|---|---|---|
+| `원고.typ` | 본문 | 매번 |
+| `ndhmd.typ` | 기본 함수 정의 | 매번 |
+| `원고_style.typ` | 사용자 꾸밈 | 처음 한 번만 만듦 |
+
+## 꾸미기 (`원고_style.typ`)
+
+    #import "ndhmd.typ": *
+
+    #let dotemph(body) = underline(body)        // 같은 이름을 다시 정의
+    #let style(body) = {
+      show: ndhmd-doc.with(paper: "a5", size: 9.5pt, linestretch: 1.3)
+      show heading.where(level: 1): set text(1.3em)
+      body
+    }
+
+여러 원고가 함께 쓰려면 `--style mybook.typ` 또는 front matter 의
+
+    mappingrule+: |
+      typst:
+        style: mybook.typ
+        macros: {MiniPostIt: minipostit}      # \MiniPostIt -> #minipostit
+        environments: {postit: postit}        # :::{postit} -> #postit[...]
+
+## raw Typst (`{=typst}`)
+
+`ndhmd4tex.py` 0.29.1 이상이 필요하다.
+
+    ```{=typst}
+    #set text(fill: navy)
+    ```
+
+    문장 안에서는 `#h(2em)`{=typst} 처럼 쓴다.
+
+- `{=typst}` 는 Typst 출력에만 그대로 들어가고, `ndhmd4tex` 는 통째로 버린다.
+- `{=latex}` `{=tex}` `{=raw}` `{=html}` 은 Typst 출력에서 경고 없이 버린다.
+- `=` 이 없는 ```` ```typst ```` 는 지금까지처럼 코드를 보여 주는 블록이다.
+- 환경(`:::`)이나 인용 안의 `#set` `#let` 은 그 블록 안에서만 유효하다(Typst 의 범위 규칙).
+- `#set` `#let` 만 담은 블록은 앞뒤 문단의 들여쓰기에 관여하지 않는다.
+
+## 되는 것
+
+제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 `||`, 인라인 서식·방점, 각주, 색인(`!` `@` 포함),
+상호참조(`[#..]` `[page:..]` `[E:..]` 등)와 조사, 그림(참조식 `![][이름]`, URL, `width=` `height=` `wrap`), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용, 코드, 수식(mitex),
+정리류·abstract·boxedt 환경, `{{포함}}`.
+
+## 아직 안 되는 것
+
+- 문헌 인용과 목록, `thebibliography`
+- raw LaTeX (TikZ, tabular/tblr, `{{tex:..}}`), `external`, `showexam`, Beamer, RTL 설정
+- PDF↔원고 찾기(`--syncinfo`)
+- `align` 의 행별 번호와 둘째 이후 라벨
+- `preamble:` `class:` `classoption:` 의 LaTeX 설정 (용지는 `원고_style.typ` 에서)
+- mitex 가 모르는 수식 명령은 컴파일 전체를 멈춘다
+
+## 알아 둘 점
+
+- 한글은 음절 사이에서 줄을 바꾸고, 라틴 문자 구간은 영어 규칙으로 분철한다. 다른 구미어가
+  본문인 문서는 `원고_style.typ` 에서 조정이 필요하다.
+- 행간은 `linestretch: 1.3` (10pt 에서 기준선 간격 15.6pt).
+- 조사는 `\은` `\는` 처럼 적은 것만 골라 준다. LaTeX 의 `ksjosaref` 처럼 글자로 적은 조사를
+  바꾸지는 않는다.
+- 제목·인용·운문·수식 블록 뒤에 빈 줄을 두고 시작하는 문단은 들여 쓴다(`#parindent`).
+- 인용문은 좌우 2.5em 을 들인다. `원고_style.typ` 의 `ndhmd-doc` 에 `quote-margin:` 으로 바꾼다.
+- `wrap` 은 `wrap-it` 패키지를 쓴다. 그림 줄에 이어 쓴 **한 문단**만 둘러싸고, 그 문단은 들여 쓰지 않는다.
+  `wrapspec` 은 `l`/`r` 만 옮긴다.
+- URL 그림 캐시(`_images/`)는 ndhmd4tex 와 같다. 한 번 받아 둔 것은 옵션 없이도 쓴다.
+- `\<4...>` 를 『 』 로 옮긴 것은 임시 대응이다(`vqt` 함수에서 바꾼다).
+
+## 문서 언어와 간격, 2단, multicols, dblfloat, 각주 짝, toplevel (0.1.10)
+
+- `원고_style.typ` 의 `ndhmd-doc.with(lang: "ko" | "en")` 한 줄로 요약/Abstract, 그림/Figure, 표/Table, 정리/Theorem, 증명/Proof, 차례/Contents, 캡션 구분(`. ` / `: `), 날짜 표기(`2026년 12월 7일` / `December 7, 2026`)가 함께 바뀐다. 컴파일 뒤에 이 값만 고쳐도 된다.
+- 낱말 하나만 바꾸려면 `labels: (abstract: [초록], figure: [Fig.])`.
+- 처음 `_style.typ` 을 만들 때의 `lang` 은 메타데이터 `lang:`, 없으면 preamble 의 `\usepackage[english]{babel}`, 그것도 없으면 한글 글자의 비율로 고른다. 영어면 `linestretch: 1.0` 으로 시작한다.
+- `\today` 는 변환할 때가 아니라 컴파일할 때의 날짜로 찍힌다(`lang` 을 따른다).
+- 제목 블록, abstract, 제목(section 계열)의 크기와 간격은 LaTeX article 클래스에 맞춘 값이다(10pt 기준). `heading-sizes`, `heading-above`, `heading-below`, `heading-gap`(번호와 제목 사이, 기본 1em)으로 바꾼다.
+- `\verb|…|` 는 raw 로, TeX 식 따옴표 ``…'' 는 “…” 로 옮긴다.
+- `first-indent:` (`true`/`false`/`auto`) 는 제목·인용·수식 뒤의 첫 문단을 들여쓸지 정한다. `auto` 는 `lang` 을 따라 ko 는 `true`, en 은 `false`(LaTeX article 처럼 이어지는 문단만 들여씀). 처음 만드는 `_style.typ` 에 `lang` 과 함께 적힌다.
+- 문헌 인용(`[@key]`)과 `bibliography:`/`thebibliography` 는 아직 구현되지 않았다. 출력 `.typ` 끝에 그 사실을 주석으로 남기고 변환 때 경고한다.
+- `--init-setup`: 내장 `ndhmd.typ` 를 현재 폴더에 꺼내고 끝낸다(이미 있으면 덮어쓰지 않고 오류). 변환할 때는 원고 폴더 → 작업 폴더 → 내장본 순서로 `ndhmd.typ` 를 찾아 쓰므로, 꺼낸 것을 고치면 그대로 반영되고 변환기가 덮어쓰지 않는다.
+- 한국어(`lang: "ko"`)의 기본 모양은 oblivoir(article 꼴)에 맞췄다: 제목 14.4pt, 저자·날짜 11pt, 장·절 제목 12pt/11pt 굵게(번호와 제목 사이 1em), 들여쓰기 1.5em, 제목 뒤 첫 문단은 들여쓰지 않음, 줄 간격 `linestretch: 1.33`(기준선 간격 약 15.9pt), 차례의 들여쓰기. 영어는 LaTeX article 값이다. 여백의 기본값은 모든 언어에서 `1in`.
+- 따로 정할 수 있는 값: `margin`, `indent`, `first-indent`, `heading-sizes`, `heading-above`, `heading-below`, `heading-gap`.
+- 그림·표(float) 위아래 간격 `float-gap`(기본 1.2em ≈ LaTeX 의 \intextsep 12pt, 문단 간격에 \medskipamount 를 더한 값).
+- 2단 조판: `classoption: twocolumn` 이면 `_style.typ` 에 `column-count: 2` 가 적히고, 제목 블록은 두 단에 걸쳐 맨 위에 놓인다(단 간격 `column-gap`, 기본 1em). `\AmS`, `\hologo{plainTeX}` 도 글자로 옮긴다.
+- 문서 중간의 다단: `:::{multicols raw="{2}"}` … `:::` (ndhmd4tex 의 `\begin{multicols}{2}` 와 같은 원고). Typst 의 columns 는 단 높이의 균형을 맞추지 않으므로 한 단 폭으로 잰 높이를 단 수로 나누고 두 줄 여유를 더해 높이로 준다(단 길이가 두 줄 안팎 다를 수 있다). 위아래 간격은 `\multicolsep` 처럼 12pt.
+- `dblfloat`(LaTeX 의 `figure*`, `table*`): 그림 `![설명](그림){dblfloat}`, 환경 `:::{figure dblfloat …}` 또는 `:::{figure* …}`, 표 `:::{table* …}`. 2단 문서에서는 두 단에 걸쳐 쪽 위에 띄우고(`#dblfloat[…]`), 1단 문서에서는 평범한 float 로 둔다. `dblfloat` 키를 읽으려면 ndhmd4tex 0.30.0 이상이 필요하다(이전 판은 이 키를 무시한다). wrap 그림이나 대체텍스트·캡션이 없는 그림·표에는 쓰이지 않고 경고한다.
+- 아직 없음: 단 사이 세로선(`\columnseprule`).
+- 변경 내역은 [ndhmd2typst 변경 이력](ndhmd2typst-changelog.html).
+- 각주 `{markonly}` / `{textonly}`(ndhmd4tex 0.31.0 이상): LaTeX 의 `\footnotemark`/`\footnotetext` 짝이다. Typst 의 footnote 는 설명 목록의 용어 칸 같은 곳에서도 본문이 살아 있으므로, `markonly` 자리에서 번호와 본문을 함께 내고 `textonly` 는 아무것도 내지 않는다(각주가 두 번 나오지 않는다). `{textonly, opt=1}` 처럼 옵션이 붙어도 같다.
+- `toplevel: chapter`(report/book 꼴): `#` 이 장이 된다. `_style.typ` 에 `chapters: true` 가 적히고, 장 제목은 새 쪽에서 "제 N 장"/"Chapter N"(`\huge`) 줄과 제목(`\Huge`)으로 나온다(위 50pt, 아래 40pt). 절 이하는 한 단계씩 내려 article 의 장·절 값으로 조판한다. 그림·표·수식·정리 번호는 `1.1` 처럼 장 번호가 앞에 붙고 장마다 0 으로 돌아간다. `\maketitle` 은 제목 쪽을 따로 만들고 다음 쪽을 1쪽으로 센다. 차례는 장을 굵게, 절을 1.5em 안쪽으로 둔다.
+- `toplevel: part`: `#` 이 부(`제 I 부`/`Part I`, 쪽 가운데)가 되고 `##` 이 장이다. 부는 차례에 오르지만 장 번호를 세지 않는다.
+- 장·부 제목의 크기와 간격은 `ndhmd.typ` 의 `ndhmd-doc`(show heading) 안에 직접 적혀 있다. 고치려면 `--init-setup` 으로 꺼낸 `ndhmd.typ` 를 손본다.
+
+## 그림 폴더 `graphicspath:` (0.1.11)
+- 머리말의 `graphicspath: ["./", "figures/"]`(문자열 하나도 가능)를 읽는다. 그림 경로는 원고 폴더 → `graphicspath:` 의 폴더 순으로 찾고, 확장자를 생략하면 png, jpg, jpeg, svg, pdf 순으로 붙여 본다.
+- 찾은 그림은 폴더 구조 그대로 출력 폴더에 복사된다(`figures/a.png` → `<출력>/figures/a.png`).
+- 원고 폴더 밖을 가리키는 절대 경로는 Typst 가 프로젝트 바깥 파일을 읽지 못하므로 경고하고 건너뛴다.
+
+## 쪽 머리글 `page-style` (0.1.13)
+- `_style.typ` 의 `page-style: "headings" | "plain"`. `toplevel: chapter/part` 문서의 기본은 `"headings"`, article 은 `"plain"`(쪽 번호만 꼬리글 가운데). 새로 만드는 장 문서의 `_style.typ` 에는 `"plain"` 으로 되돌리는 주석 줄이 들어간다.
+- `"headings"` 의 모양은 `lang` 에 따른다.
+  - ko: oblivoir 의 `hangul` 쪽 스타일. 홀수쪽(oneside 는 모든 쪽)은 오른쪽 끝에 절 제목(번호 없이, 본문의 0.9배)과 쪽 번호(고딕, 2em 칸), 짝수쪽은 왼쪽 끝에 쪽 번호와 "제 N 장 장 제목". 머리글 선과 꼬리글은 없다.
+  - en: LaTeX 의 `headings`. 홀수쪽은 왼쪽에 `1.1. SECTION TITLE`, 오른쪽 끝에 쪽 번호. 짝수쪽은 왼쪽 끝에 쪽 번호, 오른쪽에 `CHAPTER 1. CHAPTER TITLE`(대문자, 기울임). oneside 는 모든 쪽이 `CHAPTER 1. CHAPTER TITLE`···쪽 번호.
+- 장·부·차례가 시작하는 쪽은 머리글 없이 꼬리글 가운데에 쪽 번호가 놓인다. 번호 없는 장(차례 등)의 표지는 제목만(en 은 대문자).
+- 절 표지는 그 쪽에서 처음 시작하는 절, 없으면 앞에서 가장 가까운 절이다. 장이 시작한 뒤 첫 절 앞의 쪽은 절 표지가 비어 쪽 번호만 나온다.
+- `classoption: twoside` 이면 `twoside: true` 가 적힌다. 양면에서는 홀짝 쪽의 머리글이 서로 다르고, 장·부는 홀수쪽에서 시작하며, 그러려고 끼는 빈 쪽에는 머리글과 꼬리글이 없다. 제목 쪽(`\maketitle`) 뒷면도 비워서 1쪽이 오른쪽에 오게 한다.
+- ko 의 쪽 번호 글꼴은 `pagenum-font`(기본 New Computer Modern Sans → Noto Sans CJK KR). 머리글 위치와 크기는 Typst 기본(`header-ascent`)이고 oblivoir 와 LaTeX 결과에 수치로 맞추지 않았다.

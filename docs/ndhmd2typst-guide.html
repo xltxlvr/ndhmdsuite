@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ndhmd2typst 사용법 — ndhmdSuite</title>
+<meta name="description" content="ndhmd2typst 0.1.13 (시제품) · ndhmd 원고를 Typst 로">
+<link rel="icon" href="../assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/icon-64.png" alt="" width="26" height="26"><span class="bt">ndhmd<span>Suite</span></span></a>
+    <nav>
+      <a href="index.html">문서</a>
+      <a href="../index.html#download">다운로드</a>
+    </nav>
+    <div class="search">
+      <input id="q" type="search" placeholder="문서 검색…" autocomplete="off" aria-label="문서 검색">
+      <div id="results" class="results" hidden></div>
+    </div>
+  </div>
+</header>
+<div class="layout">
+  <aside class="side" id="side">
+    <button class="side-toggle" id="sideToggle" type="button">목차</button>
+    <nav class="toc" aria-label="목차">
+<ul class="toc-list">
+<li><a href="#실행">실행</a></li>
+<li><a href="#만들어지는-파일">만들어지는 파일</a></li>
+<li><a href="#꾸미기-원고_styletyp">꾸미기 (원고_style.typ)</a></li>
+<li><a href="#raw-typst-typst">raw Typst ({=typst})</a></li>
+<li><a href="#되는-것">되는 것</a></li>
+<li><a href="#아직-안-되는-것">아직 안 되는 것</a></li>
+<li><a href="#알아-둘-점">알아 둘 점</a></li>
+<li><a href="#문서-언어와-간격-2단-multicols-dblfloat-각주-짝-toplevel-0110">문서 언어와 간격, 2단, multicols, dblfloat, 각주 짝, toplevel (0.1.10)</a></li>
+<li><a href="#그림-폴더-graphicspath-0111">그림 폴더 graphicspath: (0.1.11)</a></li>
+<li><a href="#쪽-머리글-page-style-0113">쪽 머리글 page-style (0.1.13)</a></li>
+</ul>
+    </nav>
+  </aside>
+  <main class="doc">
+    <div class="doc-head">
+      <h1 class="doc-title">ndhmd2typst 사용법</h1>
+      <p class="doc-sub">ndhmd2typst 0.1.13 (시제품) · ndhmd 원고를 Typst 로</p>
+    </div>
+<h1 id="ndhmd2typst-0113-시제품">ndhmd2typst 0.1.13 (시제품)<a class="anchor" href="#ndhmd2typst-0113-시제품" aria-label="링크">#</a></h1>
+<p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
+<h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
+<pre><code>pip install pyyaml typst
+python ndhmd2typst.py 원고.md           # 원고.typ
+python ndhmd2typst.py 원고.md --pdf     # PDF 까지
+python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 에 받아서</code></pre>
+<p>처음 컴파일할 때 Typst 가 mitex 0.2.7 패키지를 내려받으므로 인터넷 연결이 필요하다. <code>setup:</code> 파일을 못 찾으면 <code>NDHMARKDOWN_RESOURCE_DIRECTORY</code> 를 확인한다.</p>
+<h2 id="만들어지는-파일">만들어지는 파일<a class="anchor" href="#만들어지는-파일" aria-label="링크">#</a></h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>파일</th>
+<th>내용</th>
+<th>덮어쓰기</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>원고.typ</code></td>
+<td>본문</td>
+<td>매번</td>
+</tr>
+<tr>
+<td><code>ndhmd.typ</code></td>
+<td>기본 함수 정의</td>
+<td>매번</td>
+</tr>
+<tr>
+<td><code>원고_style.typ</code></td>
+<td>사용자 꾸밈</td>
+<td>처음 한 번만 만듦</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="꾸미기-원고_styletyp">꾸미기 (<code>원고_style.typ</code>)<a class="anchor" href="#꾸미기-원고_styletyp" aria-label="링크">#</a></h2>
+<pre><code>#import &quot;ndhmd.typ&quot;: *
+
+#let dotemph(body) = underline(body)        // 같은 이름을 다시 정의
+#let style(body) = {
+  show: ndhmd-doc.with(paper: &quot;a5&quot;, size: 9.5pt, linestretch: 1.3)
+  show heading.where(level: 1): set text(1.3em)
+  body
+}</code></pre>
+<p>여러 원고가 함께 쓰려면 <code>--style mybook.typ</code> 또는 front matter 의</p>
+<pre><code>mappingrule+: |
+  typst:
+    style: mybook.typ
+    macros: {MiniPostIt: minipostit}      # \MiniPostIt -&gt; #minipostit
+    environments: {postit: postit}        # :::{postit} -&gt; #postit[...]</code></pre>
+<h2 id="raw-typst-typst">raw Typst (<code>{=typst}</code>)<a class="anchor" href="#raw-typst-typst" aria-label="링크">#</a></h2>
+<p><code>ndhmd4tex.py</code> 0.29.1 이상이 필요하다.</p>
+<pre><code>```{=typst}
+#set text(fill: navy)
+```
+
+문장 안에서는 `#h(2em)`{=typst} 처럼 쓴다.</code></pre>
+<ul>
+<li><code>{=typst}</code> 는 Typst 출력에만 그대로 들어가고, <code>ndhmd4tex</code> 는 통째로 버린다.</li>
+<li><code>{=latex}</code> <code>{=tex}</code> <code>{=raw}</code> <code>{=html}</code> 은 Typst 출력에서 경고 없이 버린다.</li>
+<li><code>=</code> 이 없는 <code>```typst</code> 는 지금까지처럼 코드를 보여 주는 블록이다.</li>
+<li>환경(<code>:::</code>)이나 인용 안의 <code>#set</code> <code>#let</code> 은 그 블록 안에서만 유효하다(Typst 의 범위 규칙).</li>
+<li><code>#set</code> <code>#let</code> 만 담은 블록은 앞뒤 문단의 들여쓰기에 관여하지 않는다.</li>
+</ul>
+<h2 id="되는-것">되는 것<a class="anchor" href="#되는-것" aria-label="링크">#</a></h2>
+<p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, <code>{{포함}}</code>.</p>
+<h2 id="아직-안-되는-것">아직 안 되는 것<a class="anchor" href="#아직-안-되는-것" aria-label="링크">#</a></h2>
+<ul>
+<li>문헌 인용과 목록, <code>thebibliography</code></li>
+<li>raw LaTeX (TikZ, tabular/tblr, <code>{{tex:..}}</code>), <code>external</code>, <code>showexam</code>, Beamer, RTL 설정</li>
+<li>PDF↔︎원고 찾기(<code>--syncinfo</code>)</li>
+<li><code>align</code> 의 행별 번호와 둘째 이후 라벨</li>
+<li><code>preamble:</code> <code>class:</code> <code>classoption:</code> 의 LaTeX 설정 (용지는 <code>원고_style.typ</code> 에서)</li>
+<li>mitex 가 모르는 수식 명령은 컴파일 전체를 멈춘다</li>
+</ul>
+<h2 id="알아-둘-점">알아 둘 점<a class="anchor" href="#알아-둘-점" aria-label="링크">#</a></h2>
+<ul>
+<li>한글은 음절 사이에서 줄을 바꾸고, 라틴 문자 구간은 영어 규칙으로 분철한다. 다른 구미어가 본문인 문서는 <code>원고_style.typ</code> 에서 조정이 필요하다.</li>
+<li>행간은 <code>linestretch: 1.3</code> (10pt 에서 기준선 간격 15.6pt).</li>
+<li>조사는 <code>\은</code> <code>\는</code> 처럼 적은 것만 골라 준다. LaTeX 의 <code>ksjosaref</code> 처럼 글자로 적은 조사를 바꾸지는 않는다.</li>
+<li>제목·인용·운문·수식 블록 뒤에 빈 줄을 두고 시작하는 문단은 들여 쓴다(<code>#parindent</code>).</li>
+<li>인용문은 좌우 2.5em 을 들인다. <code>원고_style.typ</code> 의 <code>ndhmd-doc</code> 에 <code>quote-margin:</code> 으로 바꾼다.</li>
+<li><code>wrap</code> 은 <code>wrap-it</code> 패키지를 쓴다. 그림 줄에 이어 쓴 <strong>한 문단</strong>만 둘러싸고, 그 문단은 들여 쓰지 않는다. <code>wrapspec</code> 은 <code>l</code>/<code>r</code> 만 옮긴다.</li>
+<li>URL 그림 캐시(<code>_images/</code>)는 ndhmd4tex 와 같다. 한 번 받아 둔 것은 옵션 없이도 쓴다.</li>
+<li><code>\&lt;4...&gt;</code> 를 『 』 로 옮긴 것은 임시 대응이다(<code>vqt</code> 함수에서 바꾼다).</li>
+</ul>
+<h2 id="문서-언어와-간격-2단-multicols-dblfloat-각주-짝-toplevel-0110">문서 언어와 간격, 2단, multicols, dblfloat, 각주 짝, toplevel (0.1.10)<a class="anchor" href="#문서-언어와-간격-2단-multicols-dblfloat-각주-짝-toplevel-0110" aria-label="링크">#</a></h2>
+<ul>
+<li><code>원고_style.typ</code> 의 <code>ndhmd-doc.with(lang: "ko" | "en")</code> 한 줄로 요약/Abstract, 그림/Figure, 표/Table, 정리/Theorem, 증명/Proof, 차례/Contents, 캡션 구분(<code>. </code> / <code>: </code>), 날짜 표기(<code>2026년 12월 7일</code> / <code>December 7, 2026</code>)가 함께 바뀐다. 컴파일 뒤에 이 값만 고쳐도 된다.</li>
+<li>낱말 하나만 바꾸려면 <code>labels: (abstract: [초록], figure: [Fig.])</code>.</li>
+<li>처음 <code>_style.typ</code> 을 만들 때의 <code>lang</code> 은 메타데이터 <code>lang:</code>, 없으면 preamble 의 <code>\usepackage[english]{babel}</code>, 그것도 없으면 한글 글자의 비율로 고른다. 영어면 <code>linestretch: 1.0</code> 으로 시작한다.</li>
+<li><code>\today</code> 는 변환할 때가 아니라 컴파일할 때의 날짜로 찍힌다(<code>lang</code> 을 따른다).</li>
+<li>제목 블록, abstract, 제목(section 계열)의 크기와 간격은 LaTeX article 클래스에 맞춘 값이다(10pt 기준). <code>heading-sizes</code>, <code>heading-above</code>, <code>heading-below</code>, <code>heading-gap</code>(번호와 제목 사이, 기본 1em)으로 바꾼다.</li>
+<li><code>\verb|…|</code> 는 raw 로, TeX 식 따옴표 ``…'' 는 “…” 로 옮긴다.</li>
+<li><code>first-indent:</code> (<code>true</code>/<code>false</code>/<code>auto</code>) 는 제목·인용·수식 뒤의 첫 문단을 들여쓸지 정한다. <code>auto</code> 는 <code>lang</code> 을 따라 ko 는 <code>true</code>, en 은 <code>false</code>(LaTeX article 처럼 이어지는 문단만 들여씀). 처음 만드는 <code>_style.typ</code> 에 <code>lang</code> 과 함께 적힌다.</li>
+<li>문헌 인용(<code>[@key]</code>)과 <code>bibliography:</code>/<code>thebibliography</code> 는 아직 구현되지 않았다. 출력 <code>.typ</code> 끝에 그 사실을 주석으로 남기고 변환 때 경고한다.</li>
+<li><code>--init-setup</code>: 내장 <code>ndhmd.typ</code> 를 현재 폴더에 꺼내고 끝낸다(이미 있으면 덮어쓰지 않고 오류). 변환할 때는 원고 폴더 → 작업 폴더 → 내장본 순서로 <code>ndhmd.typ</code> 를 찾아 쓰므로, 꺼낸 것을 고치면 그대로 반영되고 변환기가 덮어쓰지 않는다.</li>
+<li>한국어(<code>lang: "ko"</code>)의 기본 모양은 oblivoir(article 꼴)에 맞췄다: 제목 14.4pt, 저자·날짜 11pt, 장·절 제목 12pt/11pt 굵게(번호와 제목 사이 1em), 들여쓰기 1.5em, 제목 뒤 첫 문단은 들여쓰지 않음, 줄 간격 <code>linestretch: 1.33</code>(기준선 간격 약 15.9pt), 차례의 들여쓰기. 영어는 LaTeX article 값이다. 여백의 기본값은 모든 언어에서 <code>1in</code>.</li>
+<li>따로 정할 수 있는 값: <code>margin</code>, <code>indent</code>, <code>first-indent</code>, <code>heading-sizes</code>, <code>heading-above</code>, <code>heading-below</code>, <code>heading-gap</code>.</li>
+<li>그림·표(float) 위아래 간격 <code>float-gap</code>(기본 1.2em ≈ LaTeX 의 \intextsep 12pt, 문단 간격에 \medskipamount 를 더한 값).</li>
+<li>2단 조판: <code>classoption: twocolumn</code> 이면 <code>_style.typ</code> 에 <code>column-count: 2</code> 가 적히고, 제목 블록은 두 단에 걸쳐 맨 위에 놓인다(단 간격 <code>column-gap</code>, 기본 1em). <code>\AmS</code>, <code>\hologo{plainTeX}</code> 도 글자로 옮긴다.</li>
+<li>문서 중간의 다단: <code>:::{multicols raw="{2}"}</code> … <code>:::</code> (ndhmd4tex 의 <code>\begin{multicols}{2}</code> 와 같은 원고). Typst 의 columns 는 단 높이의 균형을 맞추지 않으므로 한 단 폭으로 잰 높이를 단 수로 나누고 두 줄 여유를 더해 높이로 준다(단 길이가 두 줄 안팎 다를 수 있다). 위아래 간격은 <code>\multicolsep</code> 처럼 12pt.</li>
+<li><code>dblfloat</code>(LaTeX 의 <code>figure*</code>, <code>table*</code>): 그림 <code>!설명 (그림){dblfloat}</code>, 환경 <code>:::{figure dblfloat …}</code> 또는 <code>:::{figure* …}</code>, 표 <code>:::{table* …}</code>. 2단 문서에서는 두 단에 걸쳐 쪽 위에 띄우고(<code>#dblfloat[…]</code>), 1단 문서에서는 평범한 float 로 둔다. <code>dblfloat</code> 키를 읽으려면 ndhmd4tex 0.30.0 이상이 필요하다(이전 판은 이 키를 무시한다). wrap 그림이나 대체텍스트·캡션이 없는 그림·표에는 쓰이지 않고 경고한다.</li>
+<li>아직 없음: 단 사이 세로선(<code>\columnseprule</code>).</li>
+<li>변경 내역은 ndhmd2typst 변경 이력 (ndhmd2typst-changelog.html).</li>
+<li>각주 <code>{markonly}</code> / <code>{textonly}</code>(ndhmd4tex 0.31.0 이상): LaTeX 의 <code>\footnotemark</code>/<code>\footnotetext</code> 짝이다. Typst 의 footnote 는 설명 목록의 용어 칸 같은 곳에서도 본문이 살아 있으므로, <code>markonly</code> 자리에서 번호와 본문을 함께 내고 <code>textonly</code> 는 아무것도 내지 않는다(각주가 두 번 나오지 않는다). <code>{textonly, opt=1}</code> 처럼 옵션이 붙어도 같다.</li>
+<li><code>toplevel: chapter</code>(report/book 꼴): <code>#</code> 이 장이 된다. <code>_style.typ</code> 에 <code>chapters: true</code> 가 적히고, 장 제목은 새 쪽에서 "제 N 장"/"Chapter N"(<code>\huge</code>) 줄과 제목(<code>\Huge</code>)으로 나온다(위 50pt, 아래 40pt). 절 이하는 한 단계씩 내려 article 의 장·절 값으로 조판한다. 그림·표·수식·정리 번호는 <code>1.1</code> 처럼 장 번호가 앞에 붙고 장마다 0 으로 돌아간다. <code>\maketitle</code> 은 제목 쪽을 따로 만들고 다음 쪽을 1쪽으로 센다. 차례는 장을 굵게, 절을 1.5em 안쪽으로 둔다.</li>
+<li><code>toplevel: part</code>: <code>#</code> 이 부(<code>제 I 부</code>/<code>Part I</code>, 쪽 가운데)가 되고 <code>##</code> 이 장이다. 부는 차례에 오르지만 장 번호를 세지 않는다.</li>
+<li>장·부 제목의 크기와 간격은 <code>ndhmd.typ</code> 의 <code>ndhmd-doc</code>(show heading) 안에 직접 적혀 있다. 고치려면 <code>--init-setup</code> 으로 꺼낸 <code>ndhmd.typ</code> 를 손본다.</li>
+</ul>
+<h2 id="그림-폴더-graphicspath-0111">그림 폴더 <code>graphicspath:</code> (0.1.11)<a class="anchor" href="#그림-폴더-graphicspath-0111" aria-label="링크">#</a></h2>
+<ul>
+<li>머리말의 <code>graphicspath: ["./", "figures/"]</code>(문자열 하나도 가능)를 읽는다. 그림 경로는 원고 폴더 → <code>graphicspath:</code> 의 폴더 순으로 찾고, 확장자를 생략하면 png, jpg, jpeg, svg, pdf 순으로 붙여 본다.</li>
+<li>찾은 그림은 폴더 구조 그대로 출력 폴더에 복사된다(<code>figures/a.png</code> → <code>&lt;출력&gt;/figures/a.png</code>).</li>
+<li>원고 폴더 밖을 가리키는 절대 경로는 Typst 가 프로젝트 바깥 파일을 읽지 못하므로 경고하고 건너뛴다.</li>
+</ul>
+<h2 id="쪽-머리글-page-style-0113">쪽 머리글 <code>page-style</code> (0.1.13)<a class="anchor" href="#쪽-머리글-page-style-0113" aria-label="링크">#</a></h2>
+<ul>
+<li><code>_style.typ</code> 의 <code>page-style: "headings" | "plain"</code>. <code>toplevel: chapter/part</code> 문서의 기본은 <code>"headings"</code>, article 은 <code>"plain"</code>(쪽 번호만 꼬리글 가운데). 새로 만드는 장 문서의 <code>_style.typ</code> 에는 <code>"plain"</code> 으로 되돌리는 주석 줄이 들어간다.</li>
+<li><code>"headings"</code> 의 모양은 <code>lang</code> 에 따른다.
+<ul>
+<li>ko: oblivoir 의 <code>hangul</code> 쪽 스타일. 홀수쪽(oneside 는 모든 쪽)은 오른쪽 끝에 절 제목(번호 없이, 본문의 0.9배)과 쪽 번호(고딕, 2em 칸), 짝수쪽은 왼쪽 끝에 쪽 번호와 "제 N 장 장 제목". 머리글 선과 꼬리글은 없다.</li>
+<li>en: LaTeX 의 <code>headings</code>. 홀수쪽은 왼쪽에 <code>1.1. SECTION TITLE</code>, 오른쪽 끝에 쪽 번호. 짝수쪽은 왼쪽 끝에 쪽 번호, 오른쪽에 <code>CHAPTER 1. CHAPTER TITLE</code>(대문자, 기울임). oneside 는 모든 쪽이 <code>CHAPTER 1. CHAPTER TITLE</code>···쪽 번호.</li>
+</ul></li>
+<li>장·부·차례가 시작하는 쪽은 머리글 없이 꼬리글 가운데에 쪽 번호가 놓인다. 번호 없는 장(차례 등)의 표지는 제목만(en 은 대문자).</li>
+<li>절 표지는 그 쪽에서 처음 시작하는 절, 없으면 앞에서 가장 가까운 절이다. 장이 시작한 뒤 첫 절 앞의 쪽은 절 표지가 비어 쪽 번호만 나온다.</li>
+<li><code>classoption: twoside</code> 이면 <code>twoside: true</code> 가 적힌다. 양면에서는 홀짝 쪽의 머리글이 서로 다르고, 장·부는 홀수쪽에서 시작하며, 그러려고 끼는 빈 쪽에는 머리글과 꼬리글이 없다. 제목 쪽(<code>\maketitle</code>) 뒷면도 비워서 1쪽이 오른쪽에 오게 한다.</li>
+<li>ko 의 쪽 번호 글꼴은 <code>pagenum-font</code>(기본 New Computer Modern Sans → Noto Sans CJK KR). 머리글 위치와 크기는 Typst 기본(<code>header-ascent</code>)이고 oblivoir 와 LaTeX 결과에 수치로 맞추지 않았다.</li>
+</ul>
+
+<nav class="pager"><a href="ndhmd4tex-dialect-guide.html">← ndhmd4tex 방언 사양서</a></nav>
+  </main>
+</div>
+<script src="docs.js"></script>
+</body>
+</html>

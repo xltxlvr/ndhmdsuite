@@ -10,7 +10,7 @@
 <meta property="og:title" content="ndhmdSuite">
 <meta property="og:description" content="Markdown to TeX authoring suite: ndhmdwriter, ndhmd4tex, ksruncltex">
 <meta property="og:image" content="assets/icon-512.png">
-<meta name="description" content="ndhmdSuite: ndhmdwriter, ndhmd4tex, ksruncltex로 구성된 문서 저술·조판 도구 모음 / A document authoring and typesetting toolset.">
+<meta name="description" content="ndhmdSuite: markdown으로 쓰고 TeX으로 조판하는 문서 저술 도구 모음(ndhmdwriter, ndhmd4tex, ksruncltex, ndhmd2html, ndhmd2typst) / Write in markdown, typeset with TeX.">
 <style>
   :root{
     --bg:#fbfaf7; --fg:#1d1d1f; --muted:#6b6b70; --line:#e4e1d8;
@@ -133,6 +133,19 @@
   .box ul{margin:0; padding-left:1.2em; color:var(--muted); font-size:.95rem}
   .box li{margin:4px 0}
 
+  .prereq{border-color:var(--accent); background:var(--soft); margin-bottom:24px}
+  .prereq p{margin:0; font-size:.95rem}
+  .tools{margin-top:16px}
+  .tools dl{margin:0; display:grid; grid-template-columns:max-content 1fr; gap:8px 16px; font-size:.95rem}
+  .tools dt{font-weight:600; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9rem}
+  .tools dd{margin:0; color:var(--muted)}
+  .demo{align-items:start}
+  .demo pre{margin:0; padding:16px 18px; background:var(--code); border-radius:10px; overflow-x:auto; font-size:.84rem; line-height:1.55}
+  .demo pre code{background:none; padding:0}
+  .demo img{display:block; width:100%; height:auto; border-radius:10px; border:1px solid var(--line); background:#fff}
+  .demo .cap{margin:10px 0 0; font-size:.85rem; color:var(--muted)}
+  @media (max-width:640px){ .tools dl{grid-template-columns:1fr; gap:2px 0} .tools dd{margin-bottom:8px} }
+
   a.doclink{text-decoration:none; color:inherit}
   a.doclink:hover{border-color:var(--accent)}
   a.doclink h3{font-family:inherit}
@@ -164,9 +177,9 @@
     <nav>
       <a class="hide-s" href="#download"><span data-l="ko">다운로드</span><span data-l="en">Download</span></a>
       <a class="hide-s" href="#components"><span data-l="ko">구성 요소</span><span data-l="en">Components</span></a>
-      <a class="hide-s" href="#changes"><span data-l="ko">변경 이력</span><span data-l="en">Changes</span></a>
       <a class="hide-s" href="#install"><span data-l="ko">설치</span><span data-l="en">Install</span></a>
       <a href="#usage"><span data-l="ko">사용법</span><span data-l="en">Usage</span></a>
+      <a class="hide-s" href="#changes"><span data-l="ko">변경 이력</span><span data-l="en">Changes</span></a>
       <a class="hide-s" href="https://github.com/xltxlvr/ndhmdsuite/discussions" target="_blank" rel="noopener"><span data-l="ko">토론</span><span data-l="en">Discussions</span></a>
     </nav>
     <button class="lang" id="langBtn" type="button" aria-label="Switch language">English</button>
@@ -175,7 +188,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 4.83 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 4.84 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -194,6 +207,9 @@
       <a class="btn" href="https://drive.google.com/file/d/1dQT4PopISndgiN1GpeGi3Kxv1YclWI7a/view?usp=drive_link" target="_blank" rel="noopener">
         ⬇ <span data-l="ko">macOS · Intel (x86_64)</span><span data-l="en">macOS · Intel (x86_64)</span>
       </a>
+      <a class="btn" href="docs/quickstart.html">
+        📖 <span data-l="ko">빠른 시작</span><span data-l="en">Quick start</span>
+      </a>
       <a class="btn" href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener">
         🌐 <span data-l="ko">웹앱 체험 (beta)</span><span data-l="en">Try the web app (beta)</span>
       </a>
@@ -202,6 +218,9 @@
       </a>
     </div>
     <p class="meta">
+      <span data-l="ko"><b>먼저 TeX 배포판(TeX Live 또는 MiKTeX)이 있어야 합니다.</b> <a href="#install">설치 준비</a>를 보세요.</span>
+      <span data-l="en"><b>A TeX distribution (TeX Live or MiKTeX) must be installed first.</b> See <a href="#install">before you install</a>.</span>
+      <br>
       <span data-l="ko">설치 파일은 Google Drive에서 내려받습니다. Windows는 <code>ndhmdSuite_Setup.exe</code>, macOS는 dmg이며 <a href="#install-mac">설치 방법이 다릅니다</a>.</span>
       <span data-l="en">Installers are hosted on Google Drive: <code>ndhmdSuite_Setup.exe</code> for Windows, a dmg for macOS (<a href="#install-mac">installed differently</a>).</span>
       <br>
@@ -210,12 +229,55 @@
     </p>
   </div>
 
+  <section id="example">
+    <div class="wrap">
+      <h2><span data-l="ko">이렇게 씁니다</span><span data-l="en">What it looks like</span></h2>
+      <p class="sub">
+        <span data-l="ko">왼쪽처럼 markdown으로 쓰면 ndhmd4tex가 LaTeX으로 바꾸고 TeX이 조판해 오른쪽 PDF를 만듭니다. 제목, 수식, 각주, 방점(<code>^^…^^</code>)까지 원고 그대로입니다.</span>
+        <span data-l="en">Write markdown like the left; ndhmd4tex turns it into LaTeX and TeX typesets the PDF on the right, with title, math, footnotes and emphasis dots (<code>^^…^^</code>) straight from the manuscript.</span>
+      </p>
+      <div class="two demo">
+        <div>
+<pre><code>---
+title: 피타고라스 정리
+author: 홍길동
+date: 2026년 12월 11일
+---
+
+\maketitle
+
+# 정리
+
+직각삼각형의 빗변 $c$와 두 변 $a$, $b$ 사이에는
+다음 관계가 **언제나** 성립한다.[^1]
+
+$$
+a^2 + b^2 = c^2
+$$
+
+이 식을 ^^피타고라스 정리^^라고 부른다.
+
+# 증명
+
+넓이가 같은 두 정사각형을 *서로 다르게* 나누어 보면 된다.
+
+[^1]: 유클리드 『원론』 제1권 명제 47.</code></pre>
+          <p class="cap"><span data-l="ko">원고 (<code>sample.md</code>)</span><span data-l="en">Manuscript (<code>sample.md</code>)</span></p>
+        </div>
+        <div>
+          <img src="assets/sample-output.png" width="720" height="720" loading="lazy" alt="원고를 컴파일한 PDF: 제목·저자·날짜, 정리 절의 본문과 가운데 수식 a²+b²=c², 방점 찍힌 '피타고라스 정리', 증명 절, 쪽 아래 각주">
+          <p class="cap"><span data-l="ko">결과 PDF (첫 쪽에서 빈 부분을 줄임)</span><span data-l="en">Resulting PDF (first page, blank space trimmed)</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="components">
     <div class="wrap">
       <h2><span data-l="ko">구성 요소</span><span data-l="en">Components</span></h2>
       <p class="sub">
-        <span data-l="ko">세 도구 모두 GitHub에 소스가 공개되어 있습니다.</span>
-        <span data-l="en">All three tools are open on GitHub.</span>
+        <span data-l="ko">중심이 되는 세 도구와, 함께 설치되는 보조 도구들입니다. 모두 GitHub에 소스가 공개되어 있습니다.</span>
+        <span data-l="en">Three core tools plus the companion tools installed with them. All are open on GitHub.</span>
       </p>
       <div class="grid">
         <article class="card">
@@ -247,45 +309,16 @@
           <a class="repo" href="https://github.com/xltxlvr/ksruncltex" target="_blank" rel="noopener">github.com/xltxlvr/ksruncltex →</a>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section id="changes">
-    <div class="wrap">
-      <h2><span data-l="ko">버전과 최근 변경</span><span data-l="en">Versions &amp; recent changes</span></h2>
-      <p class="sub">
-        <span data-l="ko">현재 버전과 최근 수정 내용을 요약했습니다. 전체 이력: <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a></span>
-        <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a></span>
-      </p>
-      <div class="vers">
-        <div class="ver"><b>ndhmdwriter</b><span class="n">0.16.2</span></div>
-        <div class="ver"><b>ndhmd4tex</b><span class="n">0.31.0</span></div>
-        <div class="ver"><b>ndhmd2html</b><span class="n">0.10.2</span></div>
-        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.11</span></div>
-        <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
-        <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
-      </div>
-      <div class="two">
-        <div class="box log">
-          <h3>ndhmdwriter</h3>
-          <ul>
-            <li><i>0.16.2</i><span><span data-l="ko"><code>컴파일 ▶ Typst 산출물 지우기…</code> 추가, 서랍의 <code>컴파일 참고</code>에 <code>ndhmd.typ</code> 표시</span><span data-l="en">New <code>Compile ▶ Delete Typst outputs…</code>; the drawer now lists <code>ndhmd.typ</code></span></span></li>
-            <li><i>0.16.1</i><span><span data-l="ko">별표(*)를 사용하는 글머리 목록에서 이탤릭 마크업을 잘못 칠하던 구문 칼러링 수정</span><span data-l="en">fix syntax coloring about itemize-asterisk and italic markups</span></span></li>
-            <li><i>0.16.0</i><span><span data-l="ko">사용자 한자 사전 기능 추가</span><span data-l="en">hanja_dic user db</span></span></li>
-            <li><i>0.15.6</i><span><span data-l="ko"><code>typst로 내보내기</code>(ndhmd2typst) 메뉴 추가</span><span data-l="en">support ndhmd2typst version 0.1.3</span></span></li>
-            <li><i>0.15.4</i><span><span data-l="ko">ndhmd2html 0.10.0의<code>--pdf</code> 옵션 지원</span><span data-l="en">support ndhmd2html version 0.10.0</span></span></li>
-          </ul>
-        </div>
-        <div class="box log">
-          <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
-          <ul>
-            <li><i>ndhmd2typst 0.1.11</i><span><span data-l="ko">front matter의 <code>graphicspath:</code>를 읽음: 해당 경로에서 그림을 찾음</span><span data-l="en">reads <code>graphicspath:</code>: search given path to find graphic files</span></span></li>
-            <li><i>ndhmd2typst 0.1.10</i><span><span data-l="ko">front matter의 <code>toplevel: chapter|part</code>를 읽음: 장·부 제목 모양, 장별 번호(그림·표·수식·정리), 제목 쪽, 차례 모양</span><span data-l="en">reads <code>toplevel: chapter|part</code>: chapter/part headings, per-chapter numbering of figures, tables, equations and theorems, title page and contents</span></span></li>
-            <li><i>0.31.0</i><span><span data-l="ko">각주 꼬리표 <code>{markonly}</code>/<code>{textonly}</code> 추가: 설명 목록 용어 칸의 각주 문제를 해결. 원고 하나로 TeX·HTML 모두 지원 (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span><span data-l="en">footnote tags <code>{markonly}</code>/<code>{textonly}</code>, for footnotes in description-list terms; one manuscript works for TeX and HTML (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span></span></li>
-            <li><i>0.30.0</i><span><span data-l="ko">2단 문서에서 양쪽 단에 걸치는 <code>figure*</code>/<code>table*</code> 지원: <code>{dblfloat}</code> 속성 (ndhmd2typst 0.1.8)</span><span data-l="en">full-width <code>figure*</code>/<code>table*</code> in two-column documents via the <code>{dblfloat}</code> attribute (ndhmd2typst 0.1.8)</span></span></li>
-            <li><i>0.29.1</i><span><span data-l="ko">HTML과 typst 전용 속성을 적용한 코드 펜스. ndhmd2html 0.10.1, ndhmd2typst 0.1.4</span><span data-l="en">apply HTML or typst attributed code fences. ndhmd2html 0.10.1, ndhmd2typst 0.1.4</span></span></li>
-          </ul>
-        </div>
+      <div class="box tools">
+        <h3><span data-l="ko">함께 들어 있는 도구</span><span data-l="en">Also included</span></h3>
+        <dl>
+          <dt>ndhmd2html</dt>
+          <dd><span data-l="ko">같은 원고를 HTML/XHTML로 바꿉니다. <code>--pdf</code>로 LaTeX 없이 PDF도 만듭니다.</span><span data-l="en">Turns the same manuscripts into HTML/XHTML, or straight into PDF with <code>--pdf</code> (no LaTeX).</span></dd>
+          <dt>ndhmd2typst</dt>
+          <dd><span data-l="ko">같은 원고를 Typst로 바꿉니다(시제품). <a href="docs/ndhmd2typst-guide.html">사용법</a></span><span data-l="en">Turns the same manuscripts into Typst (prototype). <a href="docs/ndhmd2typst-guide.html">Guide (Korean)</a></span></dd>
+          <dt>ndhmdsync</dt>
+          <dd><span data-l="ko">SyncTeX로 PDF와 원고 <code>.md</code> 사이를 오갑니다. ndhmdwriter가 정방향·역방향 검색에 씁니다.</span><span data-l="en">Jumps between the PDF and the source <code>.md</code> via SyncTeX; ndhmdwriter uses it for forward and inverse search.</span></dd>
+        </dl>
       </div>
     </div>
   </section>
@@ -297,6 +330,13 @@
         <span data-l="ko">Windows는 설치 프로그램 하나로 끝납니다. macOS는 <a href="#install-mac">아래</a>를 보세요. (제거: <a href="#uninstall-mac">macOS 제거</a>)</span>
         <span data-l="en">On Windows a single installer does everything. For macOS, <a href="#install-mac">see below</a>. (Removal: <a href="#uninstall-mac">macOS uninstallation</a>)</span>
       </p>
+      <div class="box prereq">
+        <h3><span data-l="ko">설치 준비: TeX 배포판</span><span data-l="en">Before you install: a TeX distribution</span></h3>
+        <p>
+          <span data-l="ko">PDF는 TeX이 조판하므로 <a href="https://tug.org/texlive/" target="_blank" rel="noopener">TeX Live</a>(2026 계열; macOS는 <a href="https://tug.org/mactex/" target="_blank" rel="noopener">MacTeX</a>) 또는 Windows의 <a href="https://miktex.org/" target="_blank" rel="noopener">MiKTeX</a>을 먼저 설치해 두세요. ndhmdSuite 설치 프로그램은 TeX을 설치하지 않습니다. Windows에서는 Python을 따로 설치할 필요가 없습니다.</span>
+          <span data-l="en">TeX does the typesetting, so install <a href="https://tug.org/texlive/" target="_blank" rel="noopener">TeX Live</a> (2026 series; <a href="https://tug.org/mactex/" target="_blank" rel="noopener">MacTeX</a> on macOS) or <a href="https://miktex.org/" target="_blank" rel="noopener">MiKTeX</a> on Windows first. The ndhmdSuite installer does not install TeX. On Windows no separate Python is needed.</span>
+        </p>
+      </div>
       <ol class="steps">
         <li>
           <span data-l="ko"><code>ndhmdSuite_Setup.exe</code> 설치 파일을 내려받습니다.</span>
@@ -432,6 +472,10 @@
           <h3><span data-l="ko">ndhmd4tex 방언 사양서</span><span data-l="en">ndhmd4tex dialect guide</span></h3>
           <p><span data-l="ko">ndhmarkdown 문법 전체를 정리한 사양서.</span><span data-l="en">The complete ndhmarkdown syntax specification.</span></p>
         </a>
+        <a class="card doclink" href="docs/ndhmd2typst-guide.html">
+          <h3><span data-l="ko">ndhmd2typst 사용법</span><span data-l="en">ndhmd2typst guide</span></h3>
+          <p><span data-l="ko">ndhmd 원고를 Typst로 바꾸는 변환기(시제품): 실행, 꾸미기, raw Typst, 되는 것과 안 되는 것.</span><span data-l="en">Converting ndhmd manuscripts to Typst (prototype): running, styling, raw Typst, what works and what doesn't.</span></p>
+        </a>
         <a class="card doclink" href="https://github.com/xltxlvr/ndhmd4tex/tree/main/samples" target="_blank" rel="noopener">
           <h3><span data-l="ko">ndhmd4tex 예제 ↗</span><span data-l="en">ndhmd4tex samples ↗</span></h3>
           <p><span data-l="ko">논문·에세이·Beamer·참고문헌 등 바로 변환해 볼 수 있는 예제 원고 (GitHub).</span><span data-l="en">Sample manuscripts you can convert right away: article, essay, Beamer, bibliography and more (GitHub).</span></p>
@@ -446,11 +490,51 @@
       </p>
     </div>
   </section>
+
+  <section id="changes">
+    <div class="wrap">
+      <h2><span data-l="ko">버전과 최근 변경</span><span data-l="en">Versions &amp; recent changes</span></h2>
+      <p class="sub">
+        <span data-l="ko">현재 버전과 최근 수정 내용을 요약했습니다. 전체 이력: <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a> · <a href="docs/ndhmd2typst-changelog.html">ndhmd2typst</a></span>
+        <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a> · <a href="docs/ndhmd2typst-changelog.html">ndhmd2typst</a></span>
+      </p>
+      <div class="vers">
+        <div class="ver"><b>ndhmdwriter</b><span class="n">0.16.2</span></div>
+        <div class="ver"><b>ndhmd4tex</b><span class="n">0.31.0</span></div>
+        <div class="ver"><b>ndhmd2html</b><span class="n">0.10.2</span></div>
+        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.13</span></div>
+        <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
+        <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
+      </div>
+      <div class="two">
+        <div class="box log">
+          <h3>ndhmdwriter</h3>
+          <ul>
+            <li><i>0.16.2</i><span><span data-l="ko"><code>컴파일 ▶ Typst 산출물 지우기…</code> 추가, 서랍의 <code>컴파일 참고</code>에 <code>ndhmd.typ</code> 표시</span><span data-l="en">New <code>Compile ▶ Delete Typst outputs…</code>; the drawer now lists <code>ndhmd.typ</code></span></span></li>
+            <li><i>0.16.1</i><span><span data-l="ko">별표(*)를 사용하는 글머리 목록에서 이탤릭 마크업을 잘못 칠하던 구문 칼러링 수정</span><span data-l="en">fix syntax coloring about itemize-asterisk and italic markups</span></span></li>
+            <li><i>0.16.0</i><span><span data-l="ko">사용자 한자 사전 기능 추가</span><span data-l="en">hanja_dic user db</span></span></li>
+            <li><i>0.15.6</i><span><span data-l="ko"><code>typst로 내보내기</code>(ndhmd2typst) 메뉴 추가</span><span data-l="en">support ndhmd2typst version 0.1.3</span></span></li>
+            <li><i>0.15.4</i><span><span data-l="ko">ndhmd2html 0.10.0의<code>--pdf</code> 옵션 지원</span><span data-l="en">support ndhmd2html version 0.10.0</span></span></li>
+          </ul>
+        </div>
+        <div class="box log">
+          <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
+          <ul>
+            <li><i>ndhmd2typst 0.1.13</i><span><span data-l="ko">쪽 머리글 <code>page-style: "headings" | "plain"</code>: 장 문서의 기본은 <code>headings</code>(ko는 oblivoir <code>hangul</code> 모양, en은 LaTeX <code>headings</code>). <code>classoption: twoside</code>이면 장이 홀수쪽에서 시작</span><span data-l="en">running heads via <code>page-style: "headings" | "plain"</code>: chapter documents default to <code>headings</code> (oblivoir <code>hangul</code> style for ko, LaTeX <code>headings</code> for en); with <code>classoption: twoside</code> chapters start on odd pages</span></span></li>
+            <li><i>ndhmd2typst 0.1.11</i><span><span data-l="ko">front matter의 <code>graphicspath:</code>를 읽음: 해당 경로에서 그림을 찾음</span><span data-l="en">reads <code>graphicspath:</code>: search given path to find graphic files</span></span></li>
+            <li><i>ndhmd2typst 0.1.10</i><span><span data-l="ko">front matter의 <code>toplevel: chapter|part</code>를 읽음: 장·부 제목 모양, 장별 번호(그림·표·수식·정리), 제목 쪽, 차례 모양</span><span data-l="en">reads <code>toplevel: chapter|part</code>: chapter/part headings, per-chapter numbering of figures, tables, equations and theorems, title page and contents</span></span></li>
+            <li><i>0.31.0</i><span><span data-l="ko">각주 꼬리표 <code>{markonly}</code>/<code>{textonly}</code> 추가: 설명 목록 용어 칸의 각주 문제를 해결. 원고 하나로 TeX·HTML 모두 지원 (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span><span data-l="en">footnote tags <code>{markonly}</code>/<code>{textonly}</code>, for footnotes in description-list terms; one manuscript works for TeX and HTML (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span></span></li>
+            <li><i>0.30.0</i><span><span data-l="ko">2단 문서에서 양쪽 단에 걸치는 <code>figure*</code>/<code>table*</code> 지원: <code>{dblfloat}</code> 속성 (ndhmd2typst 0.1.8)</span><span data-l="en">full-width <code>figure*</code>/<code>table*</code> in two-column documents via the <code>{dblfloat}</code> attribute (ndhmd2typst 0.1.8)</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 4.83 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 4.84 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·
