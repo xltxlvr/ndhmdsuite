@@ -139,6 +139,13 @@
   .tools dl{margin:0; display:grid; grid-template-columns:max-content 1fr; gap:8px 16px; font-size:.95rem}
   .tools dt{font-weight:600; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9rem}
   .tools dd{margin:0; color:var(--muted)}
+  .feats{margin-top:28px; grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+  .feats .card h3{font-family:inherit}
+  .feats .card p{margin-bottom:12px}
+  .feats .fine{font-size:.82rem; color:var(--muted); margin:0 0 12px}
+  .feats .links{font-size:.92rem; font-weight:600}
+  .feats .links a{text-decoration:none}
+  .feats .links a:hover{text-decoration:underline}
   .demo{align-items:start}
   .demo pre{margin:0; padding:16px 18px; background:var(--code); border-radius:10px; overflow-x:auto; font-size:.84rem; line-height:1.55}
   .demo pre code{background:none; padding:0}
@@ -194,8 +201,8 @@
       <h1>ndhmdSuite</h1>
     </div>
     <p class="lead">
-      <span data-l="ko">문서 저술과 조판을 위한 통합 도구 모음. 전용 편집기 ndhmdwriter와 변환기 ndhmd4tex, 컴파일 래퍼 ksruncltex를 한 번에 설치합니다.</span>
-      <span data-l="en">A comprehensive toolset for document authoring and compilation: the ndhmdwriter editor, the ndhmd4tex converter, and the ksruncltex compilation wrapper, installed in one step.</span>
+      <span data-l="ko">LaTeX 명령 대신 markdown으로 쓰고, 조판은 TeX에 맡기세요. 한글 조판에 맞춘 문법과 전용 편집기로 짧은 글부터 여러 장짜리 책까지 같은 방식으로 만듭니다.</span>
+      <span data-l="en">Write in markdown instead of LaTeX commands and let TeX do the typesetting. A syntax built for Korean typesetting and a dedicated editor take you from a short article to a multi-chapter book the same way.</span>
     </p>
     <div class="cta">
       <a class="btn primary" id="download" href="https://drive.google.com/file/d/1sEWJ3L15oYN1hjQyb1cUia1nzbuv5Cuu/view?usp=sharing" target="_blank" rel="noopener">
@@ -268,6 +275,30 @@ $$
           <img src="assets/sample-output.png" width="720" height="720" loading="lazy" alt="원고를 컴파일한 PDF: 제목·저자·날짜, 정리 절의 본문과 가운데 수식 a²+b²=c², 방점 찍힌 '피타고라스 정리', 증명 절, 쪽 아래 각주">
           <p class="cap"><span data-l="ko">결과 PDF (첫 쪽에서 빈 부분을 줄임)</span><span data-l="en">Resulting PDF (first page, blank space trimmed)</span></p>
         </div>
+      </div>
+      <div class="grid feats">
+        <article class="card">
+          <h3><span data-l="ko">여러 파일로 한 권의 책</span><span data-l="en">One book from many files</span></h3>
+          <p><span data-l="ko">장마다 원고를 따로 두고 책 원고에서 <code>{{ch1.md}}</code> 한 줄로 불러옵니다. 서랍에서 끌어다 놓으면 편집기가 줄을 대신 고치고, 책 전체 또는 이 장만 컴파일할 수 있습니다.</span><span data-l="en">Keep each chapter in its own file and pull it into the book with a single <code>{{ch1.md}}</code> line. Drag files in the drawer and the editor rewrites the lines; compile the whole book or just one chapter.</span></p>
+          <div class="links"><a href="docs/quickstart.html#여러-파일로-책-만들기"><span data-l="ko">여러 파일로 책 만들기 →</span><span data-l="en">Building a book (Korean) →</span></a></div>
+        </article>
+        <article class="card">
+          <h3><span data-l="ko">PDF와 원고 사이 오가기</span><span data-l="en">Jump between PDF and source</span></h3>
+          <p><span data-l="ko">원고의 커서 자리를 PDF에서 바로 보고, PDF를 더블클릭하면 원고의 해당 줄로 돌아옵니다(ndhmdsync, SyncTeX).</span><span data-l="en">See the cursor position in the PDF, and double-click the PDF to return to that line of the manuscript (ndhmdsync, SyncTeX).</span></p>
+          <p class="fine"><span data-l="ko">PDF→원고 방향은 SumatraPDF나 Skim에 처음 한 번 설정이 필요합니다.</span><span data-l="en">PDF-to-source needs a one-time setup in SumatraPDF or Skim.</span></p>
+          <div class="links"><a href="docs/quickstart.html#원고와-pdf-오가기"><span data-l="ko">설정 방법 →</span><span data-l="en">How to set it up (Korean) →</span></a></div>
+        </article>
+        <article class="card">
+          <h3><span data-l="ko">원고 하나, 여러 출력</span><span data-l="en">One manuscript, several outputs</span></h3>
+          <p><span data-l="ko">같은 원고를 LaTeX/PDF(ndhmd4tex), HTML(ndhmd2html), Typst(ndhmd2typst)로 바꿉니다. 출력마다 원고를 따로 두지 않아도 됩니다(Typst는 시제품이라 raw LaTeX·문헌 인용 등은 아직 안 됩니다).</span><span data-l="en">Turn the same manuscript into LaTeX/PDF (ndhmd4tex), HTML (ndhmd2html) or Typst (ndhmd2typst), without keeping a separate copy for each (Typst is a prototype: raw LaTeX, citations and a few others are not supported yet).</span></p>
+          <div class="links"><a href="#components"><span data-l="ko">도구 보기 →</span><span data-l="en">See the tools →</span></a></div>
+        </article>
+        <article class="card">
+          <h3><span data-l="ko">한글(hwpx) 문서 가져오기</span><span data-l="en">Import Hangul (hwpx) documents</span></h3>
+          <p><span data-l="ko">아래아한글 <code>.hwpx</code> 문서를 ndhmd 원고로 바꿔 그대로 이어 씁니다. 글·각주·표·그림을 옮기고, <b>한컴 수식은 LaTeX 수식으로</b> 바꿉니다. 쪽 모양과 글꼴은 버리고 내용만 가져옵니다. 변환은 브라우저 안에서 이루어지므로 파일이 서버로 가지 않습니다.</span><span data-l="en">Turn Hancom Hangul <code>.hwpx</code> files into ndhmd manuscripts and keep writing. Text, footnotes, tables and images come across, and <b>Hancom equations become LaTeX math</b>. Page layout and fonts are dropped; only the content is kept. Conversion runs in your browser, so the file never leaves your computer.</span></p>
+          <p class="fine"><span data-l="ko">웹앱(전체 기능)에서 제공 · 시제품 · 옛 <code>.hwp</code>는 한글에서 hwpx로 저장한 뒤 쓰세요.</span><span data-l="en">In the web app (full mode) · prototype · save older <code>.hwp</code> files as hwpx in Hangul first.</span></p>
+          <div class="links"><a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener"><span data-l="ko">웹앱 열기 ↗</span><span data-l="en">Open the web app ↗</span></a> · <a href="https://github.com/xltxlvr/hwpx2ndhmd" target="_blank" rel="noopener">hwpx2ndhmd ↗</a></div>
+        </article>
       </div>
     </div>
   </section>
