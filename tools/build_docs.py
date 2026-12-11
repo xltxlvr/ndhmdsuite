@@ -39,7 +39,7 @@ DOCS = [
          title="ndhmd4tex 방언 사양서", sub="ndhmd4tex 0.26 기준 · ndhmarkdown 문법 전체",
          group="ref", number=False),
     dict(slug="ndhmd2typst-guide", src="ndhmd2typst-guide.md", kind="gfm",
-         title="ndhmd2typst 사용법", sub="ndhmd2typst 0.1.13 (시제품) · ndhmd 원고를 Typst 로",
+         title="ndhmd2typst 사용법", sub="ndhmd2typst 0.1.17 (시제품) · ndhmd 원고를 Typst 로",
          group="ref", number=False),
     dict(slug="ndhmdwriter-changelog", src="ndhmdwriter-changelog.md", kind="gfm",
          title="ndhmdwriter 변경 이력", sub="최신 항목이 위에 있습니다",
@@ -61,7 +61,7 @@ CARDS = [
         ("ndhmd4tex-dialect-guide", "ndhmd4tex 방언 사양서",
          "ndhmarkdown 문법 전체: front matter, 헤딩, 수식, 표, 그림, 상호참조, 커스텀 환경, mapping.yaml 등."),
         ("ndhmd2typst-guide", "ndhmd2typst 사용법",
-         "ndhmd 원고를 Typst 로 바꾸는 변환기(시제품): 실행, 꾸미기, raw Typst, 되는 것과 안 되는 것, 쪽 머리글.")]),
+         "ndhmd 원고를 Typst 로 바꾸는 변환기(시제품): 실행, 꾸미기, raw Typst, 문헌 목록과 인용, 되는 것과 안 되는 것, 쪽 머리글.")]),
     ("log", "변경 이력", [
         ("ndhmdwriter-changelog", "ndhmdwriter 변경 이력", "버전별 수정 내용 전체."),
         ("ndhmd4tex-changelog", "ndhmd4tex · ndhmd2html 변경 이력", "버전별 수정 내용 전체."),

@@ -290,7 +290,7 @@ $$
         </article>
         <article class="card">
           <h3><span data-l="ko">원고 하나, 여러 출력</span><span data-l="en">One manuscript, several outputs</span></h3>
-          <p><span data-l="ko">같은 원고를 LaTeX/PDF(ndhmd4tex), HTML(ndhmd2html), Typst(ndhmd2typst)로 바꿉니다. 출력마다 원고를 따로 두지 않아도 됩니다(Typst는 시제품이라 raw LaTeX·문헌 인용 등은 아직 안 됩니다).</span><span data-l="en">Turn the same manuscript into LaTeX/PDF (ndhmd4tex), HTML (ndhmd2html) or Typst (ndhmd2typst), without keeping a separate copy for each (Typst is a prototype: raw LaTeX, citations and a few others are not supported yet).</span></p>
+          <p><span data-l="ko">같은 원고를 LaTeX/PDF(ndhmd4tex), HTML(ndhmd2html), Typst(ndhmd2typst)로 바꿉니다. 출력마다 원고를 따로 두지 않아도 됩니다(Typst는 시제품이라 raw LaTeX 등 아직 안 되는 문법이 있습니다).</span><span data-l="en">Turn the same manuscript into LaTeX/PDF (ndhmd4tex), HTML (ndhmd2html) or Typst (ndhmd2typst), without keeping a separate copy for each (Typst is a prototype: raw LaTeX and a few other constructs are not supported yet).</span></p>
           <div class="links"><a href="#components"><span data-l="ko">도구 보기 →</span><span data-l="en">See the tools →</span></a></div>
         </article>
         <article class="card">
@@ -505,7 +505,7 @@ $$
         </a>
         <a class="card doclink" href="docs/ndhmd2typst-guide.html">
           <h3><span data-l="ko">ndhmd2typst 사용법</span><span data-l="en">ndhmd2typst guide</span></h3>
-          <p><span data-l="ko">ndhmd 원고를 Typst로 바꾸는 변환기(시제품): 실행, 꾸미기, raw Typst, 되는 것과 안 되는 것.</span><span data-l="en">Converting ndhmd manuscripts to Typst (prototype): running, styling, raw Typst, what works and what doesn't.</span></p>
+          <p><span data-l="ko">ndhmd 원고를 Typst로 바꾸는 변환기(시제품): 실행, 꾸미기, raw Typst, 문헌 인용, 되는 것과 안 되는 것.</span><span data-l="en">Converting ndhmd manuscripts to Typst (prototype): running, styling, raw Typst, citations, what works and what doesn't.</span></p>
         </a>
         <a class="card doclink" href="https://github.com/xltxlvr/ndhmd4tex/tree/main/samples" target="_blank" rel="noopener">
           <h3><span data-l="ko">ndhmd4tex 예제 ↗</span><span data-l="en">ndhmd4tex samples ↗</span></h3>
@@ -533,7 +533,7 @@ $$
         <div class="ver"><b>ndhmdwriter</b><span class="n">0.16.2</span></div>
         <div class="ver"><b>ndhmd4tex</b><span class="n">0.31.0</span></div>
         <div class="ver"><b>ndhmd2html</b><span class="n">0.10.2</span></div>
-        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.13</span></div>
+        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.17</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
       </div>
@@ -551,9 +551,9 @@ $$
         <div class="box log">
           <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>ndhmd2typst 0.1.17</i><span><span data-l="ko">문헌 목록과 인용: <code>bibliography:</code>와 <code>[@키]</code>·<code>[@t:키]</code> 등을 Typst의 <code>#bibliography</code>/<code>#cite</code>로 옮김. BibTeX 스타일을 CSL로 대응(<code>alpha</code>, 한국어 번호식 딸림), 인용한 항목만 골라 <code>.bib</code>를 정리 (0.1.14–0.1.17)</span><span data-l="en">bibliographies and citations: <code>bibliography:</code> and <code>[@key]</code>, <code>[@t:key]</code> etc. become Typst <code>#bibliography</code>/<code>#cite</code>; BibTeX styles map to CSL (bundled <code>alpha</code> and Korean numeric styles); the <code>.bib</code> is cleaned down to cited entries (0.1.14–0.1.17)</span></span></li>
             <li><i>ndhmd2typst 0.1.13</i><span><span data-l="ko">쪽 머리글 <code>page-style: "headings" | "plain"</code>: 장 문서의 기본은 <code>headings</code>(ko는 oblivoir <code>hangul</code> 모양, en은 LaTeX <code>headings</code>). <code>classoption: twoside</code>이면 장이 홀수쪽에서 시작</span><span data-l="en">running heads via <code>page-style: "headings" | "plain"</code>: chapter documents default to <code>headings</code> (oblivoir <code>hangul</code> style for ko, LaTeX <code>headings</code> for en); with <code>classoption: twoside</code> chapters start on odd pages</span></span></li>
             <li><i>ndhmd2typst 0.1.11</i><span><span data-l="ko">front matter의 <code>graphicspath:</code>를 읽음: 해당 경로에서 그림을 찾음</span><span data-l="en">reads <code>graphicspath:</code>: search given path to find graphic files</span></span></li>
-            <li><i>ndhmd2typst 0.1.10</i><span><span data-l="ko">front matter의 <code>toplevel: chapter|part</code>를 읽음: 장·부 제목 모양, 장별 번호(그림·표·수식·정리), 제목 쪽, 차례 모양</span><span data-l="en">reads <code>toplevel: chapter|part</code>: chapter/part headings, per-chapter numbering of figures, tables, equations and theorems, title page and contents</span></span></li>
             <li><i>0.31.0</i><span><span data-l="ko">각주 꼬리표 <code>{markonly}</code>/<code>{textonly}</code> 추가: 설명 목록 용어 칸의 각주 문제를 해결. 원고 하나로 TeX·HTML 모두 지원 (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span><span data-l="en">footnote tags <code>{markonly}</code>/<code>{textonly}</code>, for footnotes in description-list terms; one manuscript works for TeX and HTML (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span></span></li>
             <li><i>0.30.0</i><span><span data-l="ko">2단 문서에서 양쪽 단에 걸치는 <code>figure*</code>/<code>table*</code> 지원: <code>{dblfloat}</code> 속성 (ndhmd2typst 0.1.8)</span><span data-l="en">full-width <code>figure*</code>/<code>table*</code> in two-column documents via the <code>{dblfloat}</code> attribute (ndhmd2typst 0.1.8)</span></span></li>
           </ul>

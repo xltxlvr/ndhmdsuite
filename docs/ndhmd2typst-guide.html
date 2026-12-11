@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.13 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.17 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -39,15 +39,18 @@
 <li><a href="#문서-언어와-간격-2단-multicols-dblfloat-각주-짝-toplevel-0110">문서 언어와 간격, 2단, multicols, dblfloat, 각주 짝, toplevel (0.1.10)</a></li>
 <li><a href="#그림-폴더-graphicspath-0111">그림 폴더 graphicspath: (0.1.11)</a></li>
 <li><a href="#쪽-머리글-page-style-0113">쪽 머리글 page-style (0.1.13)</a></li>
+<li><details><summary><a href="#문헌-목록과-인용-0114">문헌 목록과 인용 (0.1.14)</a></summary><ul>
+<li><a href="#bib-정리와-한국어-문헌-0115">.bib 정리와 한국어 문헌 (0.1.15)</a></li>
+</ul></details></li>
 </ul>
     </nav>
   </aside>
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.13 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.17 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0113-시제품">ndhmd2typst 0.1.13 (시제품)<a class="anchor" href="#ndhmd2typst-0113-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0117-시제품">ndhmd2typst 0.1.17 (시제품)<a class="anchor" href="#ndhmd2typst-0117-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -112,10 +115,10 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li><code>#set</code> <code>#let</code> 만 담은 블록은 앞뒤 문단의 들여쓰기에 관여하지 않는다.</li>
 </ul>
 <h2 id="되는-것">되는 것<a class="anchor" href="#되는-것" aria-label="링크">#</a></h2>
-<p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, <code>{{포함}}</code>.</p>
+<p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, <code>{{포함}}</code>, 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
 <h2 id="아직-안-되는-것">아직 안 되는 것<a class="anchor" href="#아직-안-되는-것" aria-label="링크">#</a></h2>
 <ul>
-<li>문헌 인용과 목록, <code>thebibliography</code></li>
+<li>원고 안에 손으로 적는 문헌 목록(<code>:::{thebibliography}</code> 의 <code>\bibitem</code>). 항목을 <code>.bib</code> 파일로 옮기면 <code>bibliography:</code> 로 쓸 수 있다.</li>
 <li>raw LaTeX (TikZ, tabular/tblr, <code>{{tex:..}}</code>), <code>external</code>, <code>showexam</code>, Beamer, RTL 설정</li>
 <li>PDF↔︎원고 찾기(<code>--syncinfo</code>)</li>
 <li><code>align</code> 의 행별 번호와 둘째 이후 라벨</li>
@@ -142,7 +145,7 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li>제목 블록, abstract, 제목(section 계열)의 크기와 간격은 LaTeX article 클래스에 맞춘 값이다(10pt 기준). <code>heading-sizes</code>, <code>heading-above</code>, <code>heading-below</code>, <code>heading-gap</code>(번호와 제목 사이, 기본 1em)으로 바꾼다.</li>
 <li><code>\verb|…|</code> 는 raw 로, TeX 식 따옴표 ``…'' 는 “…” 로 옮긴다.</li>
 <li><code>first-indent:</code> (<code>true</code>/<code>false</code>/<code>auto</code>) 는 제목·인용·수식 뒤의 첫 문단을 들여쓸지 정한다. <code>auto</code> 는 <code>lang</code> 을 따라 ko 는 <code>true</code>, en 은 <code>false</code>(LaTeX article 처럼 이어지는 문단만 들여씀). 처음 만드는 <code>_style.typ</code> 에 <code>lang</code> 과 함께 적힌다.</li>
-<li>문헌 인용(<code>[@key]</code>)과 <code>bibliography:</code>/<code>thebibliography</code> 는 아직 구현되지 않았다. 출력 <code>.typ</code> 끝에 그 사실을 주석으로 남기고 변환 때 경고한다.</li>
+<li>문헌 목록은 <code>.bib</code> 파일 방식(아래 "문헌 목록과 인용")만 된다. 원고에 직접 적는 <code>thebibliography</code> 목록은 아직 안 되고, 출력 <code>.typ</code> 끝에 그 사실을 주석으로 남긴다.</li>
 <li><code>--init-setup</code>: 내장 <code>ndhmd.typ</code> 를 현재 폴더에 꺼내고 끝낸다(이미 있으면 덮어쓰지 않고 오류). 변환할 때는 원고 폴더 → 작업 폴더 → 내장본 순서로 <code>ndhmd.typ</code> 를 찾아 쓰므로, 꺼낸 것을 고치면 그대로 반영되고 변환기가 덮어쓰지 않는다.</li>
 <li>한국어(<code>lang: "ko"</code>)의 기본 모양은 oblivoir(article 꼴)에 맞췄다: 제목 14.4pt, 저자·날짜 11pt, 장·절 제목 12pt/11pt 굵게(번호와 제목 사이 1em), 들여쓰기 1.5em, 제목 뒤 첫 문단은 들여쓰지 않음, 줄 간격 <code>linestretch: 1.33</code>(기준선 간격 약 15.9pt), 차례의 들여쓰기. 영어는 LaTeX article 값이다. 여백의 기본값은 모든 언어에서 <code>1in</code>.</li>
 <li>따로 정할 수 있는 값: <code>margin</code>, <code>indent</code>, <code>first-indent</code>, <code>heading-sizes</code>, <code>heading-above</code>, <code>heading-below</code>, <code>heading-gap</code>.</li>
@@ -175,6 +178,21 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li>절 표지는 그 쪽에서 처음 시작하는 절, 없으면 앞에서 가장 가까운 절이다. 장이 시작한 뒤 첫 절 앞의 쪽은 절 표지가 비어 쪽 번호만 나온다.</li>
 <li><code>classoption: twoside</code> 이면 <code>twoside: true</code> 가 적힌다. 양면에서는 홀짝 쪽의 머리글이 서로 다르고, 장·부는 홀수쪽에서 시작하며, 그러려고 끼는 빈 쪽에는 머리글과 꼬리글이 없다. 제목 쪽(<code>\maketitle</code>) 뒷면도 비워서 1쪽이 오른쪽에 오게 한다.</li>
 <li>ko 의 쪽 번호 글꼴은 <code>pagenum-font</code>(기본 New Computer Modern Sans → Noto Sans CJK KR). 머리글 위치와 크기는 Typst 기본(<code>header-ascent</code>)이고 oblivoir 와 LaTeX 결과에 수치로 맞추지 않았다.</li>
+</ul>
+<h2 id="문헌-목록과-인용-0114">문헌 목록과 인용 (0.1.14)<a class="anchor" href="#문헌-목록과-인용-0114" aria-label="링크">#</a></h2>
+<ul>
+<li>머리말의 <code>bibliography:</code>(<code>resource:</code> 의 <code>.bib</code> 파일들, <code>style:</code>, <code>title:</code>, <code>print:</code>)를 읽어 Typst 의 <code>#bibliography</code> 로 옮긴다. 목록은 문서 끝에, 인용이 하나라도 있을 때만 나온다. <code>.bib</code> 는 출력 폴더로 함께 복사된다. 제목은 article 이면 References, 장 문서이면 Bibliography(한글은 참고 문헌), <code>title:</code> 로 바꾼다.</li>
+<li>인용: <code>[@키]</code> → <code>#cite(&lt;키&gt;)</code>. <code>[@키1,키2]</code> 는 키마다 cite 를 이어 놓는다. <code>[@t:키]</code> → 문장 속(<code>form: "prose"</code>), <code>[@a:키]</code> 저자(<code>"author"</code>), <code>[@y:키]</code> 연도(<code>"year"</code>), <code>[@p:키]</code> 괄호(보통 인용). <code>{rawopt="[앞][뒤]"}</code> 의 뒷말은 <code>supplement</code> 로 옮기고 앞말은 Typst 의 cite 에 자리가 없어 경고하고 뺀다. <code>.bib</code> 에 없는 키는 경고하고 <code>[키?]</code> 로 둔다. <code>bibliography:</code> 가 없으면 인용은 글자 그대로 남는다.</li>
+<li>스타일: BibTeX/biblatex 스타일 이름을 Typst 의 CSL 로 옮긴다. <code>alpha</code>(<code>alphabetic</code>)는 변환기에 딸린 <code>csl/ndhmd-alpha.csl</code>([Gre93] 라벨, BibTeX alpha 흉내)로, <code>plain</code>, <code>abbrv</code>, <code>unsrt</code>, <code>ieeetr</code>, <code>numeric</code> 은 <code>ieee</code>, <code>authoryear</code>, <code>plainnat</code>, <code>abbrvnat</code> 은 <code>chicago-author-date</code>, <code>apalike</code> 는 <code>apa</code>. Typst 내장 스타일 이름(<code>apa</code>, <code>nature</code>, …)과 원고 폴더의 <code>.csl</code> 파일 이름도 그대로 쓸 수 있다. 몰라서 <code>ieee</code> 로 두는 경우는 경고한다. CSL 이므로 세부 모양은 BibTeX 와 같지 않다.</li>
+<li>한계: Typst 의 <code>alphanumeric</code> 은 문헌 목록에 쓸 수 없는 스타일이라 <code>alpha</code> 에는 쓰지 않았다. <code>[@a:키]</code> 가 <code>ndhmd-alpha.csl</code> 에서는 저자 뒤에 마침표가 붙는다. <code>\nocite</code>, 한국어 문헌(kskoreanbib)의 서식은 다루지 않았다. 아래 "<code>.bib</code> 정리와 한국어 문헌"을 보라.</li>
+<li>시험: <code>bibliography-result/</code>(영문 article 샘플, 스타일 세 가지).</li>
+</ul>
+<h3 id="bib-정리와-한국어-문헌-0115"><code>.bib</code> 정리와 한국어 문헌 (0.1.15)<a class="anchor" href="#bib-정리와-한국어-문헌-0115" aria-label="링크">#</a></h3>
+<ul>
+<li>Typst 는 BibLaTeX 읽개가 엄격해서 <code>@String</code> 으로 정의하지 않은 약어, <code>@Preamble</code>, 안 맞는 괄호가 있는 <code>.bib</code> 를 통째로 못 읽는다(biber 는 이런 파일도 읽는다). 그래서 변환기는 원고가 인용한 항목(과 <code>crossref</code> 로 이어진 항목)만 골라 <code>ndhmd_refs.bib</code> 로 다시 써 <code>#bib</code> 에 넘긴다. 원래 <code>.bib</code> 는 건드리지 않는다. <code>@String</code> 약어와 <code>#</code> 이음은 풀고, 쓰지 않는 필드(<code>abstract</code>, <code>acknowledgement</code>, <code>bibdate</code> …)는 버리며, <code>\TeX</code>, <code>\LaTeX</code>, <code>\emdash</code>, <code>\path|…|</code>, <code>~</code> 등은 글자로 바꾼다.</li>
+<li>한글이 든 항목에는 <code>langid = {korean}</code>, 그 밖에는 <code>english</code> 를 붙인다. 한국어 문서에서 번호 방식(<code>numeric</code>, <code>plain</code>, <code>unsrt</code> 등)이거나 <code>style:</code> 가 없으면 <code>ieee</code> 대신 딸린 <code>csl/ndhmd-numeric.csl</code> 을 쓴다: 저자를 "와/과" 없이 쉼표로 나열하고 <code>저자. 제목. 출처 권(호):쪽, 연도.</code> 꼴이다. 영어 문서는 <code>ieee</code> 그대로.</li>
+<li><code>lang: en+ko</code>, <code>keywords = {kobib}</code> 로 한글 항목과 나머지를 나눠 찍는 것(kskoreanbib)은 흉내 내지 않는다. 한 목록에 인용 차례대로 번호를 매긴다.</li>
+<li>딸린 CSL 파일(<code>csl/*.csl</code>)은 ndhmd4tex 의 공유 리소스 폴더(<code>NDHMARKDOWN_RESOURCE_DIRECTORY</code>, <code>~/ndhmd4tex/resources</code>, 프로그램 폴더의 <code>resources/</code>; 하위 폴더까지 얕은 곳부터)에서 먼저 찾고, 없으면 <code>ndhmd2typst.py</code> 옆의 <code>csl/</code> 에서 찾는다. 저장소에서는 <code>Resources/csl/</code> 에 두면 된다. 원고 폴더에 같은 이름의 <code>.csl</code> 을 두면 그것이 <code>style:</code> 에 쓰인다.</li>
 </ul>
 
 <nav class="pager"><a href="ndhmd4tex-dialect-guide.html">← ndhmd4tex 방언 사양서</a></nav>
