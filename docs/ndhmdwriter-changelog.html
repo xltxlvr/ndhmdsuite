@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0166">0.16.6</a></li>
 <li><a href="#0165">0.16.5</a></li>
 <li><a href="#0164">0.16.4</a></li>
 <li><a href="#0163">0.16.3</a></li>
@@ -298,6 +299,11 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0166">0.16.6<a class="anchor" href="#0166" aria-label="링크">#</a></h2>
+<ul>
+<li>오류 수정: 라벨 날개(와 같은 훑기를 쓰는 상호참조 점검 등)가 front matter 안의 <code>{#1}</code> 같은 TeX 매크로 인자(<code>\newcommand{\x}[1]{\textbf{#1}}</code>)를 인라인 라벨 <code>1</code> 로 집어내던 것을 고쳤다. <code>LabelIndex.scan_lines</code> 가 첫 줄 <code>---</code> 부터 닫는 줄(<code>---</code> 또는 <code>...</code>)까지를 건너뛴다. 닫는 줄이 없으면 ndhmd4tex 와 같이 front matter 로 보지 않는다. 편집창 색칠은 front matter 를 이미 따로 칠하므로 그대로.</li>
+<li>시험(샌드박스): 머리말 매크로 <code>{#1}</code> <code>{#2}</code> 가 라벨로 안 뜸, 본문 라벨·제목 라벨은 그대로, 본문 속 <code>---</code> 가로줄 뒤의 <code>{#1}</code> 은 라벨로 읽힘, 닫히지 않은 <code>---</code>. 못 한 것: 실제 라벨 날개 화면.</li>
+</ul>
 <h2 id="0165">0.16.5<a class="anchor" href="#0165" aria-label="링크">#</a></h2>
 <ul>
 <li>오류 수정: 작업공간 전체 바꾸기가 <strong>평문 모드에서도</strong> 바꿀 내용을 파이썬 <code>re.sub</code> 치환 문자열로 해석하던 것을 고쳤다. <code>\textbf</code> 의 <code>\t</code> 가 탭이 되고, <code>\c</code> 같은 알 수 없는 이스케이프는 <code>re.error</code> 로 그 파일을 말없이 건너뛰게 했다. 이제 평문 모드는 바꿀 내용을 역슬래시까지 글자 그대로 넣는다. 정규식 모드는 현재 파일 바꾸기와 같은 표기를 쓴다 — <code>\n</code> 줄바꿈, <code>\t</code> 탭, <code>\\</code> 역슬래시 하나, <code>$1</code> <code>${1}</code> <code>\1</code> 캡처 그룹(없는 그룹은 그대로 둠, 참여하지 않은 선택 그룹은 빈 글). 그래서 "없는 그룹 때문에 파일을 건너뜀" 경우도 사라졌다. <code>_workspace_sub</code>, <code>_expand_token_py</code> 추가, <code>_DOLLAR_GROUP_RE</code> 제거.</li>

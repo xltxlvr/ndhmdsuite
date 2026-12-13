@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmdWriter 설명서 (참조편) — ndhmdSuite</title>
-<meta name="description" content="ndhmdWriter 0.16.5 기준 · 메뉴와 화면 순서로 적은 기능 사전">
+<meta name="description" content="ndhmdWriter 0.16.6 기준 · 메뉴와 화면 순서로 적은 기능 사전">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -153,7 +153,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmdWriter 설명서 (참조편)</h1>
-      <p class="doc-sub">ndhmdWriter 0.16.5 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
+      <p class="doc-sub">ndhmdWriter 0.16.6 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
     </div>
 <h1 id="ch-about"><span class="secnum">1</span> 이 설명서에 대하여<a class="anchor" href="#ch-about" aria-label="링크">#</a></h1>
 <p>이 설명서는 <strong><em>ndhmdWriter</em></strong>의 <strong>참조편</strong>이다. 처음 쓰는 사람을 안내하는 글이 아니라, 앱이 가진 기능을 메뉴 순서와 화면 구성에 맞추어 빠짐없이 적은 사전이다. “왜 이렇게 만들었는가”는 별도의 안내문(<em>무엇을 위해 만들었는가</em>)이 다루고, 이 글은 “무엇이 어떻게 동작하는가”만 적는다.</p>
@@ -768,7 +768,7 @@
 <h2 id="sec-label-wing"><span class="secnum">6.1</span> 라벨 날개<a class="anchor" href="#sec-label-wing" aria-label="링크">#</a></h2>
 <p>책 전체(또는 현재 파일)의 <strong>참조할 수 있는 지점</strong>을 목록으로 보여 주고, 참조를 편하게 넣어 준다. 변환기를 부르지 않고 원문만 훑으므로 편집 중에도 즉시 반영되며, 열려 있는 파일은 저장 전의 편집창 내용에서 읽는다.</p>
 <h3 id="sec-label-sources"><span class="secnum">6.1.1</span> 라벨로 인정하는 것<a class="anchor" href="#sec-label-sources" aria-label="링크">#</a></h3>
-<p>코드펜스 안과 인라인 코드 안의 <code>{#id}</code>는 예시로 보고 무시한다. 한 줄에서 첫 번째로 맞는 규칙 하나만 쓰인다.</p>
+<p>코드펜스 안과 인라인 코드 안의 <code>{#id}</code>는 예시로 보고 무시한다. front matter(첫 줄 <code>---</code>부터 닫는 줄까지)도 훑지 않는다(0.16.6) — 머리말의 <code>\newcommand{\x}[1]{\textbf{#1}}</code> 속 <code>{#1}</code>이 라벨로 뜨던 문제. 한 줄에서 첫 번째로 맞는 규칙 하나만 쓰인다.</p>
 <div class="tablewrap"><table>
 <thead>
 <tr><th>종류 칸</th><th>위치</th><th>라벨을 읽는 곳</th></tr>
