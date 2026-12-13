@@ -29,6 +29,8 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0164">0.16.4</a></li>
+<li><a href="#0163">0.16.3</a></li>
 <li><a href="#0162">0.16.2</a></li>
 <li><a href="#0161">0.16.1</a></li>
 <li><a href="#0160">0.16.0</a></li>
@@ -295,6 +297,16 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0164">0.16.4<a class="anchor" href="#0164" aria-label="링크">#</a></h2>
+<ul>
+<li><code>컴파일 ▶ 문헌 목록(thebibliography) 뽑기…</code> 추가(보조 기능, 단축키 없음). 책 루트의 biber 형식 <code>.bbl</code> 에서 <code>bbl2bibitem.lua</code> 를 texlua 로 돌려 <code>&lt;이름&gt;-thebib.tex</code>(HTML 변환의 <code>--bibharvest</code> 와 같은 파일)를 만들고, 읽기 전용 창에 보여 주며 <code>전체 복사</code> 를 둔다. bibtex 형식 <code>.bbl</code> 은 이미 thebibliography 이므로 그대로 보여 준다. 스크립트는 책 폴더 → 저장한 위치 → ndhmd4tex resources → 도구 폴더 순으로 찾고 없으면 물어 저장한다. 비동기(QProcess)라 화면이 멈추지 않는다. 영어 UI 문구 등록.</li>
+<li>시험(샌드박스, 가짜 texlua·가짜 스크립트): 성공, 실패(출력 자세히 보기), bibtex 형식, <code>.tex</code> 없음, <code>.bbl</code> 없음, 스크립트 없음→위치 지정→저장. 못 한 것: 실제 bbl2bibitem.lua 의 출력, Windows 에서 texlua 경로, 영어 UI 화면.</li>
+</ul>
+<h2 id="0163">0.16.3<a class="anchor" href="#0163" aria-label="링크">#</a></h2>
+<ul>
+<li>오류 수정: 코드 펜스(<code>…</code>) 안에 적힌 <code>{{이름}}</code> 줄을 포함으로 읽던 것을 고쳤다. 코드 상자 속 <code>{{}}</code> 예시가 서랍에서 "없는 포함"으로 보였고, 그 파일을 부모로 삼는 구조 변경(<code>set_includes</code>)을 하면 코드 상자 속 <code>{{}}</code> 줄이 지워졌다. ndhmd4tex 0.29.0 은 펜스 안의 <code>{{}}</code> 를 펴지 않고 글자 그대로 두므로(직접 변환해 확인) 앱도 같게 맞췄다. 주석 안은 이미 건너뛰었으므로, 이제 포함을 찾는 모든 곳(서랍 구조 읽기·쓰기, 장별로 자르기, 하위 파일 합치기, 한 개 파일로 내보내기·병합)이 주석과 코드 펜스를 함께 건너뛴다. 닫히지 않은 펜스는 파일 끝까지 코드로 본다. 새 보조 함수 <code>md_fence_spans</code>, <code>md_noninclude_spans</code>, <code>mask_md_comments(text, fences)</code>.</li>
+<li>시험(샌드박스): 펜스 안·4중 펜스 속 3중 펜스 안·주석 안의 <code>{{}}</code> 는 읽지 않음, <code>set_includes</code> 가 그 줄들을 그대로 두고 펜스 밖 포함만 교체함, <code>flatten_all_includes</code> 가 펜스 안은 펴지 않음, 닫히지 않은 펜스, 서랍 <code>scan</code> 에서 없는 포함이 0. 못 한 것: 실제 서랍 화면, 장별로 자르기·병합 대화상자(같은 마스크 함수를 쓰지만 따로 돌려 보지는 않음).</li>
+</ul>
 <h2 id="0162">0.16.2<a class="anchor" href="#0162" aria-label="링크">#</a></h2>
 <ul>
 <li>서랍 <code>컴파일 참고</code> 에 <code>ndhmd.typ</code> 를 보인다(<code>Workspace.is_typst_product</code> 는 이제 같은 이름의 원고가 있는 <code>&lt;원고&gt;-typst.typ</code> 만 숨긴다). <code>ndhmd.typ</code> 툴팁은 "변환할 때마다 새로 쓰는 기본 함수 정의 — 고치지 마세요". Typst 변환이 끝나면(실패해도) 서랍을 다시 읽어 새로 생긴 <code>ndhmd.typ</code>·꾸밈 파일이 바로 보인다.</li>
