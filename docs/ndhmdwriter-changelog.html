@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0165">0.16.5</a></li>
 <li><a href="#0164">0.16.4</a></li>
 <li><a href="#0163">0.16.3</a></li>
 <li><a href="#0162">0.16.2</a></li>
@@ -297,6 +298,11 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0165">0.16.5<a class="anchor" href="#0165" aria-label="링크">#</a></h2>
+<ul>
+<li>오류 수정: 작업공간 전체 바꾸기가 <strong>평문 모드에서도</strong> 바꿀 내용을 파이썬 <code>re.sub</code> 치환 문자열로 해석하던 것을 고쳤다. <code>\textbf</code> 의 <code>\t</code> 가 탭이 되고, <code>\c</code> 같은 알 수 없는 이스케이프는 <code>re.error</code> 로 그 파일을 말없이 건너뛰게 했다. 이제 평문 모드는 바꿀 내용을 역슬래시까지 글자 그대로 넣는다. 정규식 모드는 현재 파일 바꾸기와 같은 표기를 쓴다 — <code>\n</code> 줄바꿈, <code>\t</code> 탭, <code>\\</code> 역슬래시 하나, <code>$1</code> <code>${1}</code> <code>\1</code> 캡처 그룹(없는 그룹은 그대로 둠, 참여하지 않은 선택 그룹은 빈 글). 그래서 "없는 그룹 때문에 파일을 건너뜀" 경우도 사라졌다. <code>_workspace_sub</code>, <code>_expand_token_py</code> 추가, <code>_DOLLAR_GROUP_RE</code> 제거.</li>
+<li>시험(샌드박스, 실제 MainWindow·찾기 막대로 두 파일 작업공간): 평문 <code>\t\c\1</code> 과 <code>\\bar</code> 가 글자 그대로 들어감, 정규식 <code>$2\1\t[\n]\\ \9 ${3}</code> 의 전개, 정규식 <code>\c</code> 도 파일을 건너뛰지 않음, 선택 그룹, <code>$0</code>. 못 한 것: 미저장 캐시와의 충돌 같은 기존 함정은 그대로(손대지 않음), <code>^</code>/<code>$</code> 가 작업공간에서 파일 전체의 처음·끝인 점도 그대로.</li>
+</ul>
 <h2 id="0164">0.16.4<a class="anchor" href="#0164" aria-label="링크">#</a></h2>
 <ul>
 <li><code>컴파일 ▶ 문헌 목록(thebibliography) 뽑기…</code> 추가(보조 기능, 단축키 없음). 책 루트의 biber 형식 <code>.bbl</code> 에서 <code>bbl2bibitem.lua</code> 를 texlua 로 돌려 <code>&lt;이름&gt;-thebib.tex</code>(HTML 변환의 <code>--bibharvest</code> 와 같은 파일)를 만들고, 읽기 전용 창에 보여 주며 <code>전체 복사</code> 를 둔다. bibtex 형식 <code>.bbl</code> 은 이미 thebibliography 이므로 그대로 보여 준다. 스크립트는 책 폴더 → 저장한 위치 → ndhmd4tex resources → 도구 폴더 순으로 찾고 없으면 물어 저장한다. 비동기(QProcess)라 화면이 멈추지 않는다. 영어 UI 문구 등록.</li>

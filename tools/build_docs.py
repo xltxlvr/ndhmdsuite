@@ -33,10 +33,10 @@ DOCS = [
          title="빠른 시작", sub="ndhmdSuite 설치부터 첫 PDF까지",
          group="start", number=False),
     dict(slug="ndhmdwriter-manual", src="ndhmdwriter-manual.md", kind="ndhmd",
-         title="ndhmdWriter 설명서 (참조편)", sub="ndhmdWriter 0.13.0 기준 · 메뉴와 화면 순서로 적은 기능 사전",
+         title="ndhmdWriter 설명서 (참조편)", sub="ndhmdWriter 0.16.5 기준 · 메뉴와 화면 순서로 적은 기능 사전",
          group="ref", number=True, tblr=True),
     dict(slug="ndhmd4tex-dialect-guide", src="ndhmd4tex-dialect-guide.md", kind="ndhmd",
-         title="ndhmd4tex 방언 사양서", sub="ndhmd4tex 0.26 기준 · ndhmarkdown 문법 전체",
+         title="ndhmd4tex 방언 사양서", sub="ndhmd4tex 0.31.2 기준 · ndhmarkdown 문법 전체",
          group="ref", number=False),
     dict(slug="ndhmd2typst-guide", src="ndhmd2typst-guide.md", kind="gfm",
          title="ndhmd2typst 사용법", sub="ndhmd2typst 0.1.17 (시제품) · ndhmd 원고를 Typst 로",
@@ -231,6 +231,15 @@ def unnumber_appendices(md):
         extra = ", " + attr if attr else ""
         return f"{m.group(1)}{m.group(2)} {{unnumbered{extra}}}"
     return re.sub(r"^(# )(부록 .+?)(?:[ \t]*\{([^}]*)\})?[ \t]*$", rep, md, flags=re.M)
+
+
+def pdf_figures_to_png(md, srcdir):
+    """브라우저는 PDF 그림을 못 보이므로, img/ 에 같은 이름의 PNG 가 있으면 그것을 가리킨다."""
+    def rep(m):
+        png = f"img/{Path(m.group(2)).stem}.png"
+        return f"{m.group(1)}{png})" if (srcdir / png).is_file() else m.group(0)
+
+    return re.sub(r"(!\[[^\]\n]*\]\()([^)\s]+\.pdf)\)", rep, md)
 
 
 def uncomment_missing_figure(md, srcdir):
@@ -478,6 +487,7 @@ def main():
             md = (SRC / spec["src"]).read_text(encoding="utf-8")
             if spec["kind"] == "ndhmd":
                 md = uncomment_missing_figure(md, SRC)
+                md = pdf_figures_to_png(md, SRC)
                 if spec["number"]:
                     md = unnumber_appendices(md)
                 if spec.get("tblr"):

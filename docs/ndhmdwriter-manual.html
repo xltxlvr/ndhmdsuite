@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmdWriter 설명서 (참조편) — ndhmdSuite</title>
-<meta name="description" content="ndhmdWriter 0.13.0 기준 · 메뉴와 화면 순서로 적은 기능 사전">
+<meta name="description" content="ndhmdWriter 0.16.5 기준 · 메뉴와 화면 순서로 적은 기능 사전">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -153,7 +153,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmdWriter 설명서 (참조편)</h1>
-      <p class="doc-sub">ndhmdWriter 0.13.0 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
+      <p class="doc-sub">ndhmdWriter 0.16.5 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
     </div>
 <h1 id="ch-about"><span class="secnum">1</span> 이 설명서에 대하여<a class="anchor" href="#ch-about" aria-label="링크">#</a></h1>
 <p>이 설명서는 <strong><em>ndhmdWriter</em></strong>의 <strong>참조편</strong>이다. 처음 쓰는 사람을 안내하는 글이 아니라, 앱이 가진 기능을 메뉴 순서와 화면 구성에 맞추어 빠짐없이 적은 사전이다. “왜 이렇게 만들었는가”는 별도의 안내문(<em>무엇을 위해 만들었는가</em>)이 다루고, 이 글은 “무엇이 어떻게 동작하는가”만 적는다.</p>
@@ -208,7 +208,7 @@
 <h2 id="sec-layout-overview"><span class="secnum">2.1</span> 전체 배치<a class="anchor" href="#sec-layout-overview" aria-label="링크">#</a></h2>
 <p>창은 세 칸으로 나뉜다. 가운데 칸이 늘어나는 칸이고 접히지 않는다.</p>
 <figure class="figure">
-<img src="screenverb.pdf" alt="" />
+<img src="img/screenverb.png" alt="" />
 </figure>
 <ul>
 <li>가운데 칸은 위에서 아래로 <strong>편집창</strong>, <strong>미리보기 패널</strong>, <strong>태그 막대</strong>, <strong>마크업 점검(점검) 패널</strong>, <strong>작업공간 검색 결과 패널</strong>, <strong>찾기 바</strong>가 쌓인다. 점검 패널·결과 패널·찾기 바는 평소 숨어 있다가 필요할 때 나타난다.</li>
@@ -759,7 +759,7 @@
 <blockquote class="quotation">
 <p>작업공간 바꾸기의 함정(코드 읽기 결과, 실행으로는 확인하지 못했다):</p>
 <ul>
-<li>바꿀 내용이 <strong>평문 모드에서도</strong> 파이썬 <code>re.sub</code>의 치환 문자열로 쓰인다. 바꿀 내용에 <code>\textbf</code>처럼 역슬래시가 있으면 <code>\t</code>가 탭이 되고, 알 수 없는 이스케이프(<code>\c</code> 등)는 오류가 되어 <strong>그 파일은 조용히 건너뛰어진다.</strong> TeX 명령을 바꿀 내용으로 쓸 일이 많으므로 주의한다.</li>
+<li>(0.16.5에서 고침) 예전에는 바꿀 내용이 평문 모드에서도 파이썬 <code>re.sub</code>의 치환 문자열로 쓰여 <code>\textbf</code>의 <code>\t</code>가 탭이 되고 <code>\c</code> 따위는 그 파일이 조용히 건너뛰어졌다. 이제 평문 모드는 바꿀 내용을 역슬래시까지 <strong>글자 그대로</strong> 넣고, 정규식 모드는 현재 파일과 같은 표기(<code>\n</code> 줄바꿈, <code>\t</code> 탭, <code>\\</code> 역슬래시 하나, <code>$1</code> <code>${1}</code> <code>\1</code> 그룹)를 쓴다.</li>
 <li>작업공간 범위의 정규식은 파이썬 <code>re</code>이고(단일 파일은 Qt), <strong>찾기는 줄 단위이지만 바꾸기는 파일 전체 텍스트에 적용되어</strong> <code>^</code>/<code>$</code>가 줄이 아니라 파일의 처음/끝만 뜻한다. 같은 패턴이 찾기와 바꾸기에서 다른 결과를 낼 수 있다.</li>
 <li>다른 파일에 저장하지 않은 편집이 있으면 그 캐시는 그대로여서 나중에 저장할 때 바꾼 내용이 덮어써질 수 있다.</li>
 </ul>
@@ -1704,7 +1704,7 @@ ndhmdWriter --goto 줄 파일경로</code></pre>
 <li><strong>서랍 끌어놓기는 부모 파일 전체를 다시 쓴다</strong>(연속 빈 줄 압축, 흩어진 <code>{{}}</code> 줄의 한곳 모음, CRLF → LF 변환 가능성〔확인 필요〕).</li>
 <li><strong>스마트 따옴표·문장부호는 문맥을 보지 않는다</strong>(코드·URL·소수점·아포스트로피 포함).</li>
 <li><strong>문단 재배열은 링크가 든 문단을 통째로 건너뛴다</strong>(그 문단은 아무리 길어도 접히지 않는다).</li>
-<li><strong>작업공간 바꾸기는 평문에서도 파이썬 치환 규칙</strong>을 쓰고 일부 파일을 조용히 건너뛸 수 있다(<a class="ref ref-ref" href="#sec-workspace-find">5.4</a>절).</li>
+<li><strong>작업공간 바꾸기에서 <code>^</code>/<code>$</code>는 파일 전체의 처음·끝</strong>을 뜻한다(찾기는 줄 단위)(<a class="ref ref-ref" href="#sec-workspace-find">5.4</a>절).</li>
 <li><strong>태그 막대 편집은 끝 주석 태그를 사이드카로 복사</strong>할 수 있다(<a class="ref ref-ref" href="#sec-tag-inline">3.4.2</a>절).</li>
 <li><strong>수식 미리보기는 xelatex 고정</strong>이다(환경설정의 엔진과 무관).</li>
 <li><strong>미리보기가 직접 그리지 못하는 형식</strong>: <code>.tif</code>.</li>
@@ -1845,7 +1845,7 @@ ndhmdWriter --goto 줄 파일경로</code></pre>
 <li><strong>없는 그룹</strong>(<code>$9</code>)은 오타를 막으려고 글자 그대로 남긴다.</li>
 <li><strong>이름 붙은 그룹은 이름으로 부를 수 없다.</strong> <code>$이름</code>·<code>${이름}</code>은 글자 그대로 나오니 번호로 쓴다(이름 붙은 그룹도 번호가 있다).</li>
 <li><strong>TeX 명령에 주의.</strong> 바꿀 글에 <code>\textbf{$1}</code>을 쓰면 <code>\t</code>가 <strong>탭</strong>이 되어 <code>&lt;탭&gt;extbf{…}</code>가 나온다. <code>\newcommand</code>는 <code>\n</code>이 줄바꿈이 된다. <strong>역슬래시를 두 번</strong>(<code>\\textbf{$1}</code>, <code>\\newcommand</code>) 써야 한 글자가 나온다. <code>\emph</code>·<code>\section</code>처럼 <code>t</code>·<code>n</code>으로 시작하지 않는 명령은 그대로 나온다.</li>
-<li>정규식 체크를 끄면(평문 모드) 찾을 내용도 바꿀 내용도 <strong>글자 그대로</strong>다. TeX 명령을 바꿀 때는 이쪽이 안전하다. 단 <strong>작업공간 범위</strong>의 바꾸기는 평문에서도 파이썬 치환 규칙을 쓴다(<a class="ref ref-ref" href="#sec-workspace-find">5.4</a>절).</li>
+<li>정규식 체크를 끄면(평문 모드) 찾을 내용도 바꿀 내용도 <strong>글자 그대로</strong>다. TeX 명령을 바꿀 때는 이쪽이 안전하다. 작업공간 범위도 같다(0.16.5부터).</li>
 </ul>
 <h2 id="sec-regex-examples"><span class="secnum">11.15</span> 쓸 만한 예<a class="anchor" href="#sec-regex-examples" aria-label="링크">#</a></h2>
 <p>현재 파일에서 실제로 돌려 본 것이다(<code>찾을 내용</code> → <code>바꿀 내용</code>).</p>
@@ -1884,7 +1884,7 @@ ndhmdWriter --goto 줄 파일경로</code></pre>
 <tr><td><code>(*UCP)</code> 같은 시작 지시어</td><td>쓸 수 있다</td><td>오류</td></tr>
 <tr><td><code>\Q…\E</code>, <code>\h</code>, <code>\R</code></td><td>쓸 수 있다</td><td>쓸 수 없다</td></tr>
 <tr><td><code>^</code> <code>$</code></td><td>이 에디터는 줄머리·줄끝</td><td>작업공간 찾기는 줄 단위로 돌고, 바꾸기는 파일 전체의 처음·끝</td></tr>
-<tr><td>바꿀 내용의 <code>$1</code> <code>${1}</code></td><td>알아듣는다</td><td>이 앱이 <code>\g&lt;1&gt;</code>로 바꿔 넘긴다(작업공간)</td></tr>
+<tr><td>바꿀 내용의 <code>$1</code> <code>${1}</code> <code>\1</code></td><td>알아듣는다</td><td>이 앱이 같은 표기로 직접 채운다(작업공간, 0.16.5)</td></tr>
 </tbody>
 </table></div>
 <p>두 엔진에서 같게 돌아가는 부분만 쓰려면 <code>\w</code>·<code>\b</code> 대신 글자 범위(<code>[가-힣]</code>)를 직접 쓰고, 이름 붙은 그룹은 <code>(?P&lt;이름&gt;…)</code>으로 쓰며, <code>\Q…\E</code>·<code>(*UCP)</code>는 피한다.</p>
