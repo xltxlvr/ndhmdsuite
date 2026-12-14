@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmdWriter 설명서 (참조편) — ndhmdSuite</title>
-<meta name="description" content="ndhmdWriter 0.17.0 기준 · 메뉴와 화면 순서로 적은 기능 사전">
+<meta name="description" content="ndhmdWriter 0.17.1 기준 · 메뉴와 화면 순서로 적은 기능 사전">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -153,7 +153,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmdWriter 설명서 (참조편)</h1>
-      <p class="doc-sub">ndhmdWriter 0.17.0 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
+      <p class="doc-sub">ndhmdWriter 0.17.1 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
     </div>
 <h1 id="ch-about"><span class="secnum">1</span> 이 설명서에 대하여<a class="anchor" href="#ch-about" aria-label="링크">#</a></h1>
 <p>이 설명서는 <strong><em>ndhmdWriter</em></strong>의 <strong>참조편</strong>이다. 처음 쓰는 사람을 안내하는 글이 아니라, 앱이 가진 기능을 메뉴 순서와 화면 구성에 맞추어 빠짐없이 적은 사전이다. “왜 이렇게 만들었는가”는 별도의 안내문(<em>무엇을 위해 만들었는가</em>)이 다루고, 이 글은 “무엇이 어떻게 동작하는가”만 적는다.</p>
@@ -429,8 +429,8 @@
 <li>포함 관계가 순환(A가 B를, B가 A를 포함)하면 두 파일이 모두 부모를 갖게 되어 서랍에서 <strong>사라질 수 있다</strong>〔확인 필요: 코드 추적 결과이며 실행해 보지는 못했다〕. 경고도 없다.</li>
 </ul>
 <h3 id="sec-split-merge"><span class="secnum">3.3.8</span> 장별로 자르기 · 하위 파일 합치기<a class="anchor" href="#sec-split-merge" aria-label="링크">#</a></h3>
-<p><strong>[파일 ▶ 장별로 자르기…]</strong>, <strong>[파일 ▶ 하위 파일 합치기…]</strong>(0.5beta18). 서랍 우클릭 <strong>[구조 ▶ …]</strong>로도 부른다(그 파일을 연 뒤 실행). 둘 다 <strong>지금 열린 문서</strong>가 대상이다. 합치기는 자르기를 되돌리는 짝이다.</p>
-<p><strong>장별로 자르기</strong> — 문서를 최상위 제목마다 잘라 하위 파일로 만들고, 그 자리에 <code>{{포함}}</code> 줄을 둔다.</p>
+<p><strong>[파일 ▶ 장별로 자르기 ▶ 제목(#) 기준으로 자르기… / 정규식 기준으로 자르기… / 커서 위치에서 새 하위 파일로…]</strong>, <strong>[파일 ▶ 하위 파일 합치기…]</strong>(0.5beta18; 자르기가 세 갈래 메뉴가 된 것은 0.17.1). 서랍 우클릭 <strong>[구조 ▶ …]</strong>로도 부른다(그 파일을 연 뒤 실행). 둘 다 <strong>지금 열린 문서</strong>가 대상이다. 합치기는 자르기를 되돌리는 짝이다.</p>
+<p><strong>장별로 자르기</strong> — 문서를 최상위 제목마다 잘라 하위 파일로 만들고, 그 자리에 <code>{{포함}}</code> 줄을 둔다. 메뉴의 <code>제목(#) 기준</code>과 <code>정규식 기준</code>은 <strong>같은 창을 열되 기준을 미리 골라 둘 뿐</strong>이다(창 안에서 바꿀 수 있다). 제목이 하나뿐이어서 제목 기준을 쓸 수 없으면 <code>제목(#) 기준</code>을 눌러도 정규식 쪽이 골라진다.</p>
 <ul>
 <li><strong>한 단계만 자른다.</strong> 기준은 문서 안에 있는 <strong>가장 높은 제목 수준</strong>이다(<code>#</code>일 수도, <code>##</code>일 수도 있다). 그 수준의 제목이 <strong>하나뿐이면 자르지 않는다.</strong> 둘 이상이면 각 제목부터 다음 같은 수준 제목 앞까지가 한 파일이 된다. 더 낮은 수준(<code>##</code> 등)의 제목은 자르지 않고 그 파일 안에 남는다.</li>
 <li><strong>가장 높은 수준의 제목이 하나뿐일 때</strong>(예: <code># 제목</code> 하나에 <code>## 소제목</code>이 여럿)(0.5beta19): 못 자른다는 안내 대신 <strong><code>2수준(##)으로 자르기</code></strong> 단추가 달린 상자가 나온다. 누르면 한 단계 아래(존재하는 다음 수준, 그 수준의 제목이 <strong>둘 이상</strong>일 때만)의 제목마다 자른다. 더 높은 수준의 제목(<code># 제목</code> 등)과 그 앞의 글은 원 문서에 남고, 구간은 같은 수준이거나 더 높은 수준의 다음 제목 앞에서 끝난다(그래서 <code># A</code>/<code>## a1</code>/<code>## a2</code>/<code># B</code>/<code>## b1</code>이면 <code># A</code>·<code># B</code> 줄이 원 문서에 남고 그 사이에 <code>{{포함}}</code> 줄이 놓인다). 아래 수준 제목이 하나뿐이거나 없으면 단추 없이 안내만 한다.</li>
@@ -441,6 +441,20 @@
 <li>새 파일에는 <code>ndhmain: 책최상위파일이름</code>이 프론트매터로 들어간다(정방향 검색 힌트, <a class="ref ref-ref" href="#sec-drawer-dnd">3.3.5</a>절).</li>
 <li><strong>현재 문서가 이미 2단계(하위 파일)면 자르지 않는다</strong>(포함은 2단계까지). 잘려 나가는 구간에 이미 <code>{{포함}}</code> 줄이 들어 있으면, 그 파일이 한 단계 깊어지므로 문서가 최상위이고 그 포함 파일이 자식이 없을 때만 자른다. 아니면 안내만 하고 아무것도 하지 않는다.</li>
 <li>중간에 쓰기에 실패하면 만든 파일을 모두 되돌린다. 저장하지 않은 변경이 있으면 먼저 저장한다.</li>
+</ul>
+<p><strong>커서 위치에서 새 하위 파일로</strong>(0.17.1) — <strong>커서가 있는 줄부터 끝까지</strong>(끝의 <code>TAGS</code> 주석 앞)를 새 파일 하나로 잘라 낸다. 제목이 없어도 쓸 수 있다.</p>
+<ul>
+<li><strong>어디에 놓이는가는 문서의 단계가 정한다.</strong>
+<ul>
+<li><strong>책 루트(1단계)</strong>: 새 파일은 이 문서의 <strong>하위(2단계)</strong> 가 되고, 잘라낸 자리에 <code>{{새파일}}</code> 줄이 놓인다.</li>
+<li><strong>장 파일(2단계)</strong>: 기본은 <strong>같은 단계의 다음 파일</strong>이다. 이 파일에는 커서 앞부분만 남고, 새 파일은 부모의 <code>{{포함}}</code>에서 <strong>이 파일 바로 뒤</strong>에 들어가므로 책의 순서가 그대로다. 창에서 <code>이 파일의 하위 파일로</code>를 고를 수도 있다.</li>
+<li><strong>하위 파일(3단계)</strong>: 같은 단계의 다음 파일로만 자른다(포함은 2단계까지).</li>
+</ul>
+</li>
+<li>창에서 <strong>새 파일 이름</strong>(기본 <code>이름-1.md</code>, 쓸 수 있는 확장자가 없으면 현재 파일의 것을 붙인다)을 정하고, 옮겨질 줄 수와 앞부분 미리보기를 본다. 이미 있는 이름이면 확인 단추가 꺼진다. 새 파일에는 <code>ndhmain</code>이 들어간다.</li>
+<li><strong>자를 수 없는 자리</strong>: 첫 줄(문서 전체가 옮겨진다), 프론트매터 안, 열린 코드 펜스·<code>:::</code> 환경·<code>====</code> 틀·<code>$$</code> 수식·주석 안, 끝의 빈 줄이나 <code>TAGS</code> 주석 자리. 안내 상자가 이유를 알려 준다. 드래그로 고른 영역은 쓰지 않고 <strong>커서 줄만</strong> 본다.</li>
+<li><strong>하위로 자를 때 잘려 나가는 구간에 <code>{{포함}}</code> 줄이 있으면</strong> 한 단계 깊어지는 경우(3단계가 되는 경우)에는 하위로 자르기가 꺼지고 이유가 보인다. <strong>같은 단계로</strong> 자르면 그 포함 줄은 새 파일을 따라가므로 깊이가 그대로여서 쓸 수 있다.</li>
+<li>저장하지 않은 원고가 있으면 먼저 저장을 묻고, 쓰는 도중 실패하면 만든 파일을 지우고 고친 파일을 되돌린다.</li>
 </ul>
 <p><strong>주석·코드 펜스 안의 <code>{{…}}</code></strong>(0.5.8, 펜스는 0.16.3) — <code>&lt;!-- … --&gt;</code> 주석(여러 줄 가능) 안에 든 <code>{{파일}}</code> 줄은 앱이 <strong>포함으로 치지 않는다.</strong> 서랍의 책 구조, 장별로 자르기, 하위 파일 합치기, 한 개 파일로 내보내기가 모두 그 줄을 건너뛰고, 구조를 고칠 때도 주석 속 줄은 지우거나 옮기지 않는다. <code>코드 펜스 안의 `{{파일}}` 줄도 같다(코드 상자에 예시로 적은 `{{}}`는 포함이 아니며, ndhmd4tex도 펼치지 않는다). 주석의 기준은 ndhmd4tex 0.20.6과 같다: **닫힌** `&lt;!-- … --&gt;`만 주석이며, 백틱 바로 옆의 것과</code> 코드 펜스 안의 것은 주석이 아니다(<code>~~~</code> 펜스는 ndhmd4tex가 펜스로 치지 않으므로 앱도 같다).</p>
 <p><strong>하위 파일 합치기</strong> — 현재 문서의 <code>{{포함}}</code> 줄을 그 하위 파일의 내용으로 바꾸고 하위 파일을 지운다.</p>
