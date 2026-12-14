@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0313">ndhmd4tex 0.31.3</a></li>
 <li><a href="#ndhmd4tex-0312">ndhmd4tex 0.31.2</a></li>
 <li><a href="#ndhmd4tex-0311">ndhmd4tex 0.31.1</a></li>
 <li><a href="#ndhmd4tex-0310--ndhmd2html-0102">ndhmd4tex 0.31.0 / ndhmd2html 0.10.2</a></li>
@@ -210,6 +211,10 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0313">ndhmd4tex 0.31.3<a class="anchor" href="#ndhmd4tex-0313" aria-label="링크">#</a></h2>
+<ul>
+<li>표지 사이가 공백뿐인 강조를 강조로 읽지 않는다: 본문의 <code>* * *</code>, <code>** **</code>, <code>~~ ~~</code> 가 <code>\emph{ }</code>·<code>\textbf{ }</code>·<code>\sout{ }</code> 로 바뀌던 것을 바로잡았다(여는 표지 바로 뒤가 공백이고 그 뒤가 곧 닫는 표지일 때만 제외; <code>*x*</code> 와 <code>* 두 *</code> 는 이전처럼 강조). 줄 전체가 <code>* * *</code> 또는 <code>- - -</code> 처럼 표지를 공백으로 띄운 것이면 CommonMark 처럼 구분선으로 본다(각각 <code>asterism</code>, <code>hr</code>). 이전에는 <code>* * *</code> 가 <code>\emph{ }</code> 하나짜리 목록 항목이 되었다.</li>
+</ul>
 <h2 id="ndhmd4tex-0312">ndhmd4tex 0.31.2<a class="anchor" href="#ndhmd4tex-0312" aria-label="링크">#</a></h2>
 <ul>
 <li><code>konames.tex</code> 를 공유 리소스 폴더의 <code>rtl/</code> 아래에서 찾아 컴파일 폴더로 복사한다(polyglossia RTL 을 쓸 때만). 이미 있거나 kpsewhich 가 찾으면 건드리지 않고, 못 찾으면 조용히 넘어간다.</li>
