@@ -29,6 +29,9 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0321--ndhmd2html-0111">ndhmd4tex 0.32.1 / ndhmd2html 0.11.1</a></li>
+<li><a href="#ndhmd4tex-0320--ndhmd2html-0110">ndhmd4tex 0.32.0 / ndhmd2html 0.11.0</a></li>
+<li><a href="#ndhmd4tex-0314">ndhmd4tex 0.31.4</a></li>
 <li><a href="#ndhmd4tex-0313">ndhmd4tex 0.31.3</a></li>
 <li><a href="#ndhmd4tex-0312">ndhmd4tex 0.31.2</a></li>
 <li><a href="#ndhmd4tex-0311">ndhmd4tex 0.31.1</a></li>
@@ -211,6 +214,18 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0321--ndhmd2html-0111">ndhmd4tex 0.32.1 / ndhmd2html 0.11.1<a class="anchor" href="#ndhmd4tex-0321--ndhmd2html-0111" aria-label="링크">#</a></h2>
+<ul>
+<li><code>:::{description}</code> 안이 예전 방식의 설명 리스트(<code>{용어} ::  설명</code>) 하나뿐이면 그 목록이 곧 환경이다. 이전에는 <code>\begin{description}</code> 이 겹쳐 나가 컴파일이 깨졌다(ndhmd2html 은 <code>&lt;div class="description"&gt;</code> 로 한 겹 더 쌌다). <code>opt=</code>/<code>raw=</code> 는 안쪽 목록의 여는 줄에 합친다(목록이 이미 <code>{옵션}</code> 을 가졌으면 그쪽을 따른다).</li>
+</ul>
+<h2 id="ndhmd4tex-0320--ndhmd2html-0110">ndhmd4tex 0.32.0 / ndhmd2html 0.11.0<a class="anchor" href="#ndhmd4tex-0320--ndhmd2html-0110" aria-label="링크">#</a></h2>
+<ul>
+<li>긴 설명(long description): <code>:::{description}</code> 안에서 Pandoc 식 정의 목록(<code>용어</code> 다음 줄 <code>:   설명</code>, 4칸/탭 들여쓴 줄은 같은 항목의 다른 문단·리스트·수식)을 쓸 수 있다. 환경 밖에서는 인식하지 않는다(끝 위치가 모호해 뒤의 리스트와 이어지는 문제). 환경이 곧 목록이 되어 <code>\begin{description}[opt]raw</code> 한 겹으로 나가고, 환경 안이 이 꼴이 아니면 예전대로 일반 블록. ndhmd2html 은 <code>&lt;dl&gt;&lt;dt&gt;&lt;dd&gt;</code> 에 문단별 <code>&lt;p&gt;</code>. 가이드 11장.</li>
+</ul>
+<h2 id="ndhmd4tex-0314">ndhmd4tex 0.31.4<a class="anchor" href="#ndhmd4tex-0314" aria-label="링크">#</a></h2>
+<ul>
+<li>제목 줄(<code># 제목</code>)은 앞뒤에 빈 줄이 없어도 스스로 독립 블록이다(CommonMark 처럼 문단을 끊는다). 다른 곳에서 넘어온 원고가 제목 바로 다음 줄에 본문이나 리스트를 잇는 경우, 이전에는 제목이 문단에 흡수되어 <code>\#</code> 로 나가고 린터가 오류로 알렸다. 이제 그대로 변환되므로 린터의 "헤딩 아래에 빈 줄 없이 본문이 붙음" 점검은 없앴고, 리스트가 제목 바로 뒤에 와도 "리스트 마커가 문단에 흡수됨" 오탐이 나지 않는다. 펜스 코드·<code>:::</code> 환경 안의 <code>#</code> 줄은 이전처럼 건드리지 않는다. 가이드의 변환 결과는 이전과 같다.</li>
+</ul>
 <h2 id="ndhmd4tex-0313">ndhmd4tex 0.31.3<a class="anchor" href="#ndhmd4tex-0313" aria-label="링크">#</a></h2>
 <ul>
 <li>표지 사이가 공백뿐인 강조를 강조로 읽지 않는다: 본문의 <code>* * *</code>, <code>** **</code>, <code>~~ ~~</code> 가 <code>\emph{ }</code>·<code>\textbf{ }</code>·<code>\sout{ }</code> 로 바뀌던 것을 바로잡았다(여는 표지 바로 뒤가 공백이고 그 뒤가 곧 닫는 표지일 때만 제외; <code>*x*</code> 와 <code>* 두 *</code> 는 이전처럼 강조). 줄 전체가 <code>* * *</code> 또는 <code>- - -</code> 처럼 표지를 공백으로 띄운 것이면 CommonMark 처럼 구분선으로 본다(각각 <code>asterism</code>, <code>hr</code>). 이전에는 <code>* * *</code> 가 <code>\emph{ }</code> 하나짜리 목록 항목이 되었다.</li>

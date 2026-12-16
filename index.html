@@ -195,7 +195,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 4.91 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 4.92 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -531,9 +531,9 @@ $$
       </p>
       <div class="vers">
         <div class="ver"><b>ndhmdwriter</b><span class="n">0.17.1</span></div>
-        <div class="ver"><b>ndhmd4tex</b><span class="n">0.31.3</span></div>
-        <div class="ver"><b>ndhmd2html</b><span class="n">0.10.2</span></div>
-        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.17</span></div>
+        <div class="ver"><b>ndhmd4tex</b><span class="n">0.32.1</span></div>
+        <div class="ver"><b>ndhmd2html</b><span class="n">0.11.1</span></div>
+        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.19</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
       </div>
@@ -551,11 +551,11 @@ $$
         <div class="box log">
           <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>0.32.1</i><span><span data-l="ko">긴 설명 <code>:::{description}</code>: 안에서 <code>용어</code> 다음 줄 <code>:   설명</code> 꼴의 Pandoc식 정의 목록을 쓰면 설명에 여러 문단·리스트·수식을 넣을 수 있음. 예전 방식의 설명 리스트 하나뿐인 환경이 컴파일을 깨던 것도 수정 (ndhmd2html 0.11.1, 0.32.0–0.32.1)</span><span data-l="en">long descriptions in <code>:::{description}</code>: Pandoc-style definition lists (<code>term</code> then <code>:   text</code>) allow several paragraphs, lists and equations per item; also fixes an environment holding only an old-style description list breaking compilation (ndhmd2html 0.11.1, 0.32.0–0.32.1)</span></span></li>
+            <li><i>ndhmd2typst 0.1.19</i><span><span data-l="ko"><code>:::{description}</code>와 긴 설명을 Typst <code>#terms</code>로 옮기고, 코드 블록 위아래에 <code>code-gap</code>(기본 <code>1.2em</code>) 간격을 더함 (0.1.18–0.1.19)</span><span data-l="en">maps <code>:::{description}</code> and long descriptions to Typst <code>#terms</code>, and adds <code>code-gap</code> (default <code>1.2em</code>) around code blocks (0.1.18–0.1.19)</span></span></li>
+            <li><i>0.31.4</i><span><span data-l="ko">제목 줄(<code># 제목</code>)은 앞뒤에 빈 줄이 없어도 독립 블록으로 읽음. 다른 곳에서 가져온 원고에서 제목이 <code>\#</code>로 나오던 문제 해결</span><span data-l="en">a heading line (<code># Title</code>) is its own block even without blank lines around it, fixing headings that came out as <code>\#</code> in imported manuscripts</span></span></li>
             <li><i>0.31.3</i><span><span data-l="ko">표지 사이가 공백뿐인 <code>* * *</code>, <code>** **</code>, <code>~~ ~~</code>를 강조로 읽던 오류 수정. 한 줄짜리 <code>* * *</code>, <code>- - -</code>는 구분선으로 처리</span><span data-l="en">fix <code>* * *</code>, <code>** **</code> and <code>~~ ~~</code> (only spaces between the markers) being read as emphasis; a line of <code>* * *</code> or <code>- - -</code> is now a divider</span></span></li>
-            <li><i>0.31.2</i><span><span data-l="ko">RTL(polyglossia) 문서에서 "제 1 장"·"차례"·"표"가 영어로 바뀌던 문제 수정. <code>konames.tex</code>를 리소스 폴더에서 찾아 컴파일 폴더로 복사 (0.31.1–0.31.2)</span><span data-l="en">fix Korean captions (chapter, contents, table) turning English in RTL (polyglossia) documents; <code>konames.tex</code> is copied from the resource folder (0.31.1–0.31.2)</span></span></li>
             <li><i>ndhmd2typst 0.1.17</i><span><span data-l="ko">문헌 목록과 인용: <code>bibliography:</code>와 <code>[@키]</code>·<code>[@t:키]</code> 등을 Typst의 <code>#bibliography</code>/<code>#cite</code>로 옮김. BibTeX 스타일을 CSL로 대응(<code>alpha</code>, 한국어 번호식 딸림), 인용한 항목만 골라 <code>.bib</code>를 정리 (0.1.14–0.1.17)</span><span data-l="en">bibliographies and citations: <code>bibliography:</code> and <code>[@key]</code>, <code>[@t:key]</code> etc. become Typst <code>#bibliography</code>/<code>#cite</code>; BibTeX styles map to CSL (bundled <code>alpha</code> and Korean numeric styles); the <code>.bib</code> is cleaned down to cited entries (0.1.14–0.1.17)</span></span></li>
-            <li><i>ndhmd2typst 0.1.13</i><span><span data-l="ko">쪽 머리글 <code>page-style: "headings" | "plain"</code>: 장 문서의 기본은 <code>headings</code>(ko는 oblivoir <code>hangul</code> 모양, en은 LaTeX <code>headings</code>). <code>classoption: twoside</code>이면 장이 홀수쪽에서 시작</span><span data-l="en">running heads via <code>page-style: "headings" | "plain"</code>: chapter documents default to <code>headings</code> (oblivoir <code>hangul</code> style for ko, LaTeX <code>headings</code> for en); with <code>classoption: twoside</code> chapters start on odd pages</span></span></li>
-            <li><i>0.31.0</i><span><span data-l="ko">각주 꼬리표 <code>{markonly}</code>/<code>{textonly}</code> 추가: 설명 목록 용어 칸의 각주 문제를 해결. 원고 하나로 TeX·HTML 모두 지원 (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span><span data-l="en">footnote tags <code>{markonly}</code>/<code>{textonly}</code>, for footnotes in description-list terms; one manuscript works for TeX and HTML (ndhmd2html 0.10.2, ndhmd2typst 0.1.9)</span></span></li>
           </ul>
         </div>
       </div>
@@ -565,7 +565,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 4.91 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 4.92 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·

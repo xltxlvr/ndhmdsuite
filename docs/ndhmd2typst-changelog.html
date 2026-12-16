@@ -29,6 +29,8 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0119-2026-12-16">0.1.19 (2026-12-16)</a></li>
+<li><a href="#0118-2026-12-16">0.1.18 (2026-12-16)</a></li>
 <li><a href="#0117-2026-12-11">0.1.17 (2026-12-11)</a></li>
 <li><a href="#0116-2026-12-11">0.1.16 (2026-12-11)</a></li>
 <li><a href="#0115-2026-12-11">0.1.15 (2026-12-11)</a></li>
@@ -56,6 +58,15 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0119-2026-12-16">0.1.19 (2026-12-16)<a class="anchor" href="#0119-2026-12-16" aria-label="링크">#</a></h2>
+<ul>
+<li>코드 블록(<code>```</code>, verbatim)의 위아래에 여분의 간격을 준다. 이전에는 본문과 같은 문단 간격이라 사용 설명서처럼 코드가 많은 문서에서 본문과 구별이 잘 안 됐다. <code>ndhmd-doc</code> 의 <code>code-gap</code>(기본 <code>1.2em</code>, 코드 글자 크기 기준으로 약 10pt)으로 조절하며 LaTeX 의 verbatim 만큼 넓지는 않다. <code>0em</code> 이면 이전과 같다. 문장 속 코드(<code>`…`</code>)는 영향이 없다.</li>
+</ul>
+<h2 id="0118-2026-12-16">0.1.18 (2026-12-16)<a class="anchor" href="#0118-2026-12-16" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.32.0/0.32.1 에 맞춰 <code>:::{description}</code> 을 다룬다. 안이 Pandoc 식 긴 설명(<code>용어</code> 다음 줄 <code>:   설명</code>, 4칸/탭 들여쓴 줄은 같은 항목의 다른 문단·리스트·수식)이면 <code>#terms(terms.item([용어], [설명]), …)</code> 로 낸다. 안이 예전 방식의 설명 리스트(<code>{용어} ::  설명</code>) 뿐이면 그 목록이 곧 환경이다(이전에는 "모르는 환경" 경고와 <code>env-description</code> 자리표시 함수가 붙었다). 긴 설명은 ndhmd4tex 0.32.0 이상이 있어야 읽고, 그보다 옛 판이면 경고한다. <code>opt=</code>/<code>raw=</code> 는 LaTeX 전용이라 쓰지 않는다.</li>
+<li>0.31.1~0.31.4 에서 바뀐 것(RTL 이름 복원은 LaTeX 전용, 제목 줄이 빈 줄 없이도 독립 블록, <code>* * *</code> 같은 표지 사이가 공백뿐인 강조 제외)은 ndhmd4tex 의 함수를 불러 쓰므로 따로 고칠 것이 없었고, 기존 샘플 12개의 <code>.typ</code> 이 ndhmd4tex 0.31.0 과 0.32.1 에서 같은 것을 확인했다. 시험: 제목 바로 뒤에 이어 쓴 본문, <code>* * *</code> 가 <code>#asterism</code> 이 되는 것.</li>
+</ul>
 <h2 id="0117-2026-12-11">0.1.17 (2026-12-11)<a class="anchor" href="#0117-2026-12-11" aria-label="링크">#</a></h2>
 <ul>
 <li>딸린 CSL(<code>ndhmd-alpha.csl</code>, <code>ndhmd-numeric.csl</code>)을 찾는 자리: ndhmd4tex 의 공유 리소스 폴더들(<code>NDHMARKDOWN_RESOURCE_DIRECTORY</code>, <code>~/ndhmd4tex/resources</code>, 프로그램 폴더의 <code>resources/</code>, 하위 폴더까지 얕은 곳 먼저) → <code>ndhmd2typst.py</code> 옆의 <code>csl/</code>. 저장소에서는 <code>Resources/</code> 아래에 두는 것을 권한다.</li>
