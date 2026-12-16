@@ -29,6 +29,8 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0121-2026-12-17">0.1.21 (2026-12-17)</a></li>
+<li><a href="#0120-2026-12-16">0.1.20 (2026-12-16)</a></li>
 <li><a href="#0119-2026-12-16">0.1.19 (2026-12-16)</a></li>
 <li><a href="#0118-2026-12-16">0.1.18 (2026-12-16)</a></li>
 <li><a href="#0117-2026-12-11">0.1.17 (2026-12-11)</a></li>
@@ -58,6 +60,23 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0121-2026-12-17">0.1.21 (2026-12-17)<a class="anchor" href="#0121-2026-12-17" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.35.0~0.35.2 / ndhmd2html 0.14.x 의 목록 환경 변경을 따른다.
+<ul>
+<li>자유 라벨: <code>:::{enumerate method=short}</code> 에서 <code>가나다. 항목</code>, <code>(가). 항목</code> 처럼 표준 머릿표가 아닌 "공백 없는 8자 이하 토큰 + 마침표" 도 라벨로 읽는다. Typst 에서는 <code>numbering: n =&gt; ([가나다.], [(가).]).at(n - 1)</code> 로 낸다. 환경 옵션 <code>period=false</code> 로 마침표를 뺀다(기본 <code>true</code>). 0.35.0 의 "닫는 괄호 앞 마침표를 뺀다" 규칙은 ndhmd4tex 에서 폐기됐다.</li>
+<li>항목 속 표·그림: 항목 뒤 빈 줄 다음에 들여쓰지 않은 표(파이프·grid)가 오면 직전 항목에 속하고 <code>#table</code> 로 나온다(환경 바로 안에서만). 항목·하위 목록 속 그림도 그대로 들어간다.</li>
+<li><code>method</code> 와 <code>period</code> 는 하위 목록이 물려받는다.</li>
+</ul></li>
+<li>옛 ndhmd4tex(<code>_parse_labeled_list</code> 에 <code>free</code>/<code>lenient</code> 가 없는 판)와도 함께 쓸 수 있다. 그 판에서는 새 기능만 빠진다.</li>
+<li>확인: 기존 샘플 12개의 <code>.typ</code> 이 ndhmd4tex 0.34.1 과 0.35.2 에서 같다. 시험 원고(자유 라벨 두 가지, <code>period=false</code>, 항목 속 표·그림·하위 목록, 기본 방식, ①②, itemize)의 PDF 를 확인했다. 0.20 시험 원고와 <code>description</code> 시험도 0.35.2 에서 컴파일된다.</li>
+</ul>
+<h2 id="0120-2026-12-16">0.1.20 (2026-12-16)<a class="anchor" href="#0120-2026-12-16" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.33.0~0.34.1 / ndhmd2html 0.13.x 의 <code>:::{enumerate}</code> / <code>:::{itemize}</code> 환경을 읽는다. 환경 <strong>안에서만</strong> 머릿표 <code>a.</code> <code>A.</code> <code>i.</code> <code>I.</code> <code>(1)</code> <code>1)</code> 와 한글 <code>가.</code> <code>ㄱ.</code> <code>①</code> <code>⑴</code> 를 목록으로 알아보며(환경 밖은 그대로 글), 첫 머릿표가 스타일과 시작 번호를 정한다(<code>opt=</code> &gt; <code>{!옵션}</code> &gt; 추정). Typst 에서는 <code>#enum(numbering: "a.", start: N, …)</code> 으로 나온다(<code>numbering</code> 패턴은 <code>a.</code> <code>(1)</code> <code>가.</code> <code>①</code> 등). 항목 사이의 빈 줄, 이어 쓴 줄, 항목 안의 둘째 문단, 하위 목록(들여쓰기)을 읽고, 둘째 문단이 있으면 <code>tight: false</code> 로 낸다. 환경 안이 목록 하나뿐이 아니면 일반 블록으로 낸다. 이전에는 "모르는 환경" 경고와 <code>env-enumerate</code> 자리표시 함수가 붙었다.</li>
+<li><code>opt=</code> 는 단순한 라벨(<code>a.</code> <code>(a)</code> <code>I)</code> 등)만 해석하고 <code>\firmlist</code> 같은 LaTeX 명령은 무시한다. <code>raw=</code> 와 <code>method=short|enumitem</code> 의 LaTeX 쪽 차이는 Typst 에 없지만, ndhmd4tex 와 같게 <code>method=enum</code>(기본)에서는 ①/⑴ 를 목록으로 바꾸지 않고 경고하며, <code>method=short</code> 나 <code>enumitem</code> 일 때만 목록으로 만든다(<code>method=</code> 또는 mapping 의 <code>enum_method</code>).</li>
+<li>확인: 기존 샘플 12개의 <code>.typ</code> 이 ndhmd4tex 0.32.1 과 0.34.1 에서 같다. 환경 시험 원고(<code>a.</code>, <code>(1)</code>, <code>가.</code>, 시작 번호, <code>1)</code>, ①, 하위 목록, 둘째 문단, 환경 밖 <code>a.</code>)의 PDF 를 확인했다.</li>
+</ul>
 <h2 id="0119-2026-12-16">0.1.19 (2026-12-16)<a class="anchor" href="#0119-2026-12-16" aria-label="링크">#</a></h2>
 <ul>
 <li>코드 블록(<code>```</code>, verbatim)의 위아래에 여분의 간격을 준다. 이전에는 본문과 같은 문단 간격이라 사용 설명서처럼 코드가 많은 문서에서 본문과 구별이 잘 안 됐다. <code>ndhmd-doc</code> 의 <code>code-gap</code>(기본 <code>1.2em</code>, 코드 글자 크기 기준으로 약 10pt)으로 조절하며 LaTeX 의 verbatim 만큼 넓지는 않다. <code>0em</code> 이면 이전과 같다. 문장 속 코드(<code>`…`</code>)는 영향이 없다.</li>

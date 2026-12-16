@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd4tex 방언 사양서 — ndhmdSuite</title>
-<meta name="description" content="ndhmd4tex 0.32.1 기준 · ndhmarkdown 문법 전체">
+<meta name="description" content="ndhmd4tex 0.35.2 기준 · ndhmarkdown 문법 전체">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -128,7 +128,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd4tex 방언 사양서</h1>
-      <p class="doc-sub">ndhmd4tex 0.32.1 기준 · ndhmarkdown 문법 전체</p>
+      <p class="doc-sub">ndhmd4tex 0.35.2 기준 · ndhmarkdown 문법 전체</p>
     </div>
 
 <p>이 문서는 <code>ndhmd4tex.py</code>가 인식하는 markdown → LaTeX 변환 문법을 정리한 참조 가이드다. 표준 Pandoc markdown과 여러 지점에서 다르므로, 특히 <strong>따옴표</strong>, <strong>리스트 이어쓰기</strong>, <strong>설명 리스트(<code>::</code>)</strong>, <strong>커스텀 환경(<code>:::</code>)</strong> 부분은 꼭 확인하고 쓰는 것이 좋다.</p>
@@ -1370,7 +1370,39 @@ print(6*7)
 다른 항목
 :   설명
 :::</code></pre>
-<p>이 환경이 곧 목록이라 안쪽에 <code>\begin{description}</code>을 또 만들지 않고 <code>\begin{description}[aaa]bbb</code> … <code>\end{description}</code> 한 겹으로 나간다(<code>opt=</code>는 대괄호, <code>raw=</code>는 그 바로 뒤에 그대로). 용어 줄 바로 다음(사이의 빈 줄은 무방) 줄이 <code>:</code> 뒤 공백으로 시작하면 정의 항목이다. 한 용어에 <code>:</code>가 여럿이면 한 항목의 문단으로 이어지고, 들여쓰지 않은 줄이 <code>:</code> 줄 바로 앞이 아니면 앞 문단에 이어 쓴 줄로 본다. 환경 안이 이 꼴이 아니면 예전처럼 일반 블록으로 그린다. 안이 예전 방식의 설명 리스트(<code>{용어} ::  설명</code>) 하나뿐이면(0.32.1) 그 목록이 곧 환경이라 역시 한 겹으로 나가고 <code>opt=</code>/<code>raw=</code>도 반영된다. ndhmd2html 은 <code>&lt;dl&gt;&lt;dt&gt;…&lt;/dt&gt;&lt;dd&gt;&lt;p&gt;…&lt;/p&gt;&lt;p&gt;…&lt;/p&gt;&lt;/dd&gt;&lt;/dl&gt;</code> 로 낸다. - <strong>설명 리스트도 첫 항목에 <code>{옵션}</code> 블록을 쓸 수 있다.</strong> itemize/enumerate와 똑같은 <code>{!옵션}</code> 문법(11장 위쪽 참고)을 설명 뒤(<code>::</code> 다음)에 쓰면 <code>\begin{description}[옵션]</code>으로 뽑힌다. Beamer에서 <code>\begin{description} [&lt;+-| alert@+&gt;]</code>처럼 오버레이 기본형을 설명 리스트 자체에 줘야 할 때 이 자리가 필요하다. 예시는 아래를 볼 것.</p>
+<p>이 환경이 곧 목록이라 안쪽에 <code>\begin{description}</code>을 또 만들지 않고 <code>\begin{description}[aaa]bbb</code> … <code>\end{description}</code> 한 겹으로 나간다(<code>opt=</code>는 대괄호, <code>raw=</code>는 그 바로 뒤에 그대로). 용어 줄 바로 다음(사이의 빈 줄은 무방) 줄이 <code>:</code> 뒤 공백으로 시작하면 정의 항목이다. 한 용어에 <code>:</code>가 여럿이면 한 항목의 문단으로 이어지고, 들여쓰지 않은 줄이 <code>:</code> 줄 바로 앞이 아니면 앞 문단에 이어 쓴 줄로 본다. 환경 안이 이 꼴이 아니면 예전처럼 일반 블록으로 그린다. 안이 예전 방식의 설명 리스트(<code>{용어} ::  설명</code>) 하나뿐이면(0.32.1) 그 목록이 곧 환경이라 역시 한 겹으로 나가고 <code>opt=</code>/<code>raw=</code>도 반영된다. ndhmd2html 은 <code>&lt;dl&gt;&lt;dt&gt;…&lt;/dt&gt;&lt;dd&gt;&lt;p&gt;…&lt;/p&gt;&lt;p&gt;…&lt;/p&gt;&lt;/dd&gt;&lt;/dl&gt;</code> 로 낸다. - <strong><code>:::{enumerate}</code> / <code>:::{itemize}</code> 환경 (0.33.0).</strong> 환경 <strong>안에서만</strong> 머릿표 <code>a.</code> <code>A.</code> <code>i.</code> <code>I.</code> <code>(1)</code> <code>1)</code> 등을 알아본다. 환경 밖은 예전 그대로다 — 끝나는 자리를 환경이 정해 주므로 산문이 우연히 목록이 되지 않는다. 환경이 곧 목록이라 <code>\begin</code>이 겹쳐 나가지 않고, <code>opt=</code>는 대괄호, <code>raw=</code>는 그 뒤에 그대로 붙는다.</p>
+<pre><code>:::{enumerate opt="(1)", raw="\firmlist"}
+1. 항목
+1. 항목
+:::
+
+:::{enumerate}
+a. 가나다
+b. 가나다
+:::</code></pre>
+<ul>
+<li><strong>스타일은 첫 머릿표가 정한다</strong>(Pandoc 의 fancy lists 와 같다): <code>a.</code>→<code>[a.]</code>, <code>A.</code>→<code>[A.]</code>, <code>i.</code>→<code>[i.]</code>, <code>I.</code>→<code>[I.]</code>, <code>(1)</code>→<code>[(1)]</code>, <code>1)</code>→<code>[1)]</code>. 첫 머릿표가 1(a, A, i, I)이 아니면 그 번호부터 시작한다(<code>\setcounter</code>). 우선순위는 환경의 <code>opt=</code>, 첫 항목의 <code>{!옵션}</code>, 추정 순이다. <code>i.</code>가 로마 숫자인지 알파벳인지는 다음 머릿표(<code>ii.</code>/<code>j.</code>)로 가르고, 단독이면 <code>i</code>·<code>I</code>는 로마 숫자, 그 밖은 알파벳이다.</li>
+<li><strong>순서 검사.</strong> 새 항목은 앞 머릿표의 다음(또는 같은 값 — <code>1. 1. 1.</code>)이어야 하고 구분 스타일(<code>.</code>/<code>)</code>/<code>(…)</code>)도 같아야 한다. 아니면 앞 항목의 이어 쓴 줄이다. 그래서 줄바꿈된 본문이 <code>p. 12</code>로 시작해도 안전하다.</li>
+<li><strong>그래도 머릿표로 오인되면</strong> <code>{B}. Russell</code>, <code>{p}. 12</code>처럼 첫 글자를 중괄호로 감싼다(괄호형은 <code>{(a)}</code>). 환경 안의 <strong>모든 줄</strong>에서 통하고, 중괄호는 벗겨진다. 환경 밖에서는 필요 없다.</li>
+<li>하위 목록은 들여써서 쓴다. 하위 라벨 목록은 첫 머릿표가 1(a, A, i, I)일 때만 시작으로 본다(줄바꿈된 <code>2024. 5.</code>를 하위 목록으로 오인하지 않으려는 것). 항목 사이에 빈 줄이 있어도 한 목록이고, 들여쓴 줄은 같은 항목의 다른 문단이다.</li>
+<li>안이 목록 하나뿐이 아니면(앞뒤에 문단이 있으면) 예전처럼 일반 블록으로 그린다.</li>
+<li><code>:::{itemize}</code>는 <code>-</code> <code>*</code> <code>+</code> 목록을 같은 방식으로 한 겹으로 낸다(<code>opt=</code>/<code>raw=</code> 가능).</li>
+<li>환경 밖에서 <code>a.</code>/<code>b.</code>나 <code>(1)</code>/<code>(2)</code>가 연달아 있으면 <code>--lint</code>가 환경으로 감싸라고 <strong>경고</strong>한다.</li>
+<li><strong>한글 머릿표 4종</strong>(0.34.0): <code>가.</code> <code>나.</code>(가나다라마바사아자차카타파하), <code>ㄱ.</code> <code>ㄴ.</code>(ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ), 원숫자 <code>①</code>…<code>⑳</code>, 괄호숫자 <code>⑴</code>…<code>⒇</code>. 가/ㄱ은 <code>.</code> <code>)</code> <code>(가)</code> 꼴을 모두 받고 ①·⑴은 구분 기호 없이 <code>① 항목</code>으로 쓴다. 순서 검사와 <code>{가}.</code> 이스케이프는 다른 머릿표와 같다.</li>
+<li><strong><code>method=</code></strong>(0.34.1): 라벨을 내는 방식이다.</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>값</th><th>출력</th><th>필요한 것</th></tr>
+</thead>
+<tbody>
+<tr><td><code>enum</code>(기본)</td><td><code>\begin{enumerate}[가.]</code></td><td>memoir 는 내장, oblivoir 도 된다</td></tr>
+<tr><td><code>short</code></td><td><code>\item[가.]</code> — 항목마다 머릿표를 인자로</td><td>없음</td></tr>
+<tr><td><code>enumitem</code></td><td><code>[label=\gana*.]</code>(시작은 <code>start=N</code>)</td><td>enumitem·dhucs-enumitem 을 저자가 불러야 함</td></tr>
+</tbody>
+</table></div>
+<p><strong><code>method=short</code>의 자유 라벨</strong>(0.35.0): 표준 머릿표가 아니어도 줄 첫머리의 “공백 없는 8자 이하 토큰 + 마침표 + 공백 + 본문”을 라벨로 본다. 마침표를 라벨에 넣을지는 환경 옵션 <strong><code>period=true|false</code></strong>(기본 <code>true</code>)가 정한다: <code>가나다. 항목</code>은 <code>period=true</code>면 <code>\item[가나다.]</code>, <code>period=false</code>면 <code>\item[가나다]</code>이고, <code>(가). 항목</code>은 각각 <code>\item[(가).]</code>, <code>\item[(가)]</code>이다. <code>period</code>는 자유 라벨에만 적용되고(표준 머릿표 <code>a.</code>는 늘 <code>\item[a.]</code>), <code>method=short</code>일 때만 뜻이 있다. 라벨에 <code>]</code>가 있으면(<code>[a]</code>) <code>\item[{[a]}]</code>처럼 중괄호로 감싼다. 자유 라벨은 순서 검사가 없으므로 다음 규칙으로 오인을 막는다. ① 같은 줄에 본문이 이어져야 한다(줄 전체가 <code>합니다.</code> 한 토큰이면 이어 쓴 줄). ② 줄바꿈한 본문은 <strong>들여써서</strong> 잇는다 — 들여쓰지 않은 줄이 라벨처럼 보이면 새 항목이 된다. 어쩌다 그런 줄이 생기면 <code>{합니다}. 그러나</code>처럼 첫 토큰을 중괄호로 감싼다(괄호는 벗겨지고 이어 쓴 줄이 된다). ③ 하위 목록은 들여써서 쓰고, 표준 머릿표가 1로 시작하거나(<code>a.</code> <code>1.</code> <code>가.</code>) 자유 라벨이 <strong>연달아 두 줄 이상</strong>일 때만 시작으로 본다 — 한 줄짜리 <code>Dr. Kim …</code> 문단은 하위 목록이 되지 않는다. <code>enum</code>·<code>enumitem</code>에서는 자유 라벨을 받지 않는다. 환경 안에서는 빈 줄 뒤의 내용이 들여쓰지 않았더라도(표 등) 직전 항목에 속하며, 항목 속 표(<code>+---+</code> 격자표, <code>|</code> 파이프표)는 표로 조판된다(0.35.2).</p>
+<p><code>short</code> 는 어떤 머릿표(영숫자·로마자·한글·①·⑴)든 같은 방식으로 내지만 자동 번호와 <code>\ref</code> 는 쓸 수 없다. <code>enum</code> 에서 ①·⑴ 는 짧은 라벨로 표현할 수 없어 <strong>목록으로 바꾸지 않고</strong>(경고) 글자 그대로 둔다 — <code>short</code> 나 <code>enumitem</code> 을 고른다. <code>enumitem</code> 에서 <code>opt=</code>는 대체가 아니라 키 뒤에 <strong>덧붙는다</strong>(<code>opt="nosep"</code> → <code>[label=\alph*.,nosep]</code>); <code>opt</code>에 <code>label=</code>이 있으면 생성한 라벨은 생략한다. 환경마다 <code>:::{enumerate method="short"}</code>로 고르고, 전역 기본은 <code>mapping.yaml</code>의 <code>enum_method</code>, <code>enumitem</code> 의 스타일별 명령은 <code>enumitem_labels</code>(기본 <code>\gana*</code> <code>\jaso*</code> <code>\onum*</code> <code>\pnum*</code>)이다. - ndhmd2html 은 <code>&lt;ol type="a|A|i|I"&gt;</code>로 내고, <code>(1)</code>·<code>1)</code> 같은 모양은 머릿표를 글자로 붙인다. <code>opt=</code>가 <code>a.</code> 같은 단순 라벨이면 해석하고 <code>\firmlist</code> 같은 명령은 무시한다. - <strong>설명 리스트도 첫 항목에 <code>{옵션}</code> 블록을 쓸 수 있다.</strong> itemize/enumerate와 똑같은 <code>{!옵션}</code> 문법(11장 위쪽 참고)을 설명 뒤(<code>::</code> 다음)에 쓰면 <code>\begin{description}[옵션]</code>으로 뽑힌다. Beamer에서 <code>\begin{description} [&lt;+-| alert@+&gt;]</code>처럼 오버레이 기본형을 설명 리스트 자체에 줘야 할 때 이 자리가 필요하다. 예시는 아래를 볼 것.</p>
 <pre><code class="language-markdown">{uncover} ::  {!"&lt;+-| alert@+&gt;"} 주어진 슬라이드에서 visible.
 {only} ::  주어진 슬라이드에서 show.</code></pre>
 <pre><code>\begin{description}[&lt;+-| alert@+&gt;]

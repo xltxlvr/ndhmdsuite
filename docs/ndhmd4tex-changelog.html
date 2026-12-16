@@ -29,6 +29,11 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0352--ndhmd2html-0142">ndhmd4tex 0.35.2 / ndhmd2html 0.14.2</a></li>
+<li><a href="#ndhmd4tex-0351--ndhmd2html-0141">ndhmd4tex 0.35.1 / ndhmd2html 0.14.1</a></li>
+<li><a href="#ndhmd4tex-0350--ndhmd2html-0140">ndhmd4tex 0.35.0 / ndhmd2html 0.14.0</a></li>
+<li><a href="#ndhmd4tex-0341--ndhmd2html-0131">ndhmd4tex 0.34.1 / ndhmd2html 0.13.1</a></li>
+<li><a href="#ndhmd4tex-0340--ndhmd2html-0130">ndhmd4tex 0.34.0 / ndhmd2html 0.13.0</a></li>
 <li><a href="#ndhmd4tex-0321--ndhmd2html-0111">ndhmd4tex 0.32.1 / ndhmd2html 0.11.1</a></li>
 <li><a href="#ndhmd4tex-0320--ndhmd2html-0110">ndhmd4tex 0.32.0 / ndhmd2html 0.11.0</a></li>
 <li><a href="#ndhmd4tex-0314">ndhmd4tex 0.31.4</a></li>
@@ -214,6 +219,29 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0352--ndhmd2html-0142">ndhmd4tex 0.35.2 / ndhmd2html 0.14.2<a class="anchor" href="#ndhmd4tex-0352--ndhmd2html-0142" aria-label="링크">#</a></h2>
+<ul>
+<li><code>:::{enumerate}</code>/<code>:::{itemize}</code> 본문이 목록으로 읽히지 않을 때의 경고를 "mapping.yaml에 등록돼 있지 않아"에서 "본문을 목록으로 읽지 못했습니다"로 바꿨다. 항목·하위 목록 속 그림(<code>![]()</code>)은 그대로 들어간다(표를 넣으려면 그림으로).</li>
+<li><code>:::{enumerate}</code>/<code>:::{itemize}</code> 환경에서 빈 줄 뒤에 들여쓰지 않은 내용(표 등)이 오면 목록 전체가 무효가 되어 "mapping.yaml에 등록돼 있지 않아 …" 경고와 함께 글자 그대로 나오던 문제를 고쳤다. 이제 직전 항목에 속한다. 항목 속 격자표·파이프표도 표로 조판한다(ndhmd2html 포함).</li>
+</ul>
+<h2 id="ndhmd4tex-0351--ndhmd2html-0141">ndhmd4tex 0.35.1 / ndhmd2html 0.14.1<a class="anchor" href="#ndhmd4tex-0351--ndhmd2html-0141" aria-label="링크">#</a></h2>
+<ul>
+<li>자유 라벨의 마침표를 환경 옵션 <code>period=true|false</code>(기본 <code>true</code>)로 정한다. 0.35.0 의 "닫는 괄호 앞에서만 뺀다" 규칙은 폐기. <code>period</code> 는 <code>method=short</code> 의 자유 라벨에만 적용되고 표준 머릿표(<code>a.</code>)는 그대로. <code>]</code> 가 든 라벨은 계속 <code>{…}</code> 로 감싼다.</li>
+</ul>
+<h2 id="ndhmd4tex-0350--ndhmd2html-0140">ndhmd4tex 0.35.0 / ndhmd2html 0.14.0<a class="anchor" href="#ndhmd4tex-0350--ndhmd2html-0140" aria-label="링크">#</a></h2>
+<ul>
+<li><code>method=short</code> 의 자유 라벨: 표준 머릿표가 아니어도 "공백 없는 8자 이하 토큰 + 마침표 + 공백 + 본문" 이 라벨이다. 마침표까지가 라벨이며(<code>가나다. 항목</code> → <code>\item[가나다.]</code>), 토큰이 닫는 괄호(<code>)</code> <code>]</code>)로 끝나면 마침표는 끝맺음이라 뺀다(<code>(가). 항목</code> → <code>\item[(가)]</code>, <code>[a]. 항목</code> → <code>\item[{[a]}]</code>). 오인 방지: 같은 줄에 본문이 이어질 것, 줄바꿈은 들여써서 이을 것(<code>{합니다}. …</code> 로 피할 수 있다), 하위 목록은 표준 머릿표 1 이거나 자유 라벨 두 줄 이상 연달을 때만 시작. 하위 목록 뒤에 이어지는 문단은 목록에 먹히지 않고 되돌려 준다. <code>{…}.</code> 이스케이프는 이제 어떤 토큰에도 통한다(<code>\</code> 와 공백 제외). enum·enumitem 은 그대로.</li>
+</ul>
+<h2 id="ndhmd4tex-0341--ndhmd2html-0131">ndhmd4tex 0.34.1 / ndhmd2html 0.13.1<a class="anchor" href="#ndhmd4tex-0341--ndhmd2html-0131" aria-label="링크">#</a></h2>
+<ul>
+<li><code>:::{enumerate}</code> 의 <code>method=</code> 값을 <code>enum</code>(기본, <code>[a.]</code> 짧은 라벨) / <code>short</code>(항목마다 <code>\item[a.]</code>, 패키지 불필요) / <code>enumitem</code>(<code>label=</code> 키)으로 정리했다. 0.34.0 의 <code>short</code>(= <code>[a.]</code>)는 <code>enum</code> 으로 이름이 바뀌었다(<code>enumerate</code> 도 <code>enum</code> 으로 받는다). <code>short</code> 는 영숫자·로마자·한글·①·⑴ 모두 <code>\item[라벨]</code> 로 낸다. <code>enum</code> 에서 ①·⑴ 는 목록으로 바꾸지 않고 경고. 모르는 값은 경고 후 <code>enum</code>. <code>enum_method</code> 기본값도 <code>enum</code>.</li>
+</ul>
+<h2 id="ndhmd4tex-0340--ndhmd2html-0130">ndhmd4tex 0.34.0 / ndhmd2html 0.13.0<a class="anchor" href="#ndhmd4tex-0340--ndhmd2html-0130" aria-label="링크">#</a></h2>
+<ul>
+<li><code>:::{enumerate}</code> / <code>:::{itemize}</code> 환경(0.33.0 내용 포함). 환경이 곧 목록이라 <code>\begin</code> 이 겹치지 않고 <code>opt=</code>/<code>raw=</code> 를 받는다. 환경 <strong>안에서만</strong> 머릿표 <code>a.</code> <code>A.</code> <code>i.</code> <code>I.</code> <code>(1)</code> <code>1)</code> 와 한글 <code>가.</code> <code>ㄱ.</code> <code>①</code> <code>⑴</code> 를 알아본다(환경 밖은 그대로). 첫 머릿표가 스타일과 시작 번호를 정하고(<code>opt=</code> &gt; <code>{!옵션}</code> &gt; 추정), 새 항목은 앞 머릿표의 다음(또는 같은 값)이며 구분 스타일이 같아야 하고 아니면 이어 쓴 줄이다. 오인되면 <code>{B}. Russell</code> 처럼 첫 글자를 중괄호로 감싼다(환경 안 모든 줄). 항목 사이 빈 줄이 있어도 한 목록, 들여쓴 줄은 같은 항목의 문단, 하위 목록은 들여쓰기(하위 라벨 목록은 첫 값 1일 때만). 안이 목록 하나뿐이 아니면 예전대로.</li>
+<li><code>method=</code>(<code>short</code> 기본 / <code>enumitem</code>). enumitem 방식은 <code>label=\gana*</code> <code>\jaso*</code> <code>\onum*</code> <code>\pnum*</code> 등 키=값으로 내고(<code>start=N</code>, <code>opt=</code> 는 덧붙음), 라벨 명령은 mapping 의 <code>enumitem_labels</code>, 기본 방식은 <code>enum_method</code>. <code>short</code> 에서 ①·⑴ 는 목록으로 바꾸지 않고 경고(저자가 <code>\item[①]</code> 로 직접 쓴다).</li>
+<li>환경 밖의 <code>a.</code>/<code>b.</code>·<code>가.</code>/<code>나.</code>·<code>(1)</code>/<code>(2)</code> 연속 줄은 <code>--lint</code> 가 환경으로 감싸라고 경고. ndhmd2html 은 <code>&lt;ol type=…&gt;</code> 와 글자 머릿표. sample_mapping.yaml 에 <code>enum_method</code>·<code>enumitem_labels</code> 설명 추가.</li>
+</ul>
 <h2 id="ndhmd4tex-0321--ndhmd2html-0111">ndhmd4tex 0.32.1 / ndhmd2html 0.11.1<a class="anchor" href="#ndhmd4tex-0321--ndhmd2html-0111" aria-label="링크">#</a></h2>
 <ul>
 <li><code>:::{description}</code> 안이 예전 방식의 설명 리스트(<code>{용어} ::  설명</code>) 하나뿐이면 그 목록이 곧 환경이다. 이전에는 <code>\begin{description}</code> 이 겹쳐 나가 컴파일이 깨졌다(ndhmd2html 은 <code>&lt;div class="description"&gt;</code> 로 한 겹 더 쌌다). <code>opt=</code>/<code>raw=</code> 는 안쪽 목록의 여는 줄에 합친다(목록이 이미 <code>{옵션}</code> 을 가졌으면 그쪽을 따른다).</li>

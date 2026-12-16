@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.19 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.21 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -38,6 +38,7 @@
 <li><a href="#알아-둘-점">알아 둘 점</a></li>
 <li><a href="#문서-언어와-간격-2단-multicols-dblfloat-각주-짝-toplevel-0110">문서 언어와 간격, 2단, multicols, dblfloat, 각주 짝, toplevel (0.1.10)</a></li>
 <li><a href="#설명-리스트와-긴-설명-description-0118">설명 리스트와 긴 설명 description (0.1.18)</a></li>
+<li><a href="#머릿표-목록-enumerate--itemize-환경-0120-0121">머릿표 목록 enumerate / itemize 환경 (0.1.20, 0.1.21)</a></li>
 <li><a href="#그림-폴더-graphicspath-0111">그림 폴더 graphicspath: (0.1.11)</a></li>
 <li><a href="#쪽-머리글-page-style-0113">쪽 머리글 page-style (0.1.13)</a></li>
 <li><details><summary><a href="#문헌-목록과-인용-0114">문헌 목록과 인용 (0.1.14)</a></summary><ul>
@@ -49,9 +50,9 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.19 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.21 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0119-시제품">ndhmd2typst 0.1.19 (시제품)<a class="anchor" href="#ndhmd2typst-0119-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0121-시제품">ndhmd2typst 0.1.21 (시제품)<a class="anchor" href="#ndhmd2typst-0121-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -116,7 +117,7 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li><code>#set</code> <code>#let</code> 만 담은 블록은 앞뒤 문단의 들여쓰기에 관여하지 않는다.</li>
 </ul>
 <h2 id="되는-것">되는 것<a class="anchor" href="#되는-것" aria-label="링크">#</a></h2>
-<p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, 설명 리스트와 긴 설명(<code>:::{description}</code>), <code>{{포함}}</code>, 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
+<p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, 설명 리스트와 긴 설명(<code>:::{description}</code>), 머릿표 목록(<code>:::{enumerate}</code>, <code>:::{itemize}</code>), <code>{{포함}}</code>, 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
 <h2 id="아직-안-되는-것">아직 안 되는 것<a class="anchor" href="#아직-안-되는-것" aria-label="링크">#</a></h2>
 <ul>
 <li>원고 안에 손으로 적는 문헌 목록(<code>:::{thebibliography}</code> 의 <code>\bibitem</code>). 항목을 <code>.bib</code> 파일로 옮기면 <code>bibliography:</code> 로 쓸 수 있다.</li>
@@ -168,6 +169,16 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li><code>:::{description}</code> 안에서 Pandoc 식 정의 목록을 쓰면(<code>용어</code> 다음 줄 <code>:   설명</code>, 4칸 또는 탭으로 들여쓴 줄은 같은 항목의 다른 문단·리스트·수식) <code>#terms(terms.item([용어], [설명]), …)</code> 로 나온다. 환경 밖에서는 인식하지 않는다(ndhmd4tex 와 같다). ndhmd4tex 0.32.0 이상이 필요하고, 옛 판이면 경고한다.</li>
 <li>용어 모양(굵게, 내어쓰기 간격)은 Typst 기본이다. 바꾸려면 <code>원고_style.typ</code> 의 <code>style</code> 안, <code>body</code> 앞에 <code>set terms(hanging-indent: 3em)</code> 처럼 쓴다.</li>
 <li><code>opt=</code>, <code>raw=</code> 는 LaTeX 의 <code>\begin{description}[…]</code> 용이라 Typst 출력에서는 쓰지 않는다.</li>
+</ul>
+<h2 id="머릿표-목록-enumerate--itemize-환경-0120-0121">머릿표 목록 <code>enumerate</code> / <code>itemize</code> 환경 (0.1.20, 0.1.21)<a class="anchor" href="#머릿표-목록-enumerate--itemize-환경-0120-0121" aria-label="링크">#</a></h2>
+<ul>
+<li><code>:::{enumerate}</code> 안에서만 머릿표 <code>a.</code> <code>A.</code> <code>i.</code> <code>I.</code> <code>(1)</code> <code>1)</code> 와 한글 <code>가.</code> <code>ㄱ.</code> <code>①</code> <code>⑴</code> 를 목록으로 읽는다(환경 밖의 <code>a.</code> 줄은 그냥 글이다). 첫 머릿표가 스타일과 시작 번호를 정하고(<code>C.</code> 로 시작하면 3부터), 이어지는 항목은 앞 머릿표의 다음 값이어야 한다. 오인되면 <code>{B}. Russell</code> 처럼 첫 글자를 중괄호로 감싼다.</li>
+<li>Typst 에서는 <code>#enum(numbering: "a.", start: 3, …)</code> 로 나온다. 항목 안의 둘째 문단과 들여쓴 하위 목록(하위 라벨 목록은 첫 값이 1일 때만)도 읽는다. <code>:::{itemize}</code> 도 같은 방식으로 <code>#list(…)</code>.</li>
+<li><code>opt=</code>(또는 첫 항목 앞 <code>{!옵션}</code>)는 <code>a.</code>, <code>(a)</code>, <code>I)</code> 처럼 단순한 라벨만 해석한다. <code>raw=</code> 와 LaTeX 명령은 무시한다.</li>
+<li>①/⑴ 는 ndhmd4tex 와 같게 <code>method=short</code> 나 <code>method=enumitem</code>(또는 mapping 의 <code>enum_method</code>)일 때만 목록이 되고, 기본(<code>enum</code>)에서는 목록으로 바꾸지 않고 경고한다.</li>
+<li>자유 라벨(0.1.21, ndhmd4tex 0.35.0 이상): <code>method=short</code> 에서는 표준 머릿표가 아니어도 "공백 없는 8자 이하 토큰 + 마침표 + 공백 + 본문" 이 라벨이다(<code>가나다. 항목</code>, <code>(가). 항목</code>). 항목마다 라벨이 다르므로 <code>#enum(numbering: n =&gt; ([가나다.], [(가).]).at(n - 1), …)</code> 로 낸다. 마침표를 빼려면 환경 옵션 <code>period=false</code>(기본 <code>true</code>). 줄바꿈은 들여써서 잇고, 라벨로 오인되면 <code>{합니다}. …</code> 처럼 첫 글자를 중괄호로 감싼다. 하위 목록은 표준 머릿표 <code>1</code>이거나 자유 라벨이 두 줄 이상 연달을 때만 시작한다.</li>
+<li>항목 속 표·그림(0.1.21, ndhmd4tex 0.35.2 이상): 항목 뒤 빈 줄 다음에 들여쓰지 않은 표(파이프·grid)가 와도 직전 항목에 속한다(환경 바로 안에서만). 항목·하위 목록 속 그림(<code>![]()</code>)도 그대로 들어간다.</li>
+<li>ndhmd4tex 0.33.0 이상이 필요하다(0.34.1 에서 <code>method</code> 값이 <code>enum</code>/<code>short</code>/<code>enumitem</code> 으로 정리됐고 0.35.x 에서 자유 라벨과 항목 속 표가 더해졌다). 옛 판이면 그 기능만 빠지고(자유 라벨은 글자로 남는다) 나머지는 같다. 0.33.0 보다 옛 판이면 이 환경은 일반 블록으로 처리된다.</li>
 </ul>
 <h2 id="그림-폴더-graphicspath-0111">그림 폴더 <code>graphicspath:</code> (0.1.11)<a class="anchor" href="#그림-폴더-graphicspath-0111" aria-label="링크">#</a></h2>
 <ul>
