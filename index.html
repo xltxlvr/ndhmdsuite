@@ -195,7 +195,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 4.94 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 4.95 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -531,8 +531,8 @@ $$
       </p>
       <div class="vers">
         <div class="ver"><b>ndhmdwriter</b><span class="n">0.17.1</span></div>
-        <div class="ver"><b>ndhmd4tex</b><span class="n">0.35.2</span></div>
-        <div class="ver"><b>ndhmd2html</b><span class="n">0.14.2</span></div>
+        <div class="ver"><b>ndhmd4tex</b><span class="n">0.35.3</span></div>
+        <div class="ver"><b>ndhmd2html</b><span class="n">0.14.3</span></div>
         <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.21</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
@@ -551,11 +551,11 @@ $$
         <div class="box log">
           <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>0.35.3</i><span><span data-l="ko"><code>:::{description}</code> 안에서 <code>{용어} ::  뜻</code> 항목을 빈 줄로 띄워 쓰면 목록이 두 겹이 되고 <code>opt=</code>가 무시되던 오류 수정 (ndhmd2html 0.14.3)</span><span data-l="en">fix blank-line-separated <code>{term} ::  text</code> items in <code>:::{description}</code> producing a doubly nested list and ignoring <code>opt=</code> (ndhmd2html 0.14.3)</span></span></li>
             <li><i>0.35.2</i><span><span data-l="ko"><code>:::{enumerate}</code>·<code>:::{itemize}</code> 환경 추가: 환경 안에서 <code>a.</code> <code>(1)</code> <code>가.</code> <code>①</code> 같은 머릿표를 목록으로 읽음. <code>method=short</code>의 자유 라벨(<code>가나다.</code>), 항목 속 표·그림 지원 (ndhmd2html 0.14.2, 0.33.0–0.35.2)</span><span data-l="en">new <code>:::{enumerate}</code> and <code>:::{itemize}</code> environments that read labels such as <code>a.</code> <code>(1)</code> <code>가.</code> <code>①</code> as lists, with free labels under <code>method=short</code> and tables and figures inside items (ndhmd2html 0.14.2, 0.33.0–0.35.2)</span></span></li>
             <li><i>ndhmd2typst 0.1.21</i><span><span data-l="ko">머릿표 목록 환경을 Typst <code>#enum</code>/<code>#list</code>로 옮김. 자유 라벨과 항목 속 표·그림 포함 (0.1.20–0.1.21)</span><span data-l="en">maps the labelled list environments to Typst <code>#enum</code>/<code>#list</code>, including free labels and tables and figures inside items (0.1.20–0.1.21)</span></span></li>
             <li><i>0.32.1</i><span><span data-l="ko">긴 설명 <code>:::{description}</code>: 안에서 <code>용어</code> 다음 줄 <code>:   설명</code> 꼴의 Pandoc식 정의 목록을 쓰면 설명에 여러 문단·리스트·수식을 넣을 수 있음. 예전 방식의 설명 리스트 하나뿐인 환경이 컴파일을 깨던 것도 수정 (ndhmd2html 0.11.1, 0.32.0–0.32.1)</span><span data-l="en">long descriptions in <code>:::{description}</code>: Pandoc-style definition lists (<code>term</code> then <code>:   text</code>) allow several paragraphs, lists and equations per item; also fixes an environment holding only an old-style description list breaking compilation (ndhmd2html 0.11.1, 0.32.0–0.32.1)</span></span></li>
             <li><i>ndhmd2typst 0.1.19</i><span><span data-l="ko"><code>:::{description}</code>와 긴 설명을 Typst <code>#terms</code>로 옮기고, 코드 블록 위아래에 <code>code-gap</code>(기본 <code>1.2em</code>) 간격을 더함 (0.1.18–0.1.19)</span><span data-l="en">maps <code>:::{description}</code> and long descriptions to Typst <code>#terms</code>, and adds <code>code-gap</code> (default <code>1.2em</code>) around code blocks (0.1.18–0.1.19)</span></span></li>
-            <li><i>0.31.4</i><span><span data-l="ko">제목 줄(<code># 제목</code>)은 앞뒤에 빈 줄이 없어도 독립 블록으로 읽음. 다른 곳에서 가져온 원고에서 제목이 <code>\#</code>로 나오던 문제 해결</span><span data-l="en">a heading line (<code># Title</code>) is its own block even without blank lines around it, fixing headings that came out as <code>\#</code> in imported manuscripts</span></span></li>
           </ul>
         </div>
       </div>
@@ -565,7 +565,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 4.94 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 4.95 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·
