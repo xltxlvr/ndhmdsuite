@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.21 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.22 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -50,9 +50,9 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.21 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.22 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0121-시제품">ndhmd2typst 0.1.21 (시제품)<a class="anchor" href="#ndhmd2typst-0121-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0122-시제품">ndhmd2typst 0.1.22 (시제품)<a class="anchor" href="#ndhmd2typst-0122-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -133,6 +133,7 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li>행간은 <code>linestretch: 1.3</code> (10pt 에서 기준선 간격 15.6pt).</li>
 <li>조사는 <code>\은</code> <code>\는</code> 처럼 적은 것만 골라 준다. LaTeX 의 <code>ksjosaref</code> 처럼 글자로 적은 조사를 바꾸지는 않는다.</li>
 <li>코드 블록 위아래에는 <code>code-gap:</code>(기본 <code>1.2em</code>)만큼 간격을 더 둔다. <code>원고_style.typ</code> 의 <code>ndhmd-doc</code> 에서 바꾸고, <code>0em</code> 이면 본문 문단 간격과 같다.</li>
+<li>목록(<code>itemize</code>, <code>enumerate</code>, <code>description</code>, 그리고 <code>-</code>/<code>+</code>/<code>/</code> 로 쓴 목록)은 맨 바깥 목록의 앞뒤에 <code>list-gap:</code>(기본 <code>0.4em</code>)만큼 문단 간격에 더해 띄우고(합쳐서 약 10pt), 항목 사이는 행 간격(기준선 간격)의 <code>item-extra:</code>(기본 <code>0.1</code>, 약 1.6pt)만큼 더 벌린다. 안쪽 목록은 앞뒤 간격 없이 항목에 붙는다. 둘 다 <code>원고_style.typ</code> 의 <code>ndhmd-doc</code> 에서 바꾸고, <code>list-gap: 0em</code>, <code>item-extra: 0</code> 이면 이전과 같다.</li>
 <li>제목·인용·운문·수식 블록 뒤에 빈 줄을 두고 시작하는 문단은 들여 쓴다(<code>#parindent</code>).</li>
 <li>인용문은 좌우 2.5em 을 들인다. <code>원고_style.typ</code> 의 <code>ndhmd-doc</code> 에 <code>quote-margin:</code> 으로 바꾼다.</li>
 <li><code>wrap</code> 은 <code>wrap-it</code> 패키지를 쓴다. 그림 줄에 이어 쓴 <strong>한 문단</strong>만 둘러싸고, 그 문단은 들여 쓰지 않는다. <code>wrapspec</code> 은 <code>l</code>/<code>r</code> 만 옮긴다.</li>

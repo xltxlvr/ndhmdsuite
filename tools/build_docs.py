@@ -39,7 +39,7 @@ DOCS = [
          title="ndhmd4tex 방언 사양서", sub="ndhmd4tex 0.35.3 기준 · ndhmarkdown 문법 전체",
          group="ref", number=False),
     dict(slug="ndhmd2typst-guide", src="ndhmd2typst-guide.md", kind="gfm",
-         title="ndhmd2typst 사용법", sub="ndhmd2typst 0.1.21 (시제품) · ndhmd 원고를 Typst 로",
+         title="ndhmd2typst 사용법", sub="ndhmd2typst 0.1.22 (시제품) · ndhmd 원고를 Typst 로",
          group="ref", number=False),
     dict(slug="ndhmdwriter-changelog", src="ndhmdwriter-changelog.md", kind="gfm",
          title="ndhmdwriter 변경 이력", sub="최신 항목이 위에 있습니다",

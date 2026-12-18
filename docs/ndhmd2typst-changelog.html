@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0122-2026-12-18">0.1.22 (2026-12-18)</a></li>
 <li><a href="#0121-2026-12-17">0.1.21 (2026-12-17)</a></li>
 <li><a href="#0120-2026-12-16">0.1.20 (2026-12-16)</a></li>
 <li><a href="#0119-2026-12-16">0.1.19 (2026-12-16)</a></li>
@@ -60,6 +61,11 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0122-2026-12-18">0.1.22 (2026-12-18)<a class="anchor" href="#0122-2026-12-18" aria-label="링크">#</a></h2>
+<ul>
+<li>목록의 기본 간격을 손봤다. 맨 바깥 목록(itemize, enumerate, description, <code>-</code>/<code>+</code>/<code>/</code> 목록)의 앞뒤에 <code>ndhmd-doc</code> 의 <code>list-gap</code>(기본 <code>0.4em</code>)만큼을 문단 간격에 더해 띄우고(합쳐서 약 10pt), 항목 사이는 행 간격(기준선 간격)의 <code>item-extra</code>(기본 <code>0.1</code>, 한글 문서에서 약 1.6pt)만큼 더 벌린다. 안쪽 목록은 앞뒤 간격 없이 그 항목에 붙는다. <code>list-gap: 0em</code>, <code>item-extra: 0</code> 이면 이전과 같다. 이미 <code>ndhmd.typ</code> 가 있는 원고 폴더에서는 변환기가 그것을 덮어쓰지 않으므로 지우고 다시 변환해야 새 기본값이 들어간다(또는 <code>_style.typ</code> 에서 값을 준다).</li>
+<li>확인: 목록 시험 원고에서 본문→목록 20.7pt, 항목 사이 17.6pt(이전 15.9pt 안팎), 안쪽 목록은 간격이 더 붙지 않는 것을 쟀고, 기존 샘플 12개와 목록 시험 원고가 새 <code>ndhmd.typ</code> 로 컴파일된다.</li>
+</ul>
 <h2 id="0121-2026-12-17">0.1.21 (2026-12-17)<a class="anchor" href="#0121-2026-12-17" aria-label="링크">#</a></h2>
 <ul>
 <li>ndhmd4tex 0.35.0~0.35.2 / ndhmd2html 0.14.x 의 목록 환경 변경을 따른다.
