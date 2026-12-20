@@ -29,6 +29,10 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0192">0.19.2</a></li>
+<li><a href="#0191">0.19.1</a></li>
+<li><a href="#0190">0.19.0</a></li>
+<li><a href="#0181">0.18.1</a></li>
 <li><a href="#0180">0.18.0</a></li>
 <li><a href="#0171">0.17.1</a></li>
 <li><a href="#0170">0.17.0</a></li>
@@ -302,6 +306,37 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="0192">0.19.2<a class="anchor" href="#0192" aria-label="링크">#</a></h2>
+<ul>
+<li>오류 수정: <code>:::{enumerate method=short}</code> 안에서 머릿표를 중괄호로 싼 줄(<code>{(가)}. 글</code>, <code>{B}. Russell</code>)을 자유 라벨로 칠하던 것을 고쳤다. 변환기는 이런 줄을 먼저 이스케이프(<code>_lb_escape</code>)로 걸러 앞 항목의 이어 쓴 줄로 붙이는데, 편집창은 <code>{(가)}.</code> 가 "공백 없는 8자 이하 + 마침표"라서 라벨로 보았다. 이제 변환기와 같은 순서로 이스케이프 줄을 먼저 제외한다(<code>_LB_ESC1_RE</code>·<code>_LB_ESC2_RE</code>).</li>
+<li>시험(샌드박스): 변환기 0.36.1 로 같은 원고를 변환해 대조 — <code>(가)</code> <code>(나)</code> 는 항목, <code>{(가)}. 이스케이프</code> 는 이어 쓴 줄 — 편집창은 항목 줄만 칠함. <code>{B}.</code> <code>{-}</code> <code>{(1)}</code> <code>{①}</code> 도 칠하지 않음. 이전 시험 재통과.</li>
+</ul>
+<h2 id="0191">0.19.1<a class="anchor" href="#0191" aria-label="링크">#</a></h2>
+<ul>
+<li>색칠을 ndhmd4tex 0.36.1 의 나머지 변화에 맞췄다.
+<ul>
+<li><strong>환경 안의 라벨 목록</strong>: <code>:::{enumerate}</code> 안의 머릿표(<code>a.</code> <code>(1)</code> <code>i.</code> <code>가.</code> <code>ㄱ.</code> <code>①</code> <code>⑴</code>, <code>method=short</code> 이면 <code>(가).</code> 같은 자유 라벨)의 표지를 흐리게 칠한다. 변환기의 <code>_lb_*</code> 정규식·함수를 옮겨 왔고, 첫 머릿표가 스타일을 정하고 뒤따르는 머릿표는 값이 같거나 하나 큰 것만 새 항목으로 본다(<code>p. 12</code>·<code>B. Russell</code> 같은 이어 쓴 줄은 칠하지 않음). 환경 밖은 칠하지 않는다.</li>
+<li><strong>설명 환경의 정의</strong>: <code>:::{description}</code> 안의 <code>: 정의</code> 줄의 <code>:</code> 를 흐리게, 그 앞의 용어 줄을 굵게 칠한다(<code>_DEF_MARK_RE</code>).</li>
+<li>이 칠은 감싼 환경을 앞 블록으로 거슬러 올라가 찾는다(펜스 안은 제외, 400줄까지). 앞쪽 줄을 고치면 뒤 줄의 칠이 바로 갱신되지 않을 수 있다(그 줄을 건드리면 갱신).</li>
+<li><strong>raw 펜스</strong> <code>```{=latex}</code>: 펜스 여는 줄 정규식(<code>FENCE_OPEN_RE</code>·<code>_MD_FENCE_OPEN_RE</code>)이 <code>{=포맷}</code> 을 받는다. 포함(<code>{{…}}</code>) 판정이 쓰는 <code>_MD_FENCE_OPEN_RE</code> 가 모르면 그 펜스를 못 알아봐 안의 <code>{{…}}</code> 를 포함으로 읽을 수 있었다. 색칠은 원래 느슨한 정규식이라 영향이 없었다.</li>
+<li><strong>문단 재배열</strong>: 제목 줄(<code>#…</code>)은 빈 줄 없이 본문이 붙어 있어도 문단에서 떼어 홀로 두고(변환기 0.31.4), 홀로 있는 제목은 길어도 접지 않는다. 전에는 긴 제목이 둘로 접혀 둘째 줄이 본문이 되었다. <code>:::{enumerate}</code>·<code>{itemize}</code>·<code>{description}</code> 안의 줄은 접지 않는다(머릿표·<code>: 정의</code>가 한 문단으로 뭉치지 않게).</li>
+<li>각주 꼬리표 <code>[^x]{markonly}</code>·<code>{textonly}</code>, <code>:::{figure* …}</code>·<code>dblfloat</code>(속성 글 통째로 칠함)는 기존 칠로 이미 맞아 손대지 않았다.</li>
+</ul></li>
+<li>시험(샌드박스): 위 모든 경우의 칠 구간을 줄별로 확인(환경 밖 <code>a.</code> 칠하지 않음, <code>B. Russell</code> 칠하지 않음, 펜스 안의 <code>:::{enumerate}</code> 무시 등), 재배열 결과 확인(긴 제목, 제목+본문 붙은 경우, 펜스 안 제목, enumerate·description 안), 이전 시험 전체 통과. 변환기(0.36.1)로 같은 원고를 변환해 대조: <code>a.</code> <code>b.</code> <code>c.</code> 는 항목, <code>B. Russell</code> 은 <code>b.</code> 항목의 이어 쓴 줄, <code>용어</code>/<code>: 정의</code> 는 설명 항목으로 읽혀 칠한 구간과 일치. 못 한 것: 그 한 원고 밖의 다양한 머릿표(로마 숫자, 가나다, 원숫자 등)의 대조, 아주 긴 환경(400줄 초과)에서의 칠.</li>
+</ul>
+<h2 id="0190">0.19.0<a class="anchor" href="#0190" aria-label="링크">#</a></h2>
+<ul>
+<li>색칠을 ndhmd4tex 0.36.1(0.29.0 이후의 변화)에 맞췄다. <code>EMPHASIS_RULES</code> 가 변환기의 <code>inline</code> 규칙표와 <strong>패턴이 글자 하나까지 같고 순서도 같다</strong>(시험으로 확인): <code>*</code> <code>**</code> <code>***</code> 는 여는 표지 바로 뒤가 "공백 + <code>*</code>" 이면, <code>~~</code> 는 "공백 + <code>~</code>" 이면 여는 표지로 보지 않는다(<code>(?!\s+\*)</code>, <code>(?!\s+~)</code>).</li>
+<li>가로선 <code>HR_STAR_RE</code>·<code>HR_DASH_RE</code> 를 변환기와 같게: 공백을 끼운 <code>* * *</code>·<code>- - -</code> 도 가로선으로 칠한다.</li>
+<li>설명 목록 <code>DESC_BRACE_RE</code> 를 변환기와 같게: 용어 안에 한 단계의 <code>{..}</code> 가 와도 된다(<code>{[^x]{markonly}} ::  …</code>, <code>{\textbf{x}} ::</code>).</li>
+<li>0.36.0 의 "서식이 줄바꿈을 넘지 못한다"는 편집창이 처음부터 소스 줄 하나씩 칠하므로 코드 수정이 필요 없었다. 두 줄에 걸친 <code>*가</code>/<code>나*</code> 가 칠해지지 않음을 확인했다. 줄을 넘는 옛 원고의 경고는 <code>--lint</code>(변환기 0.36.0 이상)가 낸다.</li>
+<li>시험(샌드박스): 위 패턴 일치, <code>a * b * c</code>·<code>* * *</code>·<code>** * **</code>·<code>a ** b ** c</code>·<code>~~ ~~ 취소 ~~</code>·<code>*** 가 ***</code>·<code>* *가*</code> 를 변환기의 <code>process_inline</code> 결과와 대조해 서식이 걸리는 구간이 같음. 못 한 것: 변환기가 바꾼 나머지(각주 <code>{markonly}</code>/<code>{textonly}</code> 종류, <code>:::{figure*}</code>·<code>dblfloat</code>, raw 펜스 ```{=latex}, 제목이 문단을 끊는 규칙)의 색칠은 이번에 손대지 않았다. ndhmd2html·ndhmd2typst 의 변경도 색칠과는 관계가 없어 보지 않았다.</li>
+</ul>
+<h2 id="0181">0.18.1<a class="anchor" href="#0181" aria-label="링크">#</a></h2>
+<ul>
+<li>오류 수정: 테마가 "시스템을 따름"일 때, <strong>앱을 켜 둔 채 운영체제가 밝게↔︎어둡게로 바뀌면</strong> 앱의 테마는 시작할 때 풀린 그대로 남고 Qt 의 기본 색(자리표시 글자 등)만 바뀌어, 카드 보기 같은 창에서 글자가 보이지 않던 것을 고쳤다. 이제 운영체제의 색 구성표가 바뀌면(<code>QStyleHints.colorSchemeChanged</code>) 시스템을 따르는 경우에 한해 테마를 다시 풀어 적용한다(팔레트가 자리잡도록 0.15초 뒤). 테마를 직접 골랐으면 따라가지 않는다. Qt 6.5 미만에는 신호가 없어 그대로다.</li>
+<li>시험(샌드박스): 시스템 테마에서 신호를 보내면 밝음→어두움으로 바뀜, 직접 고른 밝은 테마는 그대로. 못 한 것: 실제 macOS 에서 다크 모드 전환(재현하지 못함 — 원인은 코드와 증상을 맞춰 본 추정), 이미 열려 있던 모든 창의 색(카드 보기·노트·악센트·pm 입력기는 기존 <code>apply_theme</code> 경로로 같이 갱신됨, 그 밖의 창은 확인하지 못함).</li>
+</ul>
 <h2 id="0180">0.18.0<a class="anchor" href="#0180" aria-label="링크">#</a></h2>
 <ul>
 <li><code>편집 ▶ 줄 지우기</code>(<code>Ctrl+Shift+Backspace</code>)와 <code>커서에서 줄 끝까지 지우기</code>(<code>Ctrl+Shift+Delete</code>) 추가(vi 의 <code>dd</code>·<code>D</code> 에 해당). 논리 줄(문단) 기준, 클립보드 불변, 실행 취소 한 번. 여러 줄 선택은 걸친 줄 모두, 마지막 줄은 앞 줄바꿈까지, 줄 끝에서는 줄바꿈을 지워 다음 줄을 끌어올린다(Emacs <code>Ctrl+K</code>). 찾기 칸 등 다른 입력칸에 포커스가 있으면 아무 일도 안 한다. <code>Editor.delete_lines</code>, <code>Editor.delete_to_line_end</code>.</li>

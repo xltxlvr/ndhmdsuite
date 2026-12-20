@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0123-2026-12-21">0.1.23 (2026-12-21)</a></li>
 <li><a href="#0122-2026-12-18">0.1.22 (2026-12-18)</a></li>
 <li><a href="#0121-2026-12-17">0.1.21 (2026-12-17)</a></li>
 <li><a href="#0120-2026-12-16">0.1.20 (2026-12-16)</a></li>
@@ -61,6 +62,11 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0123-2026-12-21">0.1.23 (2026-12-21)<a class="anchor" href="#0123-2026-12-21" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.36.0~0.36.1 / ndhmd2html 0.15.0 의 인라인 서식 변경을 따른다: <code>*강조*</code>, <code>**굵게**</code>, <code>~~취소~~</code>, <code>_산세_</code>, <code>^^방점^^</code> 같은 서식 규칙은 소스의 줄바꿈을 넘어 짝지어지지 않는다. 여는 표지와 닫는 표지가 다른 줄에 있으면 서식은 걸리지 않고 표지가 글자 그대로 남는다(전에는 두 줄에 걸쳐 <code>#emph[…]</code> 가 되었다). 문단과 리스트 항목의 줄을 이을 때 줄 경계 표지(<code>\x02</code>)를 두고, 서식 규칙을 돌릴 때만 그 앞에 개행을 넣어 <code>.</code> 이 걸리지 않게 한 뒤 원래의 공백 하나로 되돌린다. 수식·링크·코드 스팬은 예전처럼 줄을 넘을 수 있다.</li>
+<li>확인: 줄을 넘는 <code>*…*</code> 는 글자로 남고 한 줄 안의 서식, 수식(줄을 넘는 <code>$a +\nb$</code>), 따옴표, 리스트 항목의 이어 쓴 줄, <code>* * *</code>, 방점, 산세가 정상이며, 기존 샘플 12개의 <code>.typ</code> 이 ndhmd4tex 0.35.2 와 0.36.1 에서 같다. 다만 <code>chap1</code> 은 원고에 <code>*The Art of Computer\nProgramming*</code> 처럼 줄을 넘는 강조가 있어 <code>#emph[…]</code> 이던 것이 <code>\*…\*</code> 로 바뀌었다(ndhmd4tex 의 tex 출력도 같다).</li>
+</ul>
 <h2 id="0122-2026-12-18">0.1.22 (2026-12-18)<a class="anchor" href="#0122-2026-12-18" aria-label="링크">#</a></h2>
 <ul>
 <li>목록의 기본 간격을 손봤다. 맨 바깥 목록(itemize, enumerate, description, <code>-</code>/<code>+</code>/<code>/</code> 목록)의 앞뒤에 <code>ndhmd-doc</code> 의 <code>list-gap</code>(기본 <code>0.4em</code>)만큼을 문단 간격에 더해 띄우고(합쳐서 약 10pt), 항목 사이는 행 간격(기준선 간격)의 <code>item-extra</code>(기본 <code>0.1</code>, 한글 문서에서 약 1.6pt)만큼 더 벌린다. 안쪽 목록은 앞뒤 간격 없이 그 항목에 붙는다. <code>list-gap: 0em</code>, <code>item-extra: 0</code> 이면 이전과 같다. 이미 <code>ndhmd.typ</code> 가 있는 원고 폴더에서는 변환기가 그것을 덮어쓰지 않으므로 지우고 다시 변환해야 새 기본값이 들어간다(또는 <code>_style.typ</code> 에서 값을 준다).</li>
