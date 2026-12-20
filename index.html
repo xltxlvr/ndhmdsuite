@@ -139,6 +139,23 @@
   .tools dl{margin:0; display:grid; grid-template-columns:max-content 1fr; gap:8px 16px; font-size:.95rem}
   .tools dt{font-weight:600; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.9rem}
   .tools dd{margin:0; color:var(--muted)}
+  .primer-sec{padding:28px 0 36px; border-top:0; scroll-margin-top:64px}
+  .primer{
+    display:grid; grid-template-columns:auto 1fr; gap:8px 22px; align-items:center;
+    background:var(--soft); border:1.5px solid var(--accent); border-radius:16px; padding:24px 26px;
+  }
+  .primer .pi{font-size:2.6rem; line-height:1}
+  .primer .kicker{font-size:.78rem; font-weight:700; letter-spacing:.04em; color:var(--accent); margin:0 0 2px}
+  .primer h2{font-size:1.4rem; margin:0 0 6px}
+  .primer p{margin:0; color:var(--muted); font-size:.95rem}
+  .primer .acts{grid-column:2; display:flex; flex-wrap:wrap; gap:10px; margin-top:12px}
+  .primer .acts .btn{padding:9px 18px; font-size:.95rem}
+  .primer .fine{grid-column:2; margin:8px 0 0; font-size:.82rem; color:var(--muted)}
+  @media (max-width:640px){
+    .primer{grid-template-columns:1fr; padding:20px}
+    .primer .acts,.primer .fine{grid-column:1}
+  }
+
   .feats{margin-top:28px; grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
   .feats .card h3{font-family:inherit}
   .feats .card p{margin-bottom:12px}
@@ -183,6 +200,7 @@
     <a class="brand" href="#top"><img src="assets/icon-64.png" alt="" width="28" height="28"><span class="bt">ndhmd<span>Suite</span></span></a>
     <nav>
       <a class="hide-s" href="#download"><span data-l="ko">다운로드</span><span data-l="en">Download</span></a>
+      <a class="hide-s" href="#primer"><span data-l="ko">안내서</span><span data-l="en">Primer</span></a>
       <a class="hide-s" href="#components"><span data-l="ko">구성 요소</span><span data-l="en">Components</span></a>
       <a class="hide-s" href="#install"><span data-l="ko">설치</span><span data-l="en">Install</span></a>
       <a href="#usage"><span data-l="ko">사용법</span><span data-l="en">Usage</span></a>
@@ -235,6 +253,37 @@
       <span data-l="en">The macOS Intel (x86_64) dmg is frozen at suite 4.83 and will not be updated after 2026-12-10.</span>
     </p>
   </div>
+
+  <section id="primer" class="primer-sec">
+    <div class="wrap">
+      <div class="primer">
+        <div class="pi" aria-hidden="true">📘</div>
+        <div>
+          <p class="kicker"><span data-l="ko">안내서 · 새로 나왔습니다</span><span data-l="en">NEW · THE PRIMER</span></p>
+          <h2><span data-l="ko">ndhmdSuite 첫걸음 — 쓰면서 배우는 ndhmd</span><span data-l="en">First Steps with ndhmdSuite</span></h2>
+          <p>
+            <span data-l="ko">설치는 끝났는데 무엇부터 써 봐야 할지 막막하다면 이 책으로 시작하세요. 첫 문서부터 차근차근 따라 쓰며 배우고, 장마다 직접 컴파일해 볼 수 있는 예제가 딸려 있습니다.</span>
+            <span data-l="en">Installed it and not sure where to start? This book walks you through writing documents from the very first one, with runnable examples for every chapter. The book is in Korean.</span>
+          </p>
+        </div>
+        <div class="acts">
+          <a class="btn primary" href="https://github.com/xltxlvr/ndhmdsuite-primer/releases/latest/download/ndhmdsuite-primer.pdf" target="_blank" rel="noopener">
+            ⬇ <span data-l="ko">안내서 PDF</span><span data-l="en">Book (PDF)</span>
+          </a>
+          <a class="btn" href="https://github.com/xltxlvr/ndhmdsuite-primer/releases/latest/download/ndhmdsuite-primer-examples.zip" target="_blank" rel="noopener">
+            ⬇ <span data-l="ko">예제 (zip)</span><span data-l="en">Examples (zip)</span>
+          </a>
+          <a class="btn" href="https://github.com/xltxlvr/ndhmdsuite-primer" target="_blank" rel="noopener">
+            GitHub ↗
+          </a>
+        </div>
+        <p class="fine">
+          <span data-l="ko">ndhmdSuite 4.99 기준 · 설치와 참조 설명은 다루지 않습니다(<a href="docs/quickstart.html">빠른 시작</a>, <a href="#usage">설명서</a>). 책은 CC BY-NC-ND 4.0, 예제는 CC0.</span>
+          <span data-l="en">Written for ndhmdSuite 4.99 · does not cover installation or reference (see the <a href="docs/quickstart.html">quick start</a> and <a href="#usage">manuals</a>). Book: CC BY-NC-ND 4.0; examples: CC0.</span>
+        </p>
+      </div>
+    </div>
+  </section>
 
   <section id="example">
     <div class="wrap">
