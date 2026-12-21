@@ -213,7 +213,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 4.100 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 4.103 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -344,9 +344,9 @@ $$
         </article>
         <article class="card">
           <h3><span data-l="ko">한글(hwpx) 문서 가져오기</span><span data-l="en">Import Hangul (hwpx) documents</span></h3>
-          <p><span data-l="ko">아래아한글 <code>.hwpx</code> 문서를 ndhmd 원고로 바꿔 그대로 이어 씁니다. 글·각주·표·그림을 옮기고, <b>한컴 수식은 LaTeX 수식으로</b> 바꿉니다. 쪽 모양과 글꼴은 버리고 내용만 가져옵니다. 변환은 브라우저 안에서 이루어지므로 파일이 서버로 가지 않습니다.</span><span data-l="en">Turn Hancom Hangul <code>.hwpx</code> files into ndhmd manuscripts and keep writing. Text, footnotes, tables and images come across, and <b>Hancom equations become LaTeX math</b>. Page layout and fonts are dropped; only the content is kept. Conversion runs in your browser, so the file never leaves your computer.</span></p>
-          <p class="fine"><span data-l="ko">웹앱(전체 기능)에서 제공 · 시제품 · 옛 <code>.hwp</code>는 한글에서 hwpx로 저장한 뒤 쓰세요.</span><span data-l="en">In the web app (full mode) · prototype · save older <code>.hwp</code> files as hwpx in Hangul first.</span></p>
-          <div class="links"><a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener"><span data-l="ko">웹앱 열기 ↗</span><span data-l="en">Open the web app ↗</span></a> · <a href="https://github.com/xltxlvr/hwpx2ndhmd" target="_blank" rel="noopener">hwpx2ndhmd ↗</a></div>
+          <p><span data-l="ko">아래아한글 <code>.hwpx</code> 문서를 ndhmd 원고로 바꿔 그대로 이어 씁니다. ndhmdwriter에서는 <code>파일 ▶ 다른 형식에서 들여오기 ▶ 한글 문서(.hwpx)</code>를 고르면 됩니다. 글·각주·표·그림을 옮기고, <b>한컴 수식은 LaTeX 수식으로</b> 바꿉니다. 쪽 모양과 글꼴은 버리고 내용만 가져옵니다.</span><span data-l="en">Turn Hancom Hangul <code>.hwpx</code> files into ndhmd manuscripts and keep writing. In ndhmdwriter, choose <code>File ▶ Import from another format ▶ Hangul (.hwpx)</code>. Text, footnotes, tables and images come across, and <b>Hancom equations become LaTeX math</b>. Page layout and fonts are dropped; only the content is kept.</span></p>
+          <p class="fine"><span data-l="ko">suite에 포함(시제품) · 옛 <code>.hwp</code>는 한글에서 hwpx로 저장한 뒤 쓰세요. 설치 없이 <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener">웹앱</a>에서도 되며, 이때 파일은 서버로 가지 않습니다.</span><span data-l="en">Included in the suite (prototype) · save older <code>.hwp</code> files as hwpx in Hangul first. Also works without installing in the <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener">web app</a>, where the file never leaves your computer.</span></p>
+          <div class="links"><a href="docs/ndhmdwriter-manual.html#sec-hwpx-import"><span data-l="ko">들여오기 방법 →</span><span data-l="en">How to import (Korean) →</span></a> · <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener"><span data-l="ko">웹앱 열기 ↗</span><span data-l="en">Open the web app ↗</span></a> · <a href="https://github.com/xltxlvr/hwpx2ndhmd" target="_blank" rel="noopener">hwpx2ndhmd ↗</a></div>
         </article>
       </div>
     </div>
@@ -398,6 +398,8 @@ $$
           <dd><span data-l="ko">같은 원고를 Typst로 바꿉니다(시제품). <a href="docs/ndhmd2typst-guide.html">사용법</a></span><span data-l="en">Turns the same manuscripts into Typst (prototype). <a href="docs/ndhmd2typst-guide.html">Guide (Korean)</a></span></dd>
           <dt>ndhmdsync</dt>
           <dd><span data-l="ko">SyncTeX로 PDF와 원고 <code>.md</code> 사이를 오갑니다. ndhmdwriter가 정방향·역방향 검색에 씁니다.</span><span data-l="en">Jumps between the PDF and the source <code>.md</code> via SyncTeX; ndhmdwriter uses it for forward and inverse search.</span></dd>
+          <dt>hwpx2ndhmd</dt>
+          <dd><span data-l="ko">한글 <code>.hwpx</code> 문서를 ndhmd 원고로 가져옵니다(시제품). WMF·EMF 그림 변환에는 <a href="https://inkscape.org/" target="_blank" rel="noopener">Inkscape</a>가 필요할 수 있습니다. <a href="https://github.com/xltxlvr/hwpx2ndhmd" target="_blank" rel="noopener">github ↗</a></span><span data-l="en">Imports Hangul <code>.hwpx</code> documents as ndhmd manuscripts (prototype). WMF/EMF pictures may need <a href="https://inkscape.org/" target="_blank" rel="noopener">Inkscape</a>. <a href="https://github.com/xltxlvr/hwpx2ndhmd" target="_blank" rel="noopener">github ↗</a></span></dd>
         </dl>
       </div>
     </div>
@@ -579,22 +581,23 @@ $$
         <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a> · <a href="docs/ndhmd2typst-changelog.html">ndhmd2typst</a></span>
       </p>
       <div class="vers">
-        <div class="ver"><b>ndhmdwriter</b><span class="n">0.19.3</span></div>
+        <div class="ver"><b>ndhmdwriter</b><span class="n">0.20.4</span></div>
         <div class="ver"><b>ndhmd4tex</b><span class="n">0.36.2</span></div>
         <div class="ver"><b>ndhmd2html</b><span class="n">0.15.0</span></div>
         <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.23</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
+        <div class="ver"><b>hwpx2ndhmd</b><span class="n">0.1.0</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
       </div>
       <div class="two">
         <div class="box log">
           <h3>ndhmdwriter</h3>
           <ul>
+            <li><i>0.20.4</i><span><span data-l="ko">hwpx2ndhmd를 suite에 포함: <code>파일 ▶ 다른 형식에서 들여오기 ▶ 한글 문서(.hwpx)</code> 추가, 저장 위치 선택과 경고 보고. Windows에서 "변환 중" 창이 끝나지 않던 오류를 고침 (0.20.0–0.20.4)</span><span data-l="en">hwpx2ndhmd joins the suite: new <code>File ▶ Import from another format ▶ Hangul (.hwpx)</code> with a choice of destination and a warnings report; fixes the converting window not closing on Windows (0.20.0–0.20.4)</span></span></li>
             <li><i>0.19.3</i><span><span data-l="ko">오류 수정: 프런트매터를 접으면 편집창이 계속 떨리던 문제(스크롤바 표시 여부에 따라 본문 여백이 되풀이해 바뀌던 되먹임)를 고침</span><span data-l="en">bug fix: the editor no longer jitters after folding the front matter (a feedback loop between the scrollbar and the text margins)</span></span></li>
             <li><i>0.19.2</i><span><span data-l="ko">편집창 색칠을 ndhmd4tex 0.36.1에 맞춤: <code>:::{enumerate}</code> 안의 머릿표, <code>:::{description}</code>의 정의, 공백을 끼운 <code>* * *</code> 가로선. 줄을 넘는 서식은 칠하지 않음 (0.19.0–0.19.2)</span><span data-l="en">syntax coloring now matches ndhmd4tex 0.36.1: labels in <code>:::{enumerate}</code>, definitions in <code>:::{description}</code>, spaced <code>* * *</code> rules; formatting no longer spans lines (0.19.0–0.19.2)</span></span></li>
             <li><i>0.18.1</i><span><span data-l="ko">테마가 "시스템을 따름"일 때 앱을 켜 둔 채 운영체제의 밝은/어두운 모드가 바뀌어도 따라 바뀜</span><span data-l="en">with the "follow system" theme, the app now follows the operating system switching between light and dark while it is running</span></span></li>
             <li><i>0.18.0</i><span><span data-l="ko"><code>보기 ▶ 집중해서 글쓰기</code>(<code>Shift+F11</code>) 추가: 본문 폭 고정, 타자기 스크롤, 편집창 외 숨김. <code>편집 ▶ 줄 지우기</code>와 <code>커서에서 줄 끝까지 지우기</code>도 추가</span><span data-l="en">new <code>View ▶ Focus writing</code> (<code>Shift+F11</code>): fixed text width, typewriter scrolling and everything but the editor hidden; also new commands to delete a line or to the end of the line</span></span></li>
-            <li><i>0.17.1</i><span><span data-l="ko"><code>파일 ▶ 장별로 자르기</code>를 세 갈래 메뉴로 정리하고 <code>커서 위치에서 새 하위 파일로…</code> 추가: 커서 줄부터 끝까지를 새 파일로 분리</span><span data-l="en"><code>File ▶ Split into chapters</code> now has three choices, including a new split at the cursor: everything from the cursor line to the end moves into a new file</span></span></li>
           </ul>
         </div>
         <div class="box log">
@@ -614,7 +617,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 4.100 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 4.103 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·
