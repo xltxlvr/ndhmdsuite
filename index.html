@@ -213,7 +213,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 4.103 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 5.1 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -223,10 +223,10 @@
       <span data-l="en">Write in markdown instead of LaTeX commands and let TeX do the typesetting. A syntax built for Korean typesetting and a dedicated editor take you from a short article to a multi-chapter book the same way.</span>
     </p>
     <div class="cta">
-      <a class="btn primary" id="download" href="https://drive.google.com/file/d/1sEWJ3L15oYN1hjQyb1cUia1nzbuv5Cuu/view?usp=sharing" target="_blank" rel="noopener">
+      <a class="btn primary" id="download" href="https://drive.google.com/file/d/1XKE1IdYWiZwdD_Yg9oJqyTWGtP1M4-Yh/view?usp=drive_link" target="_blank" rel="noopener">
         ⬇ <span data-l="ko">Windows 다운로드</span><span data-l="en">Download for Windows</span>
       </a>
-      <a class="btn" href="https://drive.google.com/file/d/16iMNJT9cA2b4hUDDA3QqZxGbrUgtcorI/view?usp=drive_link" target="_blank" rel="noopener">
+      <a class="btn" href="https://drive.google.com/file/d/12ear7vrJwmHjDhlu03y2brwIN5K2Yceh/view?usp=drive_link" target="_blank" rel="noopener">
         ⬇ <span data-l="ko">macOS · 애플 실리콘</span><span data-l="en">macOS · Apple silicon</span>
       </a>
       <a class="btn" href="https://drive.google.com/file/d/1dQT4PopISndgiN1GpeGi3Kxv1YclWI7a/view?usp=drive_link" target="_blank" rel="noopener">
@@ -246,8 +246,8 @@
       <span data-l="ko"><b>먼저 TeX 배포판(TeX Live 또는 MiKTeX)이 있어야 합니다.</b> <a href="#install">설치 준비</a>를 보세요.</span>
       <span data-l="en"><b>A TeX distribution (TeX Live or MiKTeX) must be installed first.</b> See <a href="#install">before you install</a>.</span>
       <br>
-      <span data-l="ko">설치 파일은 Google Drive에서 내려받습니다. Windows는 <code>ndhmdSuite_Setup.exe</code>, macOS는 dmg이며 <a href="#install-mac">설치 방법이 다릅니다</a>.</span>
-      <span data-l="en">Installers are hosted on Google Drive: <code>ndhmdSuite_Setup.exe</code> for Windows, a dmg for macOS (<a href="#install-mac">installed differently</a>).</span>
+      <span data-l="ko">설치 파일은 Google Drive에서 내려받습니다. Windows는 <code>ndhmdSuite_Setup.7z</code>(압축을 풀어 실행), macOS는 dmg이며 <a href="#install-mac">설치 방법이 다릅니다</a>.</span>
+      <span data-l="en">Installers are hosted on Google Drive: <code>ndhmdSuite_Setup.7z</code> for Windows (extract, then run), a dmg for macOS (<a href="#install-mac">installed differently</a>).</span>
       <br>
       <span data-l="ko">macOS Intel(x86_64) dmg는 2026-12-10 이후 업데이트하지 않고 suite 4.83으로 고정합니다.</span>
       <span data-l="en">The macOS Intel (x86_64) dmg is frozen at suite 4.83 and will not be updated after 2026-12-10.</span>
@@ -343,10 +343,10 @@ $$
           <div class="links"><a href="#components"><span data-l="ko">도구 보기 →</span><span data-l="en">See the tools →</span></a></div>
         </article>
         <article class="card">
-          <h3><span data-l="ko">한글(hwpx) 문서 가져오기</span><span data-l="en">Import Hangul (hwpx) documents</span></h3>
-          <p><span data-l="ko">아래아한글 <code>.hwpx</code> 문서를 ndhmd 원고로 바꿔 그대로 이어 씁니다. ndhmdwriter에서는 <code>파일 ▶ 다른 형식에서 들여오기 ▶ 한글 문서(.hwpx)</code>를 고르면 됩니다. 글·각주·표·그림을 옮기고, <b>한컴 수식은 LaTeX 수식으로</b> 바꿉니다. 쪽 모양과 글꼴은 버리고 내용만 가져옵니다.</span><span data-l="en">Turn Hancom Hangul <code>.hwpx</code> files into ndhmd manuscripts and keep writing. In ndhmdwriter, choose <code>File ▶ Import from another format ▶ Hangul (.hwpx)</code>. Text, footnotes, tables and images come across, and <b>Hancom equations become LaTeX math</b>. Page layout and fonts are dropped; only the content is kept.</span></p>
+          <h3><span data-l="ko">한글·Word·Scrivener 원고 가져오기</span><span data-l="en">Import Hangul, Word and Scrivener files</span></h3>
+          <p><span data-l="ko">아래아한글 <code>.hwpx</code> 문서를 ndhmd 원고로 바꿔 그대로 이어 씁니다. ndhmdwriter에서는 <code>파일 ▶ 다른 형식에서 들여오기 ▶ 한글 문서(.hwpx)</code>를 고르면 됩니다. 글·각주·표·그림을 옮기고, <b>한컴 수식은 LaTeX 수식으로</b> 바꿉니다. 쪽 모양과 글꼴은 버리고 내용만 가져옵니다. 같은 메뉴에서 Word(<code>.docx</code>, pandoc 필요)와 Scrivener(<code>.scriv</code>) 원고도 들여올 수 있습니다.</span><span data-l="en">Turn Hancom Hangul <code>.hwpx</code> files into ndhmd manuscripts and keep writing. In ndhmdwriter, choose <code>File ▶ Import from another format ▶ Hangul (.hwpx)</code>. Text, footnotes, tables and images come across, and <b>Hancom equations become LaTeX math</b>. Page layout and fonts are dropped; only the content is kept. The same menu also imports Word (<code>.docx</code>, needs pandoc) and Scrivener (<code>.scriv</code>) projects.</span></p>
           <p class="fine"><span data-l="ko">suite에 포함(시제품) · 옛 <code>.hwp</code>는 한글에서 hwpx로 저장한 뒤 쓰세요. 설치 없이 <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener">웹앱</a>에서도 되며, 이때 파일은 서버로 가지 않습니다.</span><span data-l="en">Included in the suite (prototype) · save older <code>.hwp</code> files as hwpx in Hangul first. Also works without installing in the <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener">web app</a>, where the file never leaves your computer.</span></p>
-          <div class="links"><a href="docs/ndhmdwriter-manual.html#sec-hwpx-import"><span data-l="ko">들여오기 방법 →</span><span data-l="en">How to import (Korean) →</span></a> · <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener"><span data-l="ko">웹앱 열기 ↗</span><span data-l="en">Open the web app ↗</span></a> · <a href="https://github.com/xltxlvr/hwpx2ndhmd" target="_blank" rel="noopener">hwpx2ndhmd ↗</a></div>
+          <div class="links"><a href="docs/ndhmdwriter-manual.html#sec-hwpx-import"><span data-l="ko">hwpx 들여오기 →</span><span data-l="en">Importing hwpx (Korean) →</span></a> · <a href="docs/ndhmdwriter-manual.html#sec-other-import"><span data-l="ko">Word·Scrivener →</span><span data-l="en">Word/Scrivener →</span></a> · <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener"><span data-l="ko">웹앱 열기 ↗</span><span data-l="en">Open the web app ↗</span></a> · <a href="https://github.com/xltxlvr/hwpx2ndhmd" target="_blank" rel="noopener">hwpx2ndhmd ↗</a></div>
         </article>
       </div>
     </div>
@@ -421,8 +421,8 @@ $$
       </div>
       <ol class="steps">
         <li>
-          <span data-l="ko"><code>ndhmdSuite_Setup.exe</code> 설치 파일을 내려받습니다.</span>
-          <span data-l="en">Download the <code>ndhmdSuite_Setup.exe</code> installer.</span>
+          <span data-l="ko"><code>ndhmdSuite_Setup.7z</code>를 내려받아 압축을 풀고 <code>ndhmdSuite_Setup.exe</code>를 실행합니다. (7z가 열리지 않으면 <a href="https://www.7-zip.org/" target="_blank" rel="noopener">7-Zip</a>을 쓰세요.)</span>
+          <span data-l="en">Download <code>ndhmdSuite_Setup.7z</code>, extract it and run <code>ndhmdSuite_Setup.exe</code>. (If your system cannot open 7z, use <a href="https://www.7-zip.org/" target="_blank" rel="noopener">7-Zip</a>.)</span>
         </li>
         <li>
           <span data-l="ko">실행 파일을 실행합니다. <b>모든 사용자</b>(관리자 권한 필요)와 <b>현재 사용자</b> 설치를 모두 지원합니다.</span>
@@ -465,8 +465,8 @@ $$
       </p>
       <ol class="steps">
         <li>
-          <span data-l="ko">자신의 Mac에 맞는 dmg를 내려받습니다(Intel x86_64용은 2026-12-10 이후 업데이트하지 않고 suite 4.83으로 고정): <a href="https://drive.google.com/file/d/16iMNJT9cA2b4hUDDA3QqZxGbrUgtcorI/view?usp=drive_link" target="_blank" rel="noopener">애플 실리콘</a> 또는 <a href="https://drive.google.com/file/d/1dQT4PopISndgiN1GpeGi3Kxv1YclWI7a/view?usp=drive_link" target="_blank" rel="noopener">Intel x86_64 (Sequoia)</a>.</span>
-          <span data-l="en">Download the dmg for your Mac (the Intel x86_64 build is frozen at suite 4.83 as of 2026-12-10 and no longer updated): <a href="https://drive.google.com/file/d/16iMNJT9cA2b4hUDDA3QqZxGbrUgtcorI/view?usp=drive_link" target="_blank" rel="noopener">Apple silicon</a> or <a href="https://drive.google.com/file/d/1dQT4PopISndgiN1GpeGi3Kxv1YclWI7a/view?usp=drive_link" target="_blank" rel="noopener">Intel x86_64 (Sequoia)</a>.</span>
+          <span data-l="ko">자신의 Mac에 맞는 dmg를 내려받습니다(Intel x86_64용은 2026-12-10 이후 업데이트하지 않고 suite 4.83으로 고정): <a href="https://drive.google.com/file/d/12ear7vrJwmHjDhlu03y2brwIN5K2Yceh/view?usp=drive_link" target="_blank" rel="noopener">애플 실리콘</a> 또는 <a href="https://drive.google.com/file/d/1dQT4PopISndgiN1GpeGi3Kxv1YclWI7a/view?usp=drive_link" target="_blank" rel="noopener">Intel x86_64 (Sequoia)</a>.</span>
+          <span data-l="en">Download the dmg for your Mac (the Intel x86_64 build is frozen at suite 4.83 as of 2026-12-10 and no longer updated): <a href="https://drive.google.com/file/d/12ear7vrJwmHjDhlu03y2brwIN5K2Yceh/view?usp=drive_link" target="_blank" rel="noopener">Apple silicon</a> or <a href="https://drive.google.com/file/d/1dQT4PopISndgiN1GpeGi3Kxv1YclWI7a/view?usp=drive_link" target="_blank" rel="noopener">Intel x86_64 (Sequoia)</a>.</span>
         </li>
         <li>
           <span data-l="ko">dmg를 더블클릭해 마운트합니다.</span>
@@ -581,7 +581,7 @@ $$
         <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a> · <a href="docs/ndhmd2typst-changelog.html">ndhmd2typst</a></span>
       </p>
       <div class="vers">
-        <div class="ver"><b>ndhmdwriter</b><span class="n">0.20.4</span></div>
+        <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.7</span></div>
         <div class="ver"><b>ndhmd4tex</b><span class="n">0.36.2</span></div>
         <div class="ver"><b>ndhmd2html</b><span class="n">0.15.0</span></div>
         <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.23</span></div>
@@ -593,11 +593,11 @@ $$
         <div class="box log">
           <h3>ndhmdwriter</h3>
           <ul>
+            <li><i>0.21.7</i><span><span data-l="ko">주석 처리/풀기(<code>Ctrl+/</code>), 탭으로 나눈 줄을 표로 바꾸기 추가. Scrivener 들여오기에 "문단 구분" 선택 (0.21.5–0.21.7)</span><span data-l="en">new comment toggle (<code>Ctrl+/</code>) and conversion of tab-separated lines into a table; a paragraph-break option for Scrivener import (0.21.5–0.21.7)</span></span></li>
+            <li><i>0.21.0</i><span><span data-l="ko">Word(<code>.docx</code>)와 Scrivener(<code>.scriv</code>) 들여오기 추가. 이어서 macOS의 진행 창과 <code>.scriv</code> 선택 문제에 대응 (0.21.0–0.21.4)</span><span data-l="en">new import from Word (<code>.docx</code>) and Scrivener (<code>.scriv</code>), followed by macOS fixes for the progress window and for choosing a <code>.scriv</code> project (0.21.0–0.21.4)</span></span></li>
             <li><i>0.20.4</i><span><span data-l="ko">hwpx2ndhmd를 suite에 포함: <code>파일 ▶ 다른 형식에서 들여오기 ▶ 한글 문서(.hwpx)</code> 추가, 저장 위치 선택과 경고 보고. Windows에서 "변환 중" 창이 끝나지 않던 오류를 고침 (0.20.0–0.20.4)</span><span data-l="en">hwpx2ndhmd joins the suite: new <code>File ▶ Import from another format ▶ Hangul (.hwpx)</code> with a choice of destination and a warnings report; fixes the converting window not closing on Windows (0.20.0–0.20.4)</span></span></li>
             <li><i>0.19.3</i><span><span data-l="ko">오류 수정: 프런트매터를 접으면 편집창이 계속 떨리던 문제(스크롤바 표시 여부에 따라 본문 여백이 되풀이해 바뀌던 되먹임)를 고침</span><span data-l="en">bug fix: the editor no longer jitters after folding the front matter (a feedback loop between the scrollbar and the text margins)</span></span></li>
             <li><i>0.19.2</i><span><span data-l="ko">편집창 색칠을 ndhmd4tex 0.36.1에 맞춤: <code>:::{enumerate}</code> 안의 머릿표, <code>:::{description}</code>의 정의, 공백을 끼운 <code>* * *</code> 가로선. 줄을 넘는 서식은 칠하지 않음 (0.19.0–0.19.2)</span><span data-l="en">syntax coloring now matches ndhmd4tex 0.36.1: labels in <code>:::{enumerate}</code>, definitions in <code>:::{description}</code>, spaced <code>* * *</code> rules; formatting no longer spans lines (0.19.0–0.19.2)</span></span></li>
-            <li><i>0.18.1</i><span><span data-l="ko">테마가 "시스템을 따름"일 때 앱을 켜 둔 채 운영체제의 밝은/어두운 모드가 바뀌어도 따라 바뀜</span><span data-l="en">with the "follow system" theme, the app now follows the operating system switching between light and dark while it is running</span></span></li>
-            <li><i>0.18.0</i><span><span data-l="ko"><code>보기 ▶ 집중해서 글쓰기</code>(<code>Shift+F11</code>) 추가: 본문 폭 고정, 타자기 스크롤, 편집창 외 숨김. <code>편집 ▶ 줄 지우기</code>와 <code>커서에서 줄 끝까지 지우기</code>도 추가</span><span data-l="en">new <code>View ▶ Focus writing</code> (<code>Shift+F11</code>): fixed text width, typewriter scrolling and everything but the editor hidden; also new commands to delete a line or to the end of the line</span></span></li>
           </ul>
         </div>
         <div class="box log">
@@ -617,7 +617,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 4.103 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 5.1 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·
