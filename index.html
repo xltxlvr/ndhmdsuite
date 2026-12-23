@@ -213,7 +213,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 5.1 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 5.2 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -581,8 +581,8 @@ $$
         <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a> · <a href="docs/ndhmd2typst-changelog.html">ndhmd2typst</a></span>
       </p>
       <div class="vers">
-        <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.7</span></div>
-        <div class="ver"><b>ndhmd4tex</b><span class="n">0.36.2</span></div>
+        <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.10</span></div>
+        <div class="ver"><b>ndhmd4tex</b><span class="n">0.36.3</span></div>
         <div class="ver"><b>ndhmd2html</b><span class="n">0.15.0</span></div>
         <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.23</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
@@ -593,21 +593,21 @@ $$
         <div class="box log">
           <h3>ndhmdwriter</h3>
           <ul>
+            <li><i>0.21.10</i><span><span data-l="ko"><code>설정 ▶ 컴파일 시 자동 저장</code>과 <code>저장하면 컴파일</code> 추가(둘 다 기본 꺼짐). 저장하면 컴파일할 때는 PDF를 처음 한 번만 열고 정방향 검색을 하지 않음 (0.21.8–0.21.10)</span><span data-l="en">new <code>auto-save on compile</code> and <code>compile on save</code> settings (both off by default); compile-on-save opens the PDF only once and skips forward search (0.21.8–0.21.10)</span></span></li>
             <li><i>0.21.7</i><span><span data-l="ko">주석 처리/풀기(<code>Ctrl+/</code>), 탭으로 나눈 줄을 표로 바꾸기 추가. Scrivener 들여오기에 "문단 구분" 선택 (0.21.5–0.21.7)</span><span data-l="en">new comment toggle (<code>Ctrl+/</code>) and conversion of tab-separated lines into a table; a paragraph-break option for Scrivener import (0.21.5–0.21.7)</span></span></li>
             <li><i>0.21.0</i><span><span data-l="ko">Word(<code>.docx</code>)와 Scrivener(<code>.scriv</code>) 들여오기 추가. 이어서 macOS의 진행 창과 <code>.scriv</code> 선택 문제에 대응 (0.21.0–0.21.4)</span><span data-l="en">new import from Word (<code>.docx</code>) and Scrivener (<code>.scriv</code>), followed by macOS fixes for the progress window and for choosing a <code>.scriv</code> project (0.21.0–0.21.4)</span></span></li>
             <li><i>0.20.4</i><span><span data-l="ko">hwpx2ndhmd를 suite에 포함: <code>파일 ▶ 다른 형식에서 들여오기 ▶ 한글 문서(.hwpx)</code> 추가, 저장 위치 선택과 경고 보고. Windows에서 "변환 중" 창이 끝나지 않던 오류를 고침 (0.20.0–0.20.4)</span><span data-l="en">hwpx2ndhmd joins the suite: new <code>File ▶ Import from another format ▶ Hangul (.hwpx)</code> with a choice of destination and a warnings report; fixes the converting window not closing on Windows (0.20.0–0.20.4)</span></span></li>
             <li><i>0.19.3</i><span><span data-l="ko">오류 수정: 프런트매터를 접으면 편집창이 계속 떨리던 문제(스크롤바 표시 여부에 따라 본문 여백이 되풀이해 바뀌던 되먹임)를 고침</span><span data-l="en">bug fix: the editor no longer jitters after folding the front matter (a feedback loop between the scrollbar and the text margins)</span></span></li>
-            <li><i>0.19.2</i><span><span data-l="ko">편집창 색칠을 ndhmd4tex 0.36.1에 맞춤: <code>:::{enumerate}</code> 안의 머릿표, <code>:::{description}</code>의 정의, 공백을 끼운 <code>* * *</code> 가로선. 줄을 넘는 서식은 칠하지 않음 (0.19.0–0.19.2)</span><span data-l="en">syntax coloring now matches ndhmd4tex 0.36.1: labels in <code>:::{enumerate}</code>, definitions in <code>:::{description}</code>, spaced <code>* * *</code> rules; formatting no longer spans lines (0.19.0–0.19.2)</span></span></li>
           </ul>
         </div>
         <div class="box log">
           <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>0.36.3</i><span><span data-l="ko">오류 수정: 인라인 수식 <code>\(…\)</code> 안에 <code>)</code>가 있으면 글자로 찍히던 문제. <code>--lint</code> 오탐 두 가지도 고침 (0.36.2–0.36.3, ndhmd2html에도 적용)</span><span data-l="en">bug fix: inline math <code>\(…\)</code> containing <code>)</code> was printed as plain text; also two <code>--lint</code> false positives (0.36.2–0.36.3; applies to ndhmd2html too)</span></span></li>
             <li><i>0.36.1</i><span><span data-l="ko"><b>호환성 변경:</b> 인라인 서식(<code>*</code> <code>**</code> <code>~~</code> <code>_</code> <code>^^</code>)이 소스의 줄바꿈을 넘어 짝지어지지 않음. 줄을 넘는 서식은 한 줄로 합쳐야 하며 <code>--lint</code>가 경고함 (ndhmd2html 0.15.0, 0.36.0–0.36.1)</span><span data-l="en"><b>compatibility change:</b> inline formatting (<code>*</code> <code>**</code> <code>~~</code> <code>_</code> <code>^^</code>) no longer pairs across source line breaks; join such spans onto one line, and <code>--lint</code> warns about them (ndhmd2html 0.15.0, 0.36.0–0.36.1)</span></span></li>
             <li><i>ndhmd2typst 0.1.23</i><span><span data-l="ko">ndhmd4tex 0.36의 인라인 서식 규칙(줄을 넘지 않음)을 따름</span><span data-l="en">follows the ndhmd4tex 0.36 inline rule: formatting does not span lines</span></span></li>
             <li><i>ndhmd2typst 0.1.22</i><span><span data-l="ko">목록의 기본 간격 조정: 맨 바깥 목록 앞뒤에 <code>list-gap</code>(기본 <code>0.4em</code>), 항목 사이에 <code>item-extra</code>(기본 <code>0.1</code>)를 더함</span><span data-l="en">new default list spacing: <code>list-gap</code> (default <code>0.4em</code>) around outermost lists and <code>item-extra</code> (default <code>0.1</code>) between items</span></span></li>
             <li><i>0.35.3</i><span><span data-l="ko"><code>:::{description}</code> 안에서 <code>{용어} ::  뜻</code> 항목을 빈 줄로 띄워 쓰면 목록이 두 겹이 되고 <code>opt=</code>가 무시되던 오류 수정 (ndhmd2html 0.14.3)</span><span data-l="en">fix blank-line-separated <code>{term} ::  text</code> items in <code>:::{description}</code> producing a doubly nested list and ignoring <code>opt=</code> (ndhmd2html 0.14.3)</span></span></li>
-            <li><i>0.35.2</i><span><span data-l="ko"><code>:::{enumerate}</code>·<code>:::{itemize}</code> 환경 추가: 환경 안에서 <code>a.</code> <code>(1)</code> <code>가.</code> <code>①</code> 같은 머릿표를 목록으로 읽음. <code>method=short</code>의 자유 라벨(<code>가나다.</code>), 항목 속 표·그림 지원 (ndhmd2html 0.14.2, 0.33.0–0.35.2)</span><span data-l="en">new <code>:::{enumerate}</code> and <code>:::{itemize}</code> environments that read labels such as <code>a.</code> <code>(1)</code> <code>가.</code> <code>①</code> as lists, with free labels under <code>method=short</code> and tables and figures inside items (ndhmd2html 0.14.2, 0.33.0–0.35.2)</span></span></li>
           </ul>
         </div>
       </div>
@@ -617,7 +617,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 5.1 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 5.2 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·

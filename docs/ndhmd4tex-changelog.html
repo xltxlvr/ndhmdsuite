@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0363">ndhmd4tex 0.36.3</a></li>
 <li><a href="#ndhmd4tex-0362">ndhmd4tex 0.36.2</a></li>
 <li><a href="#ndhmd4tex-0361">ndhmd4tex 0.36.1</a></li>
 <li><a href="#ndhmd4tex-0360--ndhmd2html-0150">ndhmd4tex 0.36.0 / ndhmd2html 0.15.0</a></li>
@@ -223,6 +224,10 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0363">ndhmd4tex 0.36.3<a class="anchor" href="#ndhmd4tex-0363" aria-label="링크">#</a></h2>
+<ul>
+<li>인라인 수식 <code>\(…\)</code> 안에 <code>)</code> 가 있으면(<code>\((PQ)^2\)</code>) 수식으로 보호되지 않고 글자로 찍히던 문제를 고쳤다. 첫 <code>\)</code> 까지를 수식으로 본다(줄바꿈 포함). ndhmd2html 도 같은 정규식을 써서 함께 고쳐진다.</li>
+</ul>
 <h2 id="ndhmd4tex-0362">ndhmd4tex 0.36.2<a class="anchor" href="#ndhmd4tex-0362" aria-label="링크">#</a></h2>
 <ul>
 <li><code>--lint</code> 오탐 둘을 고쳤다. (1) "서식 표지가 줄바꿈을 넘어 짝지어집니다": <code>\renewcommand*{…}</code> 같은 원문 LaTeX 줄의 <code>*</code> 를 서식 표지로 보지 않는다. (2) "표처럼 보이지만 정렬 구분선이 아닙니다": 색인 <code>[[용어|색인어]]</code>, 코드 스팬, 수식, <code>\|</code> 안의 세로줄은 표의 칸 구분으로 세지 않는다.</li>
