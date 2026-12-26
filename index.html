@@ -243,6 +243,9 @@
       <span data-l="ko"><b>먼저 TeX 배포판(TeX Live 또는 MiKTeX)이 있어야 합니다.</b> <a href="#install">설치 준비</a>를 보세요.</span>
       <span data-l="en"><b>A TeX distribution (TeX Live or MiKTeX) must be installed first.</b> See <a href="#install">before you install</a>.</span>
       <br>
+      <span data-l="ko">웹앱에서 PDF까지 만들려면 <a href="#webapp">실행 파일을 받아 더블클릭</a>하세요.</span>
+      <span data-l="en">To make PDFs from the web app, <a href="#webapp">download the launcher and double-click it</a>.</span>
+      <br>
       <span data-l="ko">설치 파일은 Google Drive에서 내려받습니다. Windows는 <code>ndhmdSuite_Setup.exe</code>, macOS는 dmg이며 <a href="#install-mac">설치 방법이 다릅니다</a>.</span>
       <span data-l="en">Installers are hosted on Google Drive: <code>ndhmdSuite_Setup.exe</code> for Windows, a dmg for macOS (<a href="#install-mac">installed differently</a>).</span>
       <br>
@@ -527,6 +530,39 @@ $$
             <li><span data-l="ko">TeX 배포판</span><span data-l="en">Your TeX distribution</span></li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="webapp">
+    <div class="wrap">
+      <h2><span data-l="ko">웹 작업대에서 PDF 컴파일하기</span><span data-l="en">Compiling PDF in the web workbench</span></h2>
+      <p class="sub">
+        <span data-l="ko"><a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener">웹앱</a>은 설치 없이 열립니다. 다만 PDF 컴파일은 내 컴퓨터의 TeX을 불러 쓰므로, 작은 실행 파일(로컬 에이전트)을 받아 <b>더블클릭</b>해야 합니다. <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> 18 이상과 TeX Live 또는 MiKTeX이 먼저 설치되어 있어야 합니다(MiKTeX은 latexmk를 위해 Perl도 필요합니다).</span>
+        <span data-l="en">The <a href="https://xltxlvr.github.io/ndhmdwriter-webapp/" target="_blank" rel="noopener">web app</a> opens without installing anything. PDF compilation, however, uses the TeX on your own computer, so you download a small local agent and <b>double-click</b> it. You need <a href="https://nodejs.org" target="_blank" rel="noopener">Node.js</a> 18 or later and TeX Live or MiKTeX first (MiKTeX also needs Perl for latexmk).</span>
+      </p>
+      <ol class="steps">
+        <li>
+          <span data-l="ko"><a href="https://github.com/xltxlvr/ndhmdwriter-webapp/archive/refs/heads/main.zip">웹앱 저장소 zip</a>을 내려받아 압축을 풀고 <code>agent</code> 폴더를 엽니다.</span>
+          <span data-l="en">Download the <a href="https://github.com/xltxlvr/ndhmdwriter-webapp/archive/refs/heads/main.zip">web app repository zip</a>, extract it and open the <code>agent</code> folder.</span>
+        </li>
+        <li>
+          <span data-l="ko">필요한 파일은 세 개이며 <b>같은 폴더</b>에 있어야 합니다(<a href="https://github.com/xltxlvr/ndhmdwriter-webapp/tree/main/agent" target="_blank" rel="noopener">GitHub에서 보기</a>).<br>Windows: <code>start-windows.bat</code>, <code>start.mjs</code>, <code>ndhmd-agent.mjs</code><br>macOS: <code>start-mac.command</code>, <code>start.mjs</code>, <code>ndhmd-agent.mjs</code></span>
+          <span data-l="en">Three files are needed, and they must be in the <b>same folder</b> (<a href="https://github.com/xltxlvr/ndhmdwriter-webapp/tree/main/agent" target="_blank" rel="noopener">view on GitHub</a>).<br>Windows: <code>start-windows.bat</code>, <code>start.mjs</code>, <code>ndhmd-agent.mjs</code><br>macOS: <code>start-mac.command</code>, <code>start.mjs</code>, <code>ndhmd-agent.mjs</code></span>
+        </li>
+        <li>
+          <span data-l="ko"><code>start-windows.bat</code>(macOS는 <code>start-mac.command</code>)을 더블클릭합니다. 웹 작업대가 연결 코드와 함께 열립니다. 쓰는 동안 검은 창은 닫지 마세요. 닫으면 에이전트가 꺼집니다.</span>
+          <span data-l="en">Double-click <code>start-windows.bat</code> (<code>start-mac.command</code> on macOS). The workbench opens with the connection code filled in. Keep the terminal window open while you work; closing it stops the agent.</span>
+        </li>
+      </ol>
+      <div class="box" style="margin-top:24px">
+        <h3><span data-l="ko">막힐 때</span><span data-l="en">If something blocks it</span></h3>
+        <ul>
+          <li><span data-l="ko">Windows에서 보안 경고가 뜨면 "추가 정보 ▸ 실행"을 누릅니다.</span><span data-l="en">If Windows shows a security warning, choose "More info ▸ Run anyway".</span></li>
+          <li><span data-l="ko">macOS가 처음 실행을 막으면 시스템 설정 ▸ 개인정보 보호 및 보안에서 허용합니다.</span><span data-l="en">If macOS blocks the first run, allow it in System Settings ▸ Privacy &amp; Security.</span></li>
+          <li><span data-l="ko">Safari는 이 연결을 막는 것으로 알려져 있습니다. <code>start-mac.command</code>의 <code>NDHMD_BROWSER</code> 줄 맨 앞 <code>#</code>을 지워 Chrome 등을 지정하세요.</span><span data-l="en">Safari is known to block this connection. Remove the leading <code>#</code> from the <code>NDHMD_BROWSER</code> line in <code>start-mac.command</code> to use Chrome or another browser.</span></li>
+          <li><span data-l="ko">브라우저가 로컬 네트워크 접근을 허용할지 물으면 허용합니다.</span><span data-l="en">If the browser asks to allow local network access, allow it.</span></li>
+        </ul>
       </div>
     </div>
   </section>
