@@ -29,6 +29,8 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#02114">0.21.14</a></li>
+<li><a href="#02113">0.21.13</a></li>
 <li><a href="#02112">0.21.12</a></li>
 <li><a href="#02111">0.21.11</a></li>
 <li><a href="#02110">0.21.10</a></li>
@@ -325,6 +327,14 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="02114">0.21.14<a class="anchor" href="#02114" aria-label="링크">#</a></h2>
+<ul>
+<li>고침: <strong>Typst 변환</strong>이 ```external 블록 실행에 필요한 <code>--external</code>을 넘기지 않았다. 이제 TeX·HTML 변환처럼 실행할지 묻고 다시 변환한다('항상 허용'도 적용된다).</li>
+</ul>
+<h2 id="02113">0.21.13<a class="anchor" href="#02113" aria-label="링크">#</a></h2>
+<ul>
+<li><strong>컴파일 ▶ Typst PDF 열기</strong> 추가. 이미 만든 <code>&lt;원고&gt;-typst.pdf</code>를 다시 변환하지 않고 연다. 없으면 변환한 뒤 연다.</li>
+</ul>
 <h2 id="02112">0.21.12<a class="anchor" href="#02112" aria-label="링크">#</a></h2>
 <ul>
 <li><strong>조각 그림 종류에 gnuplot</strong> 추가. 그리기 명령만 적으면 터미널과 출력 파일은 앱이 정한다. 데이터 파일은 그림 폴더와 작업공간에서 찾는다.</li>
