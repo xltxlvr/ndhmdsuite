@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.23 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.24 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -34,6 +34,7 @@
 <li><a href="#꾸미기-원고_styletyp">꾸미기 (원고_style.typ)</a></li>
 <li><a href="#raw-typst-typst">raw Typst ({=typst})</a></li>
 <li><a href="#되는-것">되는 것</a></li>
+<li><a href="#external-0124">external (0.1.24)</a></li>
 <li><a href="#아직-안-되는-것">아직 안 되는 것</a></li>
 <li><a href="#알아-둘-점">알아 둘 점</a></li>
 <li><a href="#문서-언어와-간격-2단-multicols-dblfloat-각주-짝-toplevel-0110">문서 언어와 간격, 2단, multicols, dblfloat, 각주 짝, toplevel (0.1.10)</a></li>
@@ -50,9 +51,9 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.23 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.24 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0123-시제품">ndhmd2typst 0.1.23 (시제품)<a class="anchor" href="#ndhmd2typst-0123-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0124-시제품">ndhmd2typst 0.1.24 (시제품)<a class="anchor" href="#ndhmd2typst-0124-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -117,11 +118,19 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li><code>#set</code> <code>#let</code> 만 담은 블록은 앞뒤 문단의 들여쓰기에 관여하지 않는다.</li>
 </ul>
 <h2 id="되는-것">되는 것<a class="anchor" href="#되는-것" aria-label="링크">#</a></h2>
-<p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, 설명 리스트와 긴 설명(<code>:::{description}</code>), 머릿표 목록(<code>:::{enumerate}</code>, <code>:::{itemize}</code>), <code>{{포함}}</code>, 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
+<p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, 설명 리스트와 긴 설명(<code>:::{description}</code>), 머릿표 목록(<code>:::{enumerate}</code>, <code>:::{itemize}</code>), <code>{{포함}}</code>, <code>external</code> 블록과 <code>{{=변수}}</code>(아래 "external"), 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
+<h2 id="external-0124">external (0.1.24)<a class="anchor" href="#external-0124" aria-label="링크">#</a></h2>
+<p>mapping 의 <code>external:</code> 에 등록한 도구를 부르는 <code>```external</code> 블록을 ndhmd4tex·ndhmd2html 과 같은 규칙과 같은 캐시(<code>_external/</code>)로 푼다. 실행하려면 <code>--external</code> 을 준다(결과가 캐시에 이미 있으면 없어도 된다).</p>
+<ul>
+<li>글 결과(<code>text</code> <code>markdown</code>)는 그 자리에 끼워지고, <code>math</code> 는 인라인 수식으로 나온다. <code>tex</code> 결과는 raw LaTeX 라 생략한다.</li>
+<li>그림 결과는 PDF 를 그대로 <code>image()</code> 로 넣는다(Typst 가 PDF 를 직접 읽는다). 캡션·라벨·<code>width=</code>·상호참조는 일반 그림과 같다.</li>
+<li>ndhmd4tex 0.37.0 의 <code>{{=이름}}</code> 변수, <code>result=none</code>, <code>echo</code>, <code>prelude</code>, <code>deps</code> 도 같게 따른다. 변수는 값을 내는 블록이 글보다 뒤에 있어도 된다.</li>
+<li>옆의 ndhmd4tex 가 external 을 모르는 옛 판이면 블록을 풀지 못하고 경고만 한다.</li>
+</ul>
 <h2 id="아직-안-되는-것">아직 안 되는 것<a class="anchor" href="#아직-안-되는-것" aria-label="링크">#</a></h2>
 <ul>
 <li>원고 안에 손으로 적는 문헌 목록(<code>:::{thebibliography}</code> 의 <code>\bibitem</code>). 항목을 <code>.bib</code> 파일로 옮기면 <code>bibliography:</code> 로 쓸 수 있다.</li>
-<li>raw LaTeX (TikZ, tabular/tblr, <code>{{tex:..}}</code>), <code>external</code>, <code>showexam</code>, Beamer, RTL 설정</li>
+<li>raw LaTeX (TikZ, tabular/tblr, <code>{{tex:..}}</code>), <code>showexam</code>, Beamer, RTL 설정</li>
 <li>PDF↔︎원고 찾기(<code>--syncinfo</code>)</li>
 <li><code>align</code> 의 행별 번호와 둘째 이후 라벨</li>
 <li><code>preamble:</code> <code>class:</code> <code>classoption:</code> 의 LaTeX 설정 (용지는 <code>원고_style.typ</code> 에서)</li>
