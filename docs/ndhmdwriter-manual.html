@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmdWriter 설명서 (참조편) — ndhmdSuite</title>
-<meta name="description" content="ndhmdWriter 0.21.12 기준 · 메뉴와 화면 순서로 적은 기능 사전">
+<meta name="description" content="ndhmdWriter 0.21.15 기준 · 메뉴와 화면 순서로 적은 기능 사전">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -147,7 +147,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmdWriter 설명서 (참조편)</h1>
-      <p class="doc-sub">ndhmdWriter 0.21.12 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
+      <p class="doc-sub">ndhmdWriter 0.21.15 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
     </div>
 <h1 id="ch-about"><span class="secnum">1</span> 이 설명서에 대하여<a class="anchor" href="#ch-about" aria-label="링크">#</a></h1>
 <p>이 설명서는 <strong><em>ndhmdWriter</em></strong>의 <strong>참조편</strong>이다. 처음 쓰는 사람을 안내하는 글이 아니라, 앱이 가진 기능을 메뉴 순서와 화면 구성에 맞추어 빠짐없이 적은 사전이다. “왜 이렇게 만들었는가”는 별도의 안내문(<em>무엇을 위해 만들었는가</em>)이 다루고, 이 글은 “무엇이 어떻게 동작하는가”만 적는다.</p>
@@ -171,7 +171,7 @@
 <dt>원고</dt>
 <dd>작업공간 최상위에 있는 <code>.txt</code> <code>.md</code> <code>.nmd</code> <code>.mmd</code> 파일.</dd>
 <dt>부속 파일</dt>
-<dd><code>.yaml</code> <code>.yml</code> <code>.bib</code> 파일. 원고는 아니지만 서랍에 나타나고 열어서 고칠 수 있다.</dd>
+<dd><code>.yaml</code> <code>.yml</code> <code>.bib</code> 파일과, mapping의 <code>external:</code>에 적힌 도우미 파일(<code>.py</code> 등). 원고는 아니지만 서랍에 나타나고 열어서 고칠 수 있다.</dd>
 <dt>책, 장, 하위</dt>
 <dd><code>{{파일이름}}</code> 줄로 맺어진 포함 관계. 아무에게도 포함되지 않은 원고가 <strong>책</strong>(최상위), 책이 포함한 것이 <strong>장</strong>, 장이 포함한 것이 <strong>하위</strong>이다.</dd>
 <dt>서랍</dt>
@@ -409,7 +409,7 @@
 </thead>
 <tbody>
 <tr><td><code>컴파일 참고 (N)</code></td><td>최상위의 컴파일 참고 파일(<code>ksruncltex_missingchar.txt</code>), 모든 <code>.sty</code>·<code>.cls</code>, 컴파일되지 않은 <code>.tex</code>, Typst 꾸밈·스타일 <code>.typ</code>(<a class="ref ref-ref" href="#sec-compile-notes">3.3.3</a>절). 컴파일 참고 파일이 있으면 머리글에 <code>⚠</code>·경고색</td><td>펼침</td><td><strong>내용을 훑어본다</strong>(별도 창)</td></tr>
-<tr><td><code>부속 파일 (N)</code></td><td>최상위의 <code>.yaml</code> <code>.yml</code> <code>.bib</code> (거르기가 적용됨)</td><td>펼침</td><td>편집창에서 연다</td></tr>
+<tr><td><code>부속 파일 (N)</code></td><td>최상위의 <code>.yaml</code> <code>.yml</code> <code>.bib</code>, external 도구의 도우미 파일(<a class="ref ref-ref" href="#sec-external">7.13</a>절). 거르기가 적용됨</td><td>펼침</td><td>편집창에서 연다</td></tr>
 <tr><td><code>자료 창고 (N)</code></td><td><code>_assets/</code> 안의 모든 파일(재귀)</td><td>펼침</td><td>아무 일 없음 — 우클릭으로만</td></tr>
 <tr><td><code>폴더이름/ (N)</code></td><td>하위 폴더 하나당 한 구역(재귀, 확장자 불문)</td><td>접힘</td><td>아무 일 없음 — 우클릭으로만</td></tr>
 </tbody>
@@ -1166,6 +1166,17 @@
 <h2 id="sec-external"><span class="secnum">7.13</span> ```external 블록과 외부 도구 실행<a class="anchor" href="#sec-external" aria-label="링크">#</a></h2>
 <p>ndhmd4tex 0.22부터 원고에 <code>```external tool=도구이름, caption=…, label=…</code> 블록을 쓰면, mapping 파일의 <code>external:</code>에 등록된 외부 도구(예: lilypond)가 블록 내용을 그림이나 글로 바꾼다. 결과는 책 폴더의 <code>_external/</code>에 <code>도구이름-내용해시</code>로 저장되고, 블록 내용과 도구 설정이 같으면 다시 돌리지 않는다. 문법과 도구 정의는 ndhmd4tex 안내(<code>--guide</code>)를 본다.</p>
 <p><strong><code>--external</code> 옵션</strong>(0.9.0). 도구를 실제로 <strong>실행</strong>하려면 ndhmd4tex·ndhmd2html·ndhmd2typst에 <code>--external</code>을 줘야 한다. 결과가 <code>_external/</code>에 이미 있으면 옵션 없이도 그 결과를 쓴다. 이 앱은 옵션을 미리 붙이지 않고, 먼저 옵션 없이 돌려 보고 <strong>“–external이 필요하다”며 실패할 때만</strong> 물어본다. - 대상은 <code>[컴파일]</code>의 변환, <code>변환후 tex 열기</code>, <code>HTML로 변환</code> 세 곳이다. - 묻는 창에는 필요한 도구 이름이 나오고 <code>실행</code>/<code>취소</code>가 있다. <code>이 앱을 닫을 때까지 다시 묻지 않기</code>를 켜면 그 세션 동안은 묻지 않고 옵션을 붙인다. <code>실행</code>을 누르면 같은 작업을 <code>--external</code>로 다시 돌린다(HTML은 옵션 창을 다시 띄우지 않는다). - 환경설정 <code>컴파일·도구</code> 탭의 <code>외부 도구 블록 … 항상 허용</code> 체크를 켜면 처음부터 늘 <code>--external</code>을 준다(기본 꺼짐). 남의 원고를 열어도 그 원고의 mapping에 적힌 명령이 돌 수 있으므로 내 원고만 다룰 때 권한다. - 서랍은 <code>_external/</code>을 보여 주지 않는다(<code>_images/</code>와 같다). 결과 그림은 [도구 ▶ 그림 들여오기]의 <code>다운로드 및 생성 그림도 보기</code>로 본다. - 편집창의 <code>```external</code> 블록은 아직 미리보기가 없다(코드 블록처럼 보인다).</p>
+<p><strong>도우미 파일</strong>(0.21.15). mapping의 <code>external:</code>에 적힌 파일은 서랍의 <code>부속 파일</code> 구역에 나타나고, 클릭하면 편집창에서 열린다. 난수 seed를 바꾸는 따위의 일을 여기서 한다.</p>
+<ul>
+<li><strong>보이는 것</strong>: <code>prelude:</code>·<code>deps:</code>에 적은 파일과, <code>run:</code>·<code>web:</code> 명령에 직접 적은 스크립트. 확장자는 가리지 않으며 하위 폴더에 있어도 경로가 적혀 있으면 보인다. 도구 팁에 그 파일을 쓰는 원고가 나온다.</li>
+<li><strong>안 보이는 것</strong>: 설정에 적지 않은 파일. 다른 코드가 <code>import</code> 하는 파일이라도 <code>deps:</code>에 적어야 보인다. 적지 않으면 그 파일을 고쳐도 블록이 다시 돌지 않는다. 이진 파일, 2MB를 넘는 파일, 작업공간 밖의 파일도 뺀다.</li>
+<li><strong>설정을 읽는 곳</strong>: 최상위 원고의 front matter <code>mapping:</code>·<code>mappingrule:</code>·<code>setup:</code>, 본문의 <code>&lt;!--ndhmd mappingrule--&gt;</code> 구간, 환경설정 ndhmd4tex 옵션의 <code>--config</code>. 목록은 저장된 파일을 기준으로 한다.</li>
+</ul>
+<ul>
+<li><strong>편집</strong>: 원고용 입력 편의(둥근 따옴표, 문장부호 바꾸기, 목록 잇기)를 끄고 친 글자를 그대로 넣는다. Enter는 들여쓰기를 유지하고(<code>:</code>나 여는 괄호 뒤에서는 한 단 더), Tab은 빈칸을 넣는다. <code>.py .r .sh .rb .jl .pl .gp .toml</code>은 <code>#</code> 주석을 칠하고 <code>Ctrl+/</code>로 주석을 붙이거나 뗀다. 라벨 날개·TOC·미리보기는 비운다.</li>
+<li><strong>컴파일</strong>: 도우미 파일을 연 채 컴파일·HTML·Typst 변환을 하면 그 파일을 쓰는 원고가 대상이다. 여러 원고가 쓰면 직전에 보던 원고를 고른다. <code>저장하면 컴파일</code>도 같다.</li>
+<li>작업공간 찾기/바꾸기는 도우미 파일을 훑지 않는다. 이름을 바꾸면 설정에 적은 이름은 손으로 고쳐야 한다.</li>
+</ul>
 <h2 id="sec-image-import"><span class="secnum">7.14</span> 그림 들여오기<a class="anchor" href="#sec-image-import" aria-label="링크">#</a></h2>
 <p><strong>[도구 ▶ 그림 들여오기…]</strong> <code>Ctrl+Alt+I</code>. 폴더 안의 그림 파일을 썸네일로 훑어 원고에 넣는 비모달 도구 창(340×460)이다. 이미 원고에 적힌 그림을 보여 주는 미리보기 패널과 다르다.</p>
 <ul>

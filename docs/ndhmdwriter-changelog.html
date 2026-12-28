@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#02115">0.21.15</a></li>
 <li><a href="#02114">0.21.14</a></li>
 <li><a href="#02113">0.21.13</a></li>
 <li><a href="#02112">0.21.12</a></li>
@@ -327,6 +328,12 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="02115">0.21.15<a class="anchor" href="#02115" aria-label="링크">#</a></h2>
+<ul>
+<li><strong>external 도구의 도우미 파일</strong>을 서랍 <code>부속 파일</code>에 보여 준다. mapping의 <code>external:</code>에서 <code>prelude:</code>·<code>deps:</code>에 적은 파일과 <code>run:</code>·<code>web:</code>에 직접 적은 스크립트다. 편집창에서 열어 고칠 수 있다.</li>
+<li>원고·yaml·bib가 아닌 파일을 열면 원고용 입력 편의를 끄고, 코드 파일은 <code>#</code> 주석을 칠하며 <code>Ctrl+/</code>도 <code>#</code>을 쓴다.</li>
+<li>도우미 파일을 연 채 컴파일·변환하거나 <code>저장하면 컴파일</code>을 쓰면 그 파일을 쓰는 원고가 대상이 된다.</li>
+</ul>
 <h2 id="02114">0.21.14<a class="anchor" href="#02114" aria-label="링크">#</a></h2>
 <ul>
 <li>고침: <strong>Typst 변환</strong>이 ```external 블록 실행에 필요한 <code>--external</code>을 넘기지 않았다. 이제 TeX·HTML 변환처럼 실행할지 묻고 다시 변환한다('항상 허용'도 적용된다).</li>
