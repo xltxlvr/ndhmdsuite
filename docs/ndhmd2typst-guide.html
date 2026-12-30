@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.24 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.25 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -34,6 +34,7 @@
 <li><a href="#꾸미기-원고_styletyp">꾸미기 (원고_style.typ)</a></li>
 <li><a href="#raw-typst-typst">raw Typst ({=typst})</a></li>
 <li><a href="#되는-것">되는 것</a></li>
+<li><a href="#조건반복태그-포함-0125">조건·반복·태그 포함 (0.1.25)</a></li>
 <li><a href="#external-0124">external (0.1.24)</a></li>
 <li><a href="#아직-안-되는-것">아직 안 되는 것</a></li>
 <li><a href="#알아-둘-점">알아 둘 점</a></li>
@@ -51,9 +52,9 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.24 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.25 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0124-시제품">ndhmd2typst 0.1.24 (시제품)<a class="anchor" href="#ndhmd2typst-0124-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0125-시제품">ndhmd2typst 0.1.25 (시제품)<a class="anchor" href="#ndhmd2typst-0125-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -119,6 +120,8 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 </ul>
 <h2 id="되는-것">되는 것<a class="anchor" href="#되는-것" aria-label="링크">#</a></h2>
 <p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, 설명 리스트와 긴 설명(<code>:::{description}</code>), 머릿표 목록(<code>:::{enumerate}</code>, <code>:::{itemize}</code>), <code>{{포함}}</code>, <code>external</code> 블록과 <code>{{=변수}}</code>(아래 "external"), 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
+<h2 id="조건반복태그-포함-0125">조건·반복·태그 포함 (0.1.25)<a class="anchor" href="#조건반복태그-포함-0125" aria-label="링크">#</a></h2>
+<p>ndhmd4tex 0.38.0 의 <code>:::{if 이름=값}</code>, <code>:::{ifnot …}</code>, <code>:::{for 변수 in 값목록}</code>, <code>{{파일#태그}}</code>(파일의 일부만 포함)를 ndhmd4tex·ndhmd2html 과 같은 규칙으로 푼다. 값은 front matter 의 <code>define:</code> 이나 <code>--define 이름=값</code> 으로 주고(여러 번 가능, 명령줄이 우선) <code>{{=이름}}</code> 으로도 쓴다. 태그 목록을 보거나 표지를 다는 <code>--list-tags</code> <code>--autotag</code> 는 ndhmd4tex 쪽 도구다. 옆의 ndhmd4tex 가 0.38.0 보다 옛 판이면 <code>:::{for}</code>/<code>:::{if}</code> 를 풀지 못하고 경고한다.</p>
 <h2 id="external-0124">external (0.1.24)<a class="anchor" href="#external-0124" aria-label="링크">#</a></h2>
 <p>mapping 의 <code>external:</code> 에 등록한 도구를 부르는 <code>```external</code> 블록을 ndhmd4tex·ndhmd2html 과 같은 규칙과 같은 캐시(<code>_external/</code>)로 푼다. 실행하려면 <code>--external</code> 을 준다(결과가 캐시에 이미 있으면 없어도 된다).</p>
 <ul>

@@ -213,7 +213,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 5.7 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 5.8 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -614,10 +614,10 @@ $$
         <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a> · <a href="docs/ndhmd2typst-changelog.html">ndhmd2typst</a></span>
       </p>
       <div class="vers">
-        <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.16</span></div>
-        <div class="ver"><b>ndhmd4tex</b><span class="n">0.37.0</span></div>
-        <div class="ver"><b>ndhmd2html</b><span class="n">0.16.0</span></div>
-        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.24</span></div>
+        <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.18</span></div>
+        <div class="ver"><b>ndhmd4tex</b><span class="n">0.38.1</span></div>
+        <div class="ver"><b>ndhmd2html</b><span class="n">0.17.0</span></div>
+        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.25</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
         <div class="ver"><b>hwpx2ndhmd</b><span class="n">0.1.0</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
@@ -626,21 +626,21 @@ $$
         <div class="box log">
           <h3>ndhmdwriter</h3>
           <ul>
+            <li><i>0.21.18</i><span><span data-l="ko"><code>도구 ▶ 문단 태그</code> 추가(태그 달기·일괄 달기·목록). <code>{{파일#태그}}</code>가 없는 포함으로 나오거나 그 안의 라벨이 없는 라벨로 나오던 문제를 고침 (0.21.17–0.21.18)</span><span data-l="en">new paragraph-tag menu (tag one, tag in bulk, list tags); fixed <code>{{file#tag}}</code> showing as a missing include and its labels showing as missing (0.21.17–0.21.18)</span></span></li>
             <li><i>0.21.16</i><span><span data-l="ko">오류 수정: 파일이 있는데도 <code>{{tex:파일}}</code>·범위 포함이 <b>없는 포함</b>으로 표시되던 문제. 서랍에서 장을 옮기거나 한 개 파일로 내보낼 때의 <code>{{tex:}}</code> 처리도 고침</span><span data-l="en">bug fix: <code>{{tex:file}}</code> and range includes were shown as missing even when the files existed; also fixed how <code>{{tex:}}</code> lines are handled when moving chapters in the drawer and when exporting to a single file</span></span></li>
             <li><i>0.21.15</i><span><span data-l="ko"><code>external</code> 도구의 도우미 파일을 서랍 <code>부속 파일</code>에서 열어 고침. <code>Typst PDF 열기</code> 추가, Typst 변환에서 <code>external</code> 블록이 실행되지 않던 문제를 고침 (0.21.13–0.21.15)</span><span data-l="en">helper files of <code>external</code> tools can be opened and edited from the drawer; new <code>Open Typst PDF</code>, and Typst conversion now runs <code>external</code> blocks (0.21.13–0.21.15)</span></span></li>
             <li><i>0.21.12</i><span><span data-l="ko">조각 그림 종류에 gnuplot 추가. tblrDoumi가 없으면 받을 곳을 알려 줌(macOS에서 "실행 중…"만 뜨던 문제를 고침) (0.21.11–0.21.12)</span><span data-l="en">gnuplot joins the snippet-figure types; a missing tblrDoumi now shows where to get it, fixing the macOS case that only said "running…" (0.21.11–0.21.12)</span></span></li>
             <li><i>0.21.10</i><span><span data-l="ko"><code>설정 ▶ 컴파일 시 자동 저장</code>과 <code>저장하면 컴파일</code> 추가(둘 다 기본 꺼짐). 저장하면 컴파일할 때는 PDF를 처음 한 번만 열고 정방향 검색을 하지 않음 (0.21.8–0.21.10)</span><span data-l="en">new <code>auto-save on compile</code> and <code>compile on save</code> settings (both off by default); compile-on-save opens the PDF only once and skips forward search (0.21.8–0.21.10)</span></span></li>
-            <li><i>0.21.7</i><span><span data-l="ko">주석 처리/풀기(<code>Ctrl+/</code>), 탭으로 나눈 줄을 표로 바꾸기 추가. Scrivener 들여오기에 "문단 구분" 선택 (0.21.5–0.21.7)</span><span data-l="en">new comment toggle (<code>Ctrl+/</code>) and conversion of tab-separated lines into a table; a paragraph-break option for Scrivener import (0.21.5–0.21.7)</span></span></li>
           </ul>
         </div>
         <div class="box log">
           <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>0.38.1</i><span><span data-l="ko">파일의 일부만 포함(<code>{{파일#태그}}</code>), 반복 <code>:::{for}</code>, 조건 <code>:::{if}</code>·<code>--define</code>, 태그를 다는 <code>--autotag</code> 추가 (ndhmd2html 0.17.0, 0.38.0–0.38.1)</span><span data-l="en">include part of a file (<code>{{file#tag}}</code>), loops with <code>:::{for}</code>, conditions with <code>:::{if}</code> and <code>--define</code>, and tagging with <code>--autotag</code> (ndhmd2html 0.17.0, 0.38.0–0.38.1)</span></span></li>
+            <li><i>ndhmd2typst 0.1.25</i><span><span data-l="ko">조건·반복·태그 포함을 ndhmd4tex과 같은 규칙으로 처리, <code>--define</code> 추가</span><span data-l="en">conditions, loops and tag includes now work as in ndhmd4tex; new <code>--define</code> option</span></span></li>
             <li><i>0.37.0</i><span><span data-l="ko"><code>external</code> 블록 사이의 값 주고받기(<code>{{=이름}}</code>), 펜스 옵션 <code>result=</code>·<code>echo=true</code>, 도구 정의의 <code>prelude</code>·<code>deps</code> 추가 (ndhmd2html 0.16.0)</span><span data-l="en">values can pass between <code>external</code> blocks and into the text (<code>{{=name}}</code>); new fence options <code>result=</code> and <code>echo=true</code>, and <code>prelude</code>/<code>deps</code> in tool definitions (ndhmd2html 0.16.0)</span></span></li>
             <li><i>ndhmd2typst 0.1.24</i><span><span data-l="ko"><code>external</code> 블록과 <code>{{=변수}}</code> 지원. 실행하려면 <code>--external</code></span><span data-l="en">supports <code>external</code> blocks and <code>{{=variables}}</code>; running them needs <code>--external</code></span></span></li>
             <li><i>0.36.3</i><span><span data-l="ko">오류 수정: 인라인 수식 <code>\(…\)</code> 안에 <code>)</code>가 있으면 글자로 찍히던 문제. <code>--lint</code> 오탐 두 가지도 고침 (0.36.2–0.36.3, ndhmd2html에도 적용)</span><span data-l="en">bug fix: inline math <code>\(…\)</code> containing <code>)</code> was printed as plain text; also two <code>--lint</code> false positives (0.36.2–0.36.3; applies to ndhmd2html too)</span></span></li>
-            <li><i>0.36.1</i><span><span data-l="ko"><b>호환성 변경:</b> 인라인 서식(<code>*</code> <code>**</code> <code>~~</code> <code>_</code> <code>^^</code>)이 소스의 줄바꿈을 넘어 짝지어지지 않음. 줄을 넘는 서식은 한 줄로 합쳐야 하며 <code>--lint</code>가 경고함 (ndhmd2html 0.15.0, 0.36.0–0.36.1)</span><span data-l="en"><b>compatibility change:</b> inline formatting (<code>*</code> <code>**</code> <code>~~</code> <code>_</code> <code>^^</code>) no longer pairs across source line breaks; join such spans onto one line, and <code>--lint</code> warns about them (ndhmd2html 0.15.0, 0.36.0–0.36.1)</span></span></li>
-            <li><i>ndhmd2typst 0.1.23</i><span><span data-l="ko">ndhmd4tex 0.36의 인라인 서식 규칙(줄을 넘지 않음)을 따름</span><span data-l="en">follows the ndhmd4tex 0.36 inline rule: formatting does not span lines</span></span></li>
           </ul>
         </div>
       </div>
@@ -650,7 +650,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 5.7 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 5.8 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·
