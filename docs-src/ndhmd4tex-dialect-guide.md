@@ -2062,6 +2062,7 @@ def f(x):
 - 언어 태그가 없거나 `text` / `verb` → `\begin{verbatim}...\end{verbatim}`.
 - 그 외 언어 태그 → `\begin{minted}{언어}...\end{minted}` (기본
   `codeblock_template`; mapping.yaml로 다른 템플릿으로 바꿀 수 있음).
+- **언어 뒤에 옵션이 붙어도 펜스로 인정한다**(0.38.3). 정보 문자열에서 언어 이름만 쓰고 나머지는 아직 버린다: `python title="a.py"` → `python`, `{.python .numberLines}` → `python`, `{r, echo=FALSE}` → `r`. `c++`, `c#` 같은 이름도 된다. (`external`·`showexam` 펜스의 옵션은 따로 쓰인다.)
 - 인라인 코드 `` `code` `` 는 `\texttt{}`로 변환되며 내부 특수문자는
   자동 이스케이프된다(백슬래시 포함).
 - `` \` ``(백슬래시+백틱)는 "백틱 그 자체"를 리터럴로 출력한다. 단, 이

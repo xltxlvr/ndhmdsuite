@@ -29,6 +29,8 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0383--ndhmd2html-0171">ndhmd4tex 0.38.3 / ndhmd2html 0.17.1</a></li>
+<li><a href="#ndhmd4tex-0382">ndhmd4tex 0.38.2</a></li>
 <li><a href="#ndhmd4tex-0381">ndhmd4tex 0.38.1</a></li>
 <li><a href="#ndhmd4tex-0380--ndhmd2html-0170">ndhmd4tex 0.38.0 / ndhmd2html 0.17.0</a></li>
 <li><a href="#ndhmd4tex-0370--ndhmd2html-0160">ndhmd4tex 0.37.0 / ndhmd2html 0.16.0</a></li>
@@ -227,6 +229,14 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0383--ndhmd2html-0171">ndhmd4tex 0.38.3 / ndhmd2html 0.17.1<a class="anchor" href="#ndhmd4tex-0383--ndhmd2html-0171" aria-label="링크">#</a></h2>
+<ul>
+<li><strong>버그 수정</strong>: <code>```python title="a.py"</code> 처럼 언어 뒤에 옵션이 붙은 일반 코드 펜스를 펜스로 인식하지 못해, 여는 줄이 글자로 찍히고 닫는 <code>```</code> 가 새 펜스를 열어 뒤 문단이 verbatim 에 말려들던 문제. 이제 정보 문자열에서 언어 이름만 취하고 나머지는 버린다(<code>{.python .numberLines}</code>, <code>{r, echo=FALSE}</code>, <code>c++</code> 포함). ndhmd2html 도 같다. 옵션을 실제로 쓰는 일(<code>title=</code> 을 캡션으로 등)은 아직 하지 않는다.</li>
+</ul>
+<h2 id="ndhmd4tex-0382">ndhmd4tex 0.38.2<a class="anchor" href="#ndhmd4tex-0382" aria-label="링크">#</a></h2>
+<ul>
+<li><strong>버그 수정</strong>: <code>```external tool=gnuplot,width=…</code> 처럼 정보 문자열에 옵션이 붙은 코드 펜스 <strong>뒤에 오는 <code>{{포함}}</code> 이 풀리지 않고</strong> <code>\{\{…\}\}</code> 글자로 찍히던 문제. 포함·주석·태그 처리에서 펜스를 가리는 검사가 옵션 붙은 여는 펜스를 알아보지 못해, 닫는 <code>```</code> 를 여는 펜스로 착각하고 그 뒤 문서 전체를 "코드 안"으로 보았다(앞쪽에 둔 포함은 정상이었던 까닭). 0.20 대부터 있던 문제로, 언어 이름만 있는 펜스는 영향이 없었다.</li>
+</ul>
 <h2 id="ndhmd4tex-0381">ndhmd4tex 0.38.1<a class="anchor" href="#ndhmd4tex-0381" aria-label="링크">#</a></h2>
 <ul>
 <li>명시 표지 <code>&lt;!-- #이름 --&gt;</code> 바로 뒤가 제목이면 그 <strong>제목 줄만</strong> 태그한다(0.38.0 에서는 절 전체). 절 전체는 닫는 표지로 범위를 주거나 제목 글자·<code>{#id}</code> 로 부른다.</li>

@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0126-2027-01-01">0.1.26 (2027-01-01)</a></li>
 <li><a href="#0125-2026-12-30">0.1.25 (2026-12-30)</a></li>
 <li><a href="#0124-2026-12-28">0.1.24 (2026-12-28)</a></li>
 <li><a href="#0123-2026-12-21">0.1.23 (2026-12-21)</a></li>
@@ -64,6 +65,11 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0126-2027-01-01">0.1.26 (2027-01-01)<a class="anchor" href="#0126-2027-01-01" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.38.2~0.38.3 / ndhmd2html 0.17.1 을 따른다. 정보 문자열에 옵션이 붙은 코드 펜스(<code>```python title="a.py"</code>, <code>```{.r .numberLines}</code>, <code>```{r, echo=FALSE}</code>)를 펜스로 알아보고 언어 이름만 뽑아 <code>#raw(lang: …)</code> 에 준다. 이전에는 이런 여는 펜스를 못 알아봐 닫는 <code>```</code> 를 여는 펜스로 착각해 뒤의 문단이 코드로 말려 들어갔다. (0.38.2 의 포함·흐름·external 쪽 펜스 판정 수정은 ndhmd4tex 안의 일이라 따로 고칠 것이 없다.)</li>
+<li>확인: 옵션 붙은 파이썬·R·<code>c++</code> 펜스와 <code>{=typst}</code> 가 맞게 나오고 뒤 문단이 그대로 남는다. 기존 샘플 4개의 <code>.typ</code> 이 ndhmd4tex 0.38.1 과 0.38.3 에서 같다. 옛 ndhmd4tex(0.38.2 이전)에서는 예전처럼 동작한다.</li>
+</ul>
 <h2 id="0125-2026-12-30">0.1.25 (2026-12-30)<a class="anchor" href="#0125-2026-12-30" aria-label="링크">#</a></h2>
 <ul>
 <li>ndhmd4tex 0.38.0~0.38.1 / ndhmd2html 0.17.0 의 조건·반복·태그 포함을 따른다. 변환 앞머리에서 <code>nd.prepare_flow</code> 와 <code>nd.expand_flow</code> 를 불러 <code>:::{for}</code> <code>:::{if}</code> <code>:::{ifnot}</code> 를 풀고(포함된 파일 본문에도 적용된다), <code>{{파일#태그}}</code> 는 <code>nd.resolve_includes</code> 가 그대로 처리한다. <code>--define 이름=값</code> 옵션을 추가했고 front matter 의 <code>define:</code> 도 읽는다. 이전에는 <code>{{파일#=변수}}</code> 가 든 원고가 오류로 멈추고 <code>:::{if}</code> 는 일반 환경으로 남았다.</li>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd4tex 방언 사양서 — ndhmdSuite</title>
-<meta name="description" content="ndhmd4tex 0.38.1 기준 · ndhmarkdown 문법 전체">
+<meta name="description" content="ndhmd4tex 0.38.3 기준 · ndhmarkdown 문법 전체">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -131,7 +131,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd4tex 방언 사양서</h1>
-      <p class="doc-sub">ndhmd4tex 0.38.1 기준 · ndhmarkdown 문법 전체</p>
+      <p class="doc-sub">ndhmd4tex 0.38.3 기준 · ndhmarkdown 문법 전체</p>
     </div>
 
 <p>이 문서는 <code>ndhmd4tex.py</code>가 인식하는 markdown → LaTeX 변환 문법을 정리한 참조 가이드다. 표준 Pandoc markdown과 여러 지점에서 다르므로, 특히 <strong>따옴표</strong>, <strong>리스트 이어쓰기</strong>, <strong>설명 리스트(<code>::</code>)</strong>, <strong>커스텀 환경(<code>:::</code>)</strong> 부분은 꼭 확인하고 쓰는 것이 좋다.</p>
@@ -1105,6 +1105,7 @@ def f(x):
 <li>언어 태그가 <code>raw</code> / <code>tex</code> / <code>latex</code> → 내용을 <strong>그대로</strong>(가공 없이) 통과.</li>
 <li>언어 태그가 없거나 <code>text</code> / <code>verb</code> → <code>\begin{verbatim}...\end{verbatim}</code>.</li>
 <li>그 외 언어 태그 → <code>\begin{minted}{언어}...\end{minted}</code> (기본 <code>codeblock_template</code>; mapping.yaml로 다른 템플릿으로 바꿀 수 있음).</li>
+<li><strong>언어 뒤에 옵션이 붙어도 펜스로 인정한다</strong>(0.38.3). 정보 문자열에서 언어 이름만 쓰고 나머지는 아직 버린다: <code>python title="a.py"</code> → <code>python</code>, <code>{.python .numberLines}</code> → <code>python</code>, <code>{r, echo=FALSE}</code> → <code>r</code>. <code>c++</code>, <code>c#</code> 같은 이름도 된다. (<code>external</code>·<code>showexam</code> 펜스의 옵션은 따로 쓰인다.)</li>
 <li>인라인 코드 <code>`code`</code> 는 <code>\texttt{}</code>로 변환되며 내부 특수문자는 자동 이스케이프된다(백슬래시 포함).</li>
 <li><code>\`</code>(백슬래시+백틱)는 “백틱 그 자체”를 리터럴로 출력한다. 단, 이 이스케이프는 <strong>새 코드 스팬을 찾을 때만</strong> 적용되고, 이미 열린 스팬의 닫는 델리미터 쪽에는 적용되지 않는다 — 그래서 <code>`\\`</code>처럼 내용이 백슬래시로 끝나는 정상적인 코드 스팬(예: TeX 줄바꿈 명령을 보여줄 때)은 깨지지 않는다.</li>
 <li><strong>닫는 펜스 바로 다음 줄에 빈 줄 없이 글이 이어지면, 그 글은 반드시 줄이 갈려서 나온다</strong> — <code>\end{verbatim}</code> 등과 같은 줄에 붙지 않는다. 일부 verbatim류 패키지는 <code>\end{...}</code> 뒤에 오는 내용이 같은 줄에 있으면 그 환경이 바꿔 둔 catcode가 거기까지 번지므로, 이 줄 분리가 없으면 조판이 깨질 수 있다. 원문에 실제 빈 줄이 있으면(그래서 새 문단이면) 그 빈 줄도 그대로 유지된다 — 이건 “펜스 바로 다음 줄에 곧장 이어지는 경우”만 다루는 규칙이다.</li>

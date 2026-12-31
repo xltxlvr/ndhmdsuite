@@ -1,4 +1,4 @@
-# ndhmd2typst 0.1.25 (시제품)
+# ndhmd2typst 0.1.26 (시제품)
 
 ndhmd 원고를 Typst 로 바꾼다. `ndhmd2typst.py` 와 `ndhmd.typ` 를 `ndhmd4tex.py` 가 있는 폴더(저장소의 `script/`)에 둔다.
 
@@ -23,7 +23,7 @@ ndhmd 원고를 Typst 로 바꾼다. `ndhmd2typst.py` 와 `ndhmd.typ` 를 `ndhmd
 ## 꾸미기 (`원고_style.typ`)
 
     #import "ndhmd.typ": *
-    
+
     #let dotemph(body) = underline(body)        // 같은 이름을 다시 정의
     #let style(body) = {
       show: ndhmd-doc.with(paper: "a5", size: 9.5pt, linestretch: 1.3)
@@ -46,7 +46,7 @@ ndhmd 원고를 Typst 로 바꾼다. `ndhmd2typst.py` 와 `ndhmd.typ` 를 `ndhmd
     ```{=typst}
     #set text(fill: navy)
     ```
-    
+
     문장 안에서는 `#h(2em)`{=typst} 처럼 쓴다.
 
 - `{=typst}` 는 Typst 출력에만 그대로 들어가고, `ndhmd4tex` 는 통째로 버린다.

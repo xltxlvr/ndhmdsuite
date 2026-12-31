@@ -213,7 +213,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 5.8 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 5.9 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -615,9 +615,9 @@ $$
       </p>
       <div class="vers">
         <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.18</span></div>
-        <div class="ver"><b>ndhmd4tex</b><span class="n">0.38.1</span></div>
-        <div class="ver"><b>ndhmd2html</b><span class="n">0.17.0</span></div>
-        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.25</span></div>
+        <div class="ver"><b>ndhmd4tex</b><span class="n">0.38.3</span></div>
+        <div class="ver"><b>ndhmd2html</b><span class="n">0.17.1</span></div>
+        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.26</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
         <div class="ver"><b>hwpx2ndhmd</b><span class="n">0.1.0</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
@@ -636,11 +636,11 @@ $$
         <div class="box log">
           <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>0.38.3</i><span><span data-l="ko">오류 수정: 옵션이 붙은 코드 펜스(<code>```python title="a.py"</code> 등)가 글자로 찍히거나, 그 뒤의 <code>{{포함}}</code>이 풀리지 않던 문제 (ndhmd2html 0.17.1, 0.38.2–0.38.3)</span><span data-l="en">bug fix: code fences with options (e.g. <code>```python title="a.py"</code>) were printed as text, and <code>{{include}}</code> lines after them were not expanded (ndhmd2html 0.17.1, 0.38.2–0.38.3)</span></span></li>
+            <li><i>ndhmd2typst 0.1.26</i><span><span data-l="ko">옵션이 붙은 코드 펜스를 펜스로 알아보도록 고침</span><span data-l="en">code fences with options are now recognized</span></span></li>
             <li><i>0.38.1</i><span><span data-l="ko">파일의 일부만 포함(<code>{{파일#태그}}</code>), 반복 <code>:::{for}</code>, 조건 <code>:::{if}</code>·<code>--define</code>, 태그를 다는 <code>--autotag</code> 추가 (ndhmd2html 0.17.0, 0.38.0–0.38.1)</span><span data-l="en">include part of a file (<code>{{file#tag}}</code>), loops with <code>:::{for}</code>, conditions with <code>:::{if}</code> and <code>--define</code>, and tagging with <code>--autotag</code> (ndhmd2html 0.17.0, 0.38.0–0.38.1)</span></span></li>
             <li><i>ndhmd2typst 0.1.25</i><span><span data-l="ko">조건·반복·태그 포함을 ndhmd4tex과 같은 규칙으로 처리, <code>--define</code> 추가</span><span data-l="en">conditions, loops and tag includes now work as in ndhmd4tex; new <code>--define</code> option</span></span></li>
             <li><i>0.37.0</i><span><span data-l="ko"><code>external</code> 블록 사이의 값 주고받기(<code>{{=이름}}</code>), 펜스 옵션 <code>result=</code>·<code>echo=true</code>, 도구 정의의 <code>prelude</code>·<code>deps</code> 추가 (ndhmd2html 0.16.0)</span><span data-l="en">values can pass between <code>external</code> blocks and into the text (<code>{{=name}}</code>); new fence options <code>result=</code> and <code>echo=true</code>, and <code>prelude</code>/<code>deps</code> in tool definitions (ndhmd2html 0.16.0)</span></span></li>
-            <li><i>ndhmd2typst 0.1.24</i><span><span data-l="ko"><code>external</code> 블록과 <code>{{=변수}}</code> 지원. 실행하려면 <code>--external</code></span><span data-l="en">supports <code>external</code> blocks and <code>{{=variables}}</code>; running them needs <code>--external</code></span></span></li>
-            <li><i>0.36.3</i><span><span data-l="ko">오류 수정: 인라인 수식 <code>\(…\)</code> 안에 <code>)</code>가 있으면 글자로 찍히던 문제. <code>--lint</code> 오탐 두 가지도 고침 (0.36.2–0.36.3, ndhmd2html에도 적용)</span><span data-l="en">bug fix: inline math <code>\(…\)</code> containing <code>)</code> was printed as plain text; also two <code>--lint</code> false positives (0.36.2–0.36.3; applies to ndhmd2html too)</span></span></li>
           </ul>
         </div>
       </div>
@@ -650,7 +650,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 5.8 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 5.9 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·
