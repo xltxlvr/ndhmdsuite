@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#02119">0.21.19</a></li>
 <li><a href="#02118">0.21.18</a></li>
 <li><a href="#02117">0.21.17</a></li>
 <li><a href="#02116">0.21.16</a></li>
@@ -331,6 +332,10 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="02119">0.21.19<a class="anchor" href="#02119" aria-label="링크">#</a></h2>
+<ul>
+<li>고침: <code>```external tool=x</code>, <code>```python title="a.py"</code>, <code>```c++</code>처럼 정보 문자열에 옵션이나 기호가 붙은 코드 펜스를 못 알아보고 닫는 펜스를 여는 펜스로 착각해, 그 뒤의 <code>{{포함}}</code>이 서랍과 내보내기에서 빠지던 문제. 주석 판별과 문단 태그도 같이 고쳤다(ndhmd4tex 0.38.3과 같은 규칙).</li>
+</ul>
 <h2 id="02118">0.21.18<a class="anchor" href="#02118" aria-label="링크">#</a></h2>
 <ul>
 <li>고침: <code>{{파일#태그}}</code>·범위 포함으로 가져온 라벨을 라벨 날개와 상호참조 점검이 몰라, 참조하면 <strong>없는 라벨</strong>로 나오던 문제. 태그 구간의 라벨만 본다. 라벨 정의로 가기도 그 파일로 간다.</li>

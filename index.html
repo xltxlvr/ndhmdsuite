@@ -213,7 +213,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 5.9 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 5.10 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -614,7 +614,7 @@ $$
         <span data-l="en">Current versions and a short summary of recent changes. Full history (Korean): <a href="docs/ndhmdwriter-changelog.html">ndhmdwriter</a> · <a href="docs/ndhmd4tex-changelog.html">ndhmd4tex·ndhmd2html</a> · <a href="docs/ndhmd2typst-changelog.html">ndhmd2typst</a></span>
       </p>
       <div class="vers">
-        <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.18</span></div>
+        <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.19</span></div>
         <div class="ver"><b>ndhmd4tex</b><span class="n">0.38.3</span></div>
         <div class="ver"><b>ndhmd2html</b><span class="n">0.17.1</span></div>
         <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.26</span></div>
@@ -626,11 +626,11 @@ $$
         <div class="box log">
           <h3>ndhmdwriter</h3>
           <ul>
+            <li><i>0.21.19</i><span><span data-l="ko">오류 수정: 옵션이 붙은 코드 펜스(<code>```python title="a.py"</code> 등) 뒤의 <code>{{포함}}</code>이 서랍과 내보내기에서 빠지던 문제. 주석 판별과 문단 태그도 함께 고침</span><span data-l="en">bug fix: <code>{{include}}</code> lines after a code fence with options (e.g. <code>```python title="a.py"</code>) were missing from the drawer and from export; comment detection and paragraph tags are fixed too</span></span></li>
             <li><i>0.21.18</i><span><span data-l="ko"><code>도구 ▶ 문단 태그</code> 추가(태그 달기·일괄 달기·목록). <code>{{파일#태그}}</code>가 없는 포함으로 나오거나 그 안의 라벨이 없는 라벨로 나오던 문제를 고침 (0.21.17–0.21.18)</span><span data-l="en">new paragraph-tag menu (tag one, tag in bulk, list tags); fixed <code>{{file#tag}}</code> showing as a missing include and its labels showing as missing (0.21.17–0.21.18)</span></span></li>
             <li><i>0.21.16</i><span><span data-l="ko">오류 수정: 파일이 있는데도 <code>{{tex:파일}}</code>·범위 포함이 <b>없는 포함</b>으로 표시되던 문제. 서랍에서 장을 옮기거나 한 개 파일로 내보낼 때의 <code>{{tex:}}</code> 처리도 고침</span><span data-l="en">bug fix: <code>{{tex:file}}</code> and range includes were shown as missing even when the files existed; also fixed how <code>{{tex:}}</code> lines are handled when moving chapters in the drawer and when exporting to a single file</span></span></li>
             <li><i>0.21.15</i><span><span data-l="ko"><code>external</code> 도구의 도우미 파일을 서랍 <code>부속 파일</code>에서 열어 고침. <code>Typst PDF 열기</code> 추가, Typst 변환에서 <code>external</code> 블록이 실행되지 않던 문제를 고침 (0.21.13–0.21.15)</span><span data-l="en">helper files of <code>external</code> tools can be opened and edited from the drawer; new <code>Open Typst PDF</code>, and Typst conversion now runs <code>external</code> blocks (0.21.13–0.21.15)</span></span></li>
             <li><i>0.21.12</i><span><span data-l="ko">조각 그림 종류에 gnuplot 추가. tblrDoumi가 없으면 받을 곳을 알려 줌(macOS에서 "실행 중…"만 뜨던 문제를 고침) (0.21.11–0.21.12)</span><span data-l="en">gnuplot joins the snippet-figure types; a missing tblrDoumi now shows where to get it, fixing the macOS case that only said "running…" (0.21.11–0.21.12)</span></span></li>
-            <li><i>0.21.10</i><span><span data-l="ko"><code>설정 ▶ 컴파일 시 자동 저장</code>과 <code>저장하면 컴파일</code> 추가(둘 다 기본 꺼짐). 저장하면 컴파일할 때는 PDF를 처음 한 번만 열고 정방향 검색을 하지 않음 (0.21.8–0.21.10)</span><span data-l="en">new <code>auto-save on compile</code> and <code>compile on save</code> settings (both off by default); compile-on-save opens the PDF only once and skips forward search (0.21.8–0.21.10)</span></span></li>
           </ul>
         </div>
         <div class="box log">
@@ -650,7 +650,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 5.9 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 5.10 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·

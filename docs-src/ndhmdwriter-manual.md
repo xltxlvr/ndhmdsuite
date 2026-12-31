@@ -1,6 +1,6 @@
 ---
 title: ndhmdWriter 사용자 설명서 (참조편) — 초고
-author: ndhmdWriter 0.21.18 기준
+author: ndhmdWriter 0.21.19 기준
 toplevel: chapter
 setup: [articlelike.nmd,defaultnoto.nmd]
 classoption+: chapter
@@ -21,7 +21,6 @@ preamble+: |
   \setmonohangulfont{Noto Sans Mono CJK KR}
   \usepackage[a4]{fapapersize}
   \usepackage{extkswdash}
-  \usepackage{ninecolors}
   \AtBeginDocument{\chapterstyle{obmadsen}}
   \DeclareTblrTemplate{caption-tag}{default}{}
   \DeclareTblrTemplate{caption-sep}{default}{}
