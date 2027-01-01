@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#02121">0.21.21</a></li>
 <li><a href="#02120">0.21.20</a></li>
 <li><a href="#02119">0.21.19</a></li>
 <li><a href="#02118">0.21.18</a></li>
@@ -333,6 +334,12 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="02121">0.21.21<a class="anchor" href="#02121" aria-label="링크">#</a></h2>
+<ul>
+<li><code>:::{for}</code>(ndhmd4tex 0.39)나 external <code>deps:</code> 가 읽는 표 파일(<code>.csv</code> <code>.tsv</code> <code>.xlsx</code> <code>.xlsm</code>)을 서랍 <code>부속 파일</code> 에 보인다. CSV·TSV 는 편집창에서 고치고, 엑셀 파일은 시트별 읽기 전용 표로 훑어본 뒤 엑셀로 연다.</li>
+<li>BOM 이 있었거나 CP949 였던 CSV·TSV 는 저장할 때 BOM 을 붙인다.</li>
+<li>고침: 작업공간 zip 이 최상위의 표 파일과 external 도구 파일을 "알 수 없는 종류" 로 빼던 문제.</li>
+</ul>
 <h2 id="02120">0.21.20<a class="anchor" href="#02120" aria-label="링크">#</a></h2>
 <ul>
 <li>고침: ndhmd2typst 0.1.28 부터 남는 <strong>직접 고친 <code>ndhmd.typ</code></strong> 을 <code>Typst 산출물 지우기…</code> 가 함께 지우고 작업공간 zip 이 빼던 문제. 변환기의 표식으로 가려, 손대지 않은 사본만 산출물로 본다. 고쳤거나 표식이 없는 파일은 따로 체크한 때만 지우고 zip 에는 넣는다. 서랍 설명과 설명서도 맞췄다.</li>
