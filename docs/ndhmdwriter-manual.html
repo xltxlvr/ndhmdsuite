@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmdWriter 설명서 (참조편) — ndhmdSuite</title>
-<meta name="description" content="ndhmdWriter 0.21.19 기준 · 메뉴와 화면 순서로 적은 기능 사전">
+<meta name="description" content="ndhmdWriter 0.21.20 기준 · 메뉴와 화면 순서로 적은 기능 사전">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -148,7 +148,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmdWriter 설명서 (참조편)</h1>
-      <p class="doc-sub">ndhmdWriter 0.21.19 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
+      <p class="doc-sub">ndhmdWriter 0.21.20 기준 · 메뉴와 화면 순서로 적은 기능 사전</p>
     </div>
 <h1 id="ch-about"><span class="secnum">1</span> 이 설명서에 대하여<a class="anchor" href="#ch-about" aria-label="링크">#</a></h1>
 <p>이 설명서는 <strong><em>ndhmdWriter</em></strong>의 <strong>참조편</strong>이다. 처음 쓰는 사람을 안내하는 글이 아니라, 앱이 가진 기능을 메뉴 순서와 화면 구성에 맞추어 빠짐없이 적은 사전이다. “왜 이렇게 만들었는가”는 별도의 안내문(<em>무엇을 위해 만들었는가</em>)이 다루고, 이 글은 “무엇이 어떻게 동작하는가”만 적는다.</p>
@@ -423,7 +423,7 @@
 <li><strong>컴파일이 끝나면(성공이든 실패든) 서랍을 한 번 갱신한다.</strong> 그래서 파일이 새로 생기면 곧바로 구역이 나타난다. 이번 컴파일 중에 새로 만들어졌거나 고쳐진 파일이 있으면 상태표시줄에 <code>·  ⚠ 서랍 ▶ 컴파일 참고: 이름</code>이 덧붙는다(서랍이 닫혀 있으면 <code>⚠ 이름 생김</code>). 이전 컴파일에서 남은 채 이번에 건드려지지 않은 파일은 구역에는 보이지만 상태표시줄에는 알리지 않는다.</li>
 <li><strong>내용을 본다.</strong> 항목을 <strong>한 번 클릭</strong>하면 편집창에 띄우지 않고 별도 창으로 내용을 훑어본다(<a class="ref ref-ref" href="#sec-peek">7.16</a>절, 읽기 전용). 우클릭: <code>훑어보기…</code> · <code>시스템 편집기로 열기</code> · <code>파일명 복사</code> · <code>탐색기에서 보기</code> · <code>삭제…</code>(확인 뒤 삭제, 다음 컴파일에서 필요하면 다시 만들어진다).</li>
 <li><strong><code>.sty</code>·<code>.cls</code>와 “컴파일되지 않은 <code>.tex</code>”도 이 구역에 보인다</strong>(0.4.119, <code>.cls</code>는 0.5beta12). 작업공간 <strong>최상위</strong>의 모든 <code>.sty</code>·<code>.cls</code> 파일, 그리고 같은 이름의 원고(<code>.md</code> <code>.nmd</code> <code>.mmd</code> <code>.txt</code>)도 같은 이름의 <code>.pdf</code>도 없는 <code>.tex</code>(손으로 쓴 조각이나 남의 tex)가 항목으로 나온다. 원고에서 변환된 <code>.tex</code>나 컴파일해서 <code>.pdf</code>가 있는 <code>.tex</code>는 나오지 않는다. 구역 머리글의 <code>⚠</code>와 경고색은 컴파일 참고 파일이 있을 때만 붙는다. 이 파일들의 우클릭은 <code>훑어보기…</code> · <code>시스템 편집기로 열기</code>(그 확장자에 연결된 프로그램) · <code>파일명 복사</code> · <code>탐색기에서 보기</code>이며, 사용자의 파일이므로 앱에서 지우는 항목은 없다(<code>삭제…</code>는 <code>ksruncltex_missingchar.txt</code>에만 있다).</li>
-<li><strong>Typst <code>.typ</code>도 이 구역에 보인다</strong>(0.15.6). 작업공간 <strong>최상위</strong>의 <code>.typ</code> 중 사람이 고치는 것 — <code>&lt;원고&gt;-typst_style.typ</code>(꾸밈 파일)과 직접 둔 공용 스타일(<code>mybook.typ</code> 등) — 이 나온다. 변환할 때마다 새로 쓰는 <code>ndhmd.typ</code>(기본 함수 정의; 고치지 않는다, 0.16.2부터 보인다)도 나온다. 같은 이름의 원고가 있는 <code>&lt;원고&gt;-typst.typ</code>(변환 결과)만 <code>.tex</code> 산출물처럼 나오지 않는다. Typst 변환이 끝나면 서랍이 저절로 다시 읽혀 새로 생긴 <code>ndhmd.typ</code>·꾸밈 파일이 바로 보인다. 우클릭 메뉴와 <code>삭제…</code> 없음은 <code>.sty</code>와 같고, 편집창에서 직접 편집하지는 않는다(Typst 문법은 칠하지 않는다). 작업공간 청소는 Typst 산출물을 다루지 않는다(지우기는 <code>Typst 산출물 지우기…</code>, <a class="ref ref-ref" href="#sec-typst">8.6</a>절).</li>
+<li><strong>Typst <code>.typ</code>도 이 구역에 보인다</strong>(0.15.6). 작업공간 <strong>최상위</strong>의 <code>.typ</code> 중 사람이 고치는 것 — <code>&lt;원고&gt;-typst_style.typ</code>(꾸밈 파일)과 직접 둔 공용 스타일(<code>mybook.typ</code> 등) — 이 나온다. <code>ndhmd.typ</code>(변환기가 놓는 기본 함수 정의, 0.16.2부터 보인다)도 나온다. ndhmd2typst 0.1.28부터 이 파일은 손대지 않은 사본만 새 판으로 바뀌고, 고친 것은 그대로 남아 쓰인다. 같은 이름의 원고가 있는 <code>&lt;원고&gt;-typst.typ</code>(변환 결과)만 <code>.tex</code> 산출물처럼 나오지 않는다. Typst 변환이 끝나면 서랍이 저절로 다시 읽혀 새로 생긴 <code>ndhmd.typ</code>·꾸밈 파일이 바로 보인다. 우클릭 메뉴와 <code>삭제…</code> 없음은 <code>.sty</code>와 같고, 편집창에서 직접 편집하지는 않는다(Typst 문법은 칠하지 않는다). 작업공간 청소는 Typst 산출물을 다루지 않는다(지우기는 <code>Typst 산출물 지우기…</code>, <a class="ref ref-ref" href="#sec-typst">8.6</a>절).</li>
 <li>컴파일 참고 파일은 이름이 <code>ksruncltex_missingchar.txt</code>인 작업공간 <strong>최상위</strong> 파일만 해당한다. 같은 이름이 하위 폴더에 있으면 그 폴더 구역에서 보인다. 파일 내용의 형식은 앱이 해석하지 않는다(있는 그대로 보여 준다).</li>
 </ul>
 <h3 id="sec-drawer-filter"><span class="secnum">3.3.4</span> 거르기<a class="anchor" href="#sec-drawer-filter" aria-label="링크">#</a></h3>
@@ -1467,13 +1467,13 @@
 <p><code>컴파일</code> 메뉴의 <code>책을 Typst 파일로 변환</code>과 <code>책을 Typst 거쳐 PDF로 변환</code>(0.15.5)이 ndhmd2typst 시제품(0.1.1)을 한 번 돌린다. 이 변환기는 ndhmd4tex가 겨냥하는 섬세한 출판 수준을 내는 도구가 아니라, 원고를 Typst로 컴파일할 수 있는 <code>.typ</code> 파일로 내주는 데 뜻이 있다. HTML 변환과 마찬가지로 TeX 조판과 모양이 같지는 않다.</p>
 <ul>
 <li><strong>책 전체만.</strong> 책 루트(포함을 모두 펼침)를 변환한다. 시제품은 <code>--inherit-meta</code> 같은 옵션을 받지 않아 <code>이 파일만</code> 변환은 두지 않았다. 옵션 창도 없다.</li>
-<li><strong>결과 이름.</strong> <code>&lt;원고&gt;-typst.typ</code>(PDF까지 하면 <code>&lt;원고&gt;-typst.pdf</code>)로 원고 옆에 만든다. 이름을 따로 잡은 것은 TeX 컴파일이 만든 <code>&lt;원고&gt;.pdf</code>를 덮어쓰지 않으려는 것이다. 같은 자리에 <code>ndhmd.typ</code>(기본 함수)와, 처음 한 번만 만드는 <code>&lt;원고&gt;-typst_style.typ</code>(꾸밈. 용지·글자 크기·행간은 여기서 고친다)도 생긴다.</li>
+<li><strong>결과 이름.</strong> <code>&lt;원고&gt;-typst.typ</code>(PDF까지 하면 <code>&lt;원고&gt;-typst.pdf</code>)로 원고 옆에 만든다. 이름을 따로 잡은 것은 TeX 컴파일이 만든 <code>&lt;원고&gt;.pdf</code>를 덮어쓰지 않으려는 것이다. 같은 자리에 <code>ndhmd.typ</code>(기본 함수. 0.1.28부터 끝에 표식이 붙는다)와, 처음 한 번만 만드는 <code>&lt;원고&gt;-typst_style.typ</code>(꾸밈. 용지·글자 크기·행간은 여기서 고친다)도 생긴다.</li>
 <li><strong>PDF.</strong> 끝나면 시스템 PDF 뷰어로 연다. 파이썬에 <code>typst</code> 패키지(<code>pip install typst</code>)가 필요하고, 처음 컴파일할 때 mitex 패키지를 내려받으므로 인터넷이 필요하다.</li>
 <li><strong><code>external</code> 블록</strong>(0.21.14). TeX·HTML 변환과 같이, 실행이 필요해 실패하면 물어보고 <code>--external</code>을 붙여 다시 돌린다(<a class="ref ref-ref" href="#sec-external">7.14</a>절). 환경설정에서 <code>항상 허용</code>을 켜면 처음부터 붙인다. <code>--external</code>을 아는 판의 ndhmd2typst가 필요하다(0.1.24에서 확인).</li>
 <li><strong>알림.</strong> 변환기가 안 되는 기능(문헌, raw LaTeX, <code>tabular</code>/<code>tblr</code>, TikZ 등)을 만나면 <code>경고:</code>를 내며, 끝난 뒤 콘솔 창으로 보인다. 실패하면 오류가 그대로 보인다.</li>
 <li>변환기는 PATH → ndhmd4tex가 있는 폴더 순으로 찾고, 못 찾으면 위치를 묻는다. PDF↔원고 찾기와 조판 미리보기는 TeX 쪽 전용이다.</li>
 <li><strong>Typst PDF 열기</strong>(0.21.13, <code>컴파일 ▶ Typst PDF 열기</code>). 이미 만든 <code>&lt;원고&gt;-typst.pdf</code>가 있으면 <strong>다시 변환하지 않고</strong> 시스템 PDF 뷰어로 연다. 그래서 원고를 그 뒤에 고쳤으면 예전 내용이 보인다. 없으면 <code>책을 Typst 거쳐 PDF로 변환</code>을 하고 성공하면 연다.</li>
-<li><strong>지우고 다시 변환(<code>컴파일 ▶ Typst 산출물 지우기…</code>, 0.16.2).</strong> 변환기를 고치거나 시험할 때 깨끗한 상태에서 다시 돌리려고 만든 것이다. 이 책(원고)에서 변환이 만든 파일 가운데 <strong>지금 있는 것</strong>을 나열하고 지운다: <code>ndhmd.typ</code>, <code>&lt;원고&gt;-typst.typ</code>, <code>&lt;원고&gt;-typst.pdf</code>. 꾸밈 파일 <code>&lt;원고&gt;-typst_style.typ</code>은 처음 한 번만 만들고 사람이 고치는 것이라 <strong>체크 상자를 켠 때만</strong> 함께 지우며(기본은 끔), 지우면 다음 변환 때 변환기가 새 뼈대를 만든다. 단추는 <code>지우기</code>, <code>지우고 다시 변환(PDF)</code>(지운 뒤 곧바로 <code>Typst 거쳐 PDF로 변환</code>), 취소이며 기본은 취소이다. 휴지통 없이 영구 삭제이고, PDF 뷰어가 파일을 잡고 있어 못 지우면 지우지 못한 파일을 알려 준다. 다른 책의 산출물·직접 둔 공용 스타일·<code>--style</code>로 복사해 온 파일은 건드리지 않는다.</li>
+<li><strong>지우고 다시 변환(<code>컴파일 ▶ Typst 산출물 지우기…</code>, 0.16.2).</strong> 변환기를 고치거나 시험할 때 깨끗한 상태에서 다시 돌리려고 만든 것이다. 이 책(원고)에서 변환이 만든 파일 가운데 <strong>지금 있는 것</strong>을 나열하고 지운다: <code>&lt;원고&gt;-typst.typ</code>, <code>&lt;원고&gt;-typst.pdf</code>, 그리고 변환기가 놓은 그대로인 <code>ndhmd.typ</code>. 꾸밈 파일 <code>&lt;원고&gt;-typst_style.typ</code>은 처음 한 번만 만들고 사람이 고치는 것이라 <strong>체크 상자를 켠 때만</strong> 함께 지우며(기본은 끔), 지우면 다음 변환 때 변환기가 새 뼈대를 만든다. 직접 고쳤거나 표식이 없는 <code>ndhmd.typ</code>도 따로 있는 체크 상자를 켠 때만 지운다(0.21.20). ndhmd2typst 0.1.27 이전에 생긴 사본은 표식이 없으므로, 새 판의 기본값을 받으려면 한 번 체크해 지운다. 단추는 <code>지우기</code>, <code>지우고 다시 변환(PDF)</code>(지운 뒤 곧바로 <code>Typst 거쳐 PDF로 변환</code>), 취소이며 기본은 취소이다. 휴지통 없이 영구 삭제이고, PDF 뷰어가 파일을 잡고 있어 못 지우면 지우지 못한 파일을 알려 준다. 다른 책의 산출물·직접 둔 공용 스타일·<code>--style</code>로 복사해 온 파일은 건드리지 않는다.</li>
 </ul>
 <h2 id="sec-convert"><span class="secnum">8.7</span> 변환·덤프·.tex 열기<a class="anchor" href="#sec-convert" aria-label="링크">#</a></h2>
 <ul>
@@ -1579,7 +1579,7 @@
 <p><strong>[파일 ▶ 내보내기 ▶ 작업공간을 zip으로 묶기…]</strong>(0.17.0)는 작업공간 <strong>전체</strong>에서 <strong>원고 자체</strong>만 골라 zip 하나로 묶는다. 공동 저자에게 보내거나 백업하거나 다른 컴퓨터로 옮길 때 쓴다. 시작 전에 저장하지 않은 원고를 확인하고, 창에서 들어갈 것과 빠질 것을 먼저 보여 준 뒤 <code>저장 위치 고르기…</code>로 넘어간다. 저장 위치는 <strong>항상 묻는다</strong>(기본은 작업공간의 부모 폴더 — 작업공간 안에 남기고 싶으면 직접 고른다). zip 안은 작업공간 폴더 이름 아래에 담기므로 풀 때 파일이 흩어지지 않는다.</p>
 <ul>
 <li><strong>들어가는 것</strong>: 원고, 부속 파일(<code>.yaml</code> <code>.yml</code> <code>.bib</code>), <code>.sty</code> <code>.cls</code>, 같은 이름의 원고가 없는 <code>.tex</code>, 변환 결과가 아닌 <code>.typ</code>(사람이 고치는 <code>…-typst_style.typ</code> 포함), 최상위의 그림류(<code>.png</code> <code>.jpg</code> <code>.svg</code> <code>.pdf</code> 등), <strong>하위 폴더 안의 파일 전부</strong>(숨김·산출물 제외).</li>
-<li><strong>빠지는 것</strong>: 점으로 시작하는 파일·폴더, 컴파일 부산물(<code>.aux</code> <code>.log</code> <code>.bbl</code> <code>.synctex.gz</code> <code>.nmdsync</code> 등), 원고와 같은 이름의 <code>.tex</code> <code>.pdf</code> <code>.html</code>과 <code>-thebib.tex</code> <code>-typst.*</code>(변환 결과 — <strong>완성 PDF도 빠진다</strong>), <code>ndhmd.typ</code>, <code>_build</code> <code>_images</code> <code>_external</code> <code>_export</code>, 알 수 없는 종류의 최상위 파일(예: <code>.docx</code>), 기존 zip 파일.</li>
+<li><strong>빠지는 것</strong>: 점으로 시작하는 파일·폴더, 컴파일 부산물(<code>.aux</code> <code>.log</code> <code>.bbl</code> <code>.synctex.gz</code> <code>.nmdsync</code> 등), 원고와 같은 이름의 <code>.tex</code> <code>.pdf</code> <code>.html</code>과 <code>-thebib.tex</code> <code>-typst.*</code>(변환 결과 — <strong>완성 PDF도 빠진다</strong>), 변환기가 놓은 그대로인 <code>ndhmd.typ</code>(고쳤거나 표식이 없는 것은 넣는다), <code>_build</code> <code>_images</code> <code>_external</code> <code>_export</code>, 알 수 없는 종류의 최상위 파일(예: <code>.docx</code>), 기존 zip 파일.</li>
 <li><strong>선택</strong>(기본 꺼짐): <code>.ndhmd</code>(Writer의 메모·태그·시놉시스·약어 슬롯이 사는 곳 — 점 폴더라 기본으로 빠진다. 백업이나 이사에는 켠다), <code>_assets</code>(자료 창고).</li>
 <li><strong>작업공간 밖을 가리키는 참조</strong>(<code>../figs/</code>, 절대 경로 등 — 그림, <code>graphicspath:</code>, <code>setup:</code>)는 담을 수 없으므로 <strong>경고만</strong> 한다. 원고를 고치지는 않는다.</li>
 <li>파일 이름은 <strong>NFC</strong>로 통일해 담는다(macOS의 한글 이름이 Windows에서 자모로 갈라져 보이지 않게). 같은 이름의 <code>.tex</code> 옆 <code>.pdf</code>는 조각 그림일 수 있어 포함한다.</li>

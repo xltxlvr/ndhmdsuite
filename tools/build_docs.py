@@ -33,13 +33,13 @@ DOCS = [
          title="빠른 시작", sub="ndhmdSuite 설치부터 첫 PDF까지",
          group="start", number=False),
     dict(slug="ndhmdwriter-manual", src="ndhmdwriter-manual.md", kind="ndhmd",
-         title="ndhmdWriter 설명서 (참조편)", sub="ndhmdWriter 0.21.19 기준 · 메뉴와 화면 순서로 적은 기능 사전",
+         title="ndhmdWriter 설명서 (참조편)", sub="ndhmdWriter 0.21.20 기준 · 메뉴와 화면 순서로 적은 기능 사전",
          group="ref", number=True, tblr=True),
     dict(slug="ndhmd4tex-dialect-guide", src="ndhmd4tex-dialect-guide.md", kind="ndhmd",
-         title="ndhmd4tex 방언 사양서", sub="ndhmd4tex 0.38.3 기준 · ndhmarkdown 문법 전체",
+         title="ndhmd4tex 방언 사양서", sub="ndhmd4tex 0.38.5 기준 · ndhmarkdown 문법 전체",
          group="ref", number=False),
     dict(slug="ndhmd2typst-guide", src="ndhmd2typst-guide.md", kind="gfm",
-         title="ndhmd2typst 사용법", sub="ndhmd2typst 0.1.26 (시제품) · ndhmd 원고를 Typst 로",
+         title="ndhmd2typst 사용법", sub="ndhmd2typst 0.1.28 (시제품) · ndhmd 원고를 Typst 로",
          group="ref", number=False),
     dict(slug="ndhmdwriter-changelog", src="ndhmdwriter-changelog.md", kind="gfm",
          title="ndhmdwriter 변경 이력", sub="최신 항목이 위에 있습니다",
@@ -240,6 +240,18 @@ def pdf_figures_to_png(md, srcdir):
         return f"{m.group(1)}{png})" if (srcdir / png).is_file() else m.group(0)
 
     return re.sub(r"(!\[[^\]\n]*\]\()([^)\s]+\.pdf)\)", rep, md)
+
+
+def link_typst_changelog(md):
+    """원본의 "변경 내역은 `CHANGELOG.md`." 줄을 사이트의 변경 이력 링크로 바꾼다.
+
+    원본은 ndhmd4tex 저장소에서 복사해 올 때마다 파일 이름 표기로 돌아온다.
+    """
+    md, n = re.subn(r"^(- 변경 내역은 ).*(?:CHANGELOG\.md|ndhmd2typst-changelog).*$",
+                    r"\1[ndhmd2typst 변경 이력](./ndhmd2typst-changelog.html).", md, flags=re.M)
+    if not n:
+        print('  주의: "변경 내역은" 줄을 찾지 못해 변경 이력 링크를 넣지 않았다')
+    return md
 
 
 def uncomment_missing_figure(md, srcdir):
@@ -495,6 +507,8 @@ def main():
                     print(f"  tblr 표 {n}개를 파이프 표로 바꿨다")
                 body = run_ndhmd(cmd, md, spec, tmp)
             else:
+                if spec["slug"] == "ndhmd2typst-guide":
+                    md = link_typst_changelog(md)
                 body = run_gfm(md)
             body, heads = postprocess(body, spec)
             toc = build_toc(heads)

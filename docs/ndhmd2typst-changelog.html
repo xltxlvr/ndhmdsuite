@@ -29,6 +29,8 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0128-2027-01-01">0.1.28 (2027-01-01)</a></li>
+<li><a href="#0127-2027-01-01">0.1.27 (2027-01-01)</a></li>
 <li><a href="#0126-2027-01-01">0.1.26 (2027-01-01)</a></li>
 <li><a href="#0125-2026-12-30">0.1.25 (2026-12-30)</a></li>
 <li><a href="#0124-2026-12-28">0.1.24 (2026-12-28)</a></li>
@@ -65,6 +67,17 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0128-2027-01-01">0.1.28 (2027-01-01)<a class="anchor" href="#0128-2027-01-01" aria-label="링크">#</a></h2>
+<ul>
+<li>원고 폴더에 남은 옛 <code>ndhmd.typ</code> 를 새 변환기가 계속 쓰던 문제를 고쳤다. README 는 "매번 덮어쓴다"고 했으나 실제로는 원고 폴더의 사본을 먼저 찾아 쓰기 때문에 한 번 생긴 사본이 갱신되지 않았다. 이제 변환기가 놓는 사본 끝에 내용 해시가 든 표식(<code>@ndhmd2typst-managed</code>)을 붙이고, 표식이 맞는(고치지 않은) 사본은 새 판으로 바꾼다. 고친 파일과 표식 없는 파일(<code>--init-setup</code> 으로 꺼낸 것, 0.1.27 이전 사본)은 사용자 파일로 보아 보존하고, 표식 없는 파일의 <code>ndhmd-typ-version</code> 이 내장본과 다르면 알림을 낸다. 0.1.27 이전에 생긴 사본은 표식이 없어 한 번은 지워야 한다.</li>
+<li>확인: 처음 변환 → 표식 붙은 사본, 옛 판으로 바꾼 사본 → 새 판으로 갱신, 한 줄 고친 사본 → 보존, 표식 없는 옛 판 → 보존하고 알림.</li>
+<li><code>ndhmd.typ</code> 머리말의 설명을 실제 동작에 맞게 고쳤다.</li>
+</ul>
+<h2 id="0127-2027-01-01">0.1.27 (2027-01-01)<a class="anchor" href="#0127-2027-01-01" aria-label="링크">#</a></h2>
+<ul>
+<li>환경의 속성을 <code>title</code> 만이 아니라 모두 Typst 함수의 이름 붙은 인자로 넘긴다(<code>author: "…"</code>, <code>price: "1200"</code>). 사용자 정의 환경(<code>&lt;원고&gt;_style.typ</code> 의 <code>env-이름</code>)이 속성을 바로 받으므로 우회 블록이 필요 없다. <code>raw</code> <code>place</code> <code>align</code> <code>widest</code> <code>label</code> <code>caption</code> <code>dblfloat</code> 는 넘기지 않는다. 내장 환경 함수(<code>ndhmd.typ</code>)는 <code>..extra</code> 를 받아 모르는 속성을 무시한다. 예전 ndhmd.typ 가 작업 폴더에 남아 있으면 내장 환경에는 속성을 넘기지 않고 경고한다.</li>
+<li>확인: 사용자 환경 <code>book</code>(title·author·price·note)이 PDF 에 모두 나오고 <code>quote author=…</code> <code>theorem level=…</code> 도 컴파일된다. 예전 ndhmd.typ 에서는 경고하고 속성 없이 컴파일된다. 기존 샘플 4개의 <code>.typ</code> 이 그대로다. 값에 따옴표가 섞인 속성(<code>note='… "안" …'</code>)은 ndhmd4tex 의 <code>parse_attrs</code> 가 먼저 잘라 버리므로 바깥 따옴표를 하나로 통일해 쓴다.</li>
+</ul>
 <h2 id="0126-2027-01-01">0.1.26 (2027-01-01)<a class="anchor" href="#0126-2027-01-01" aria-label="링크">#</a></h2>
 <ul>
 <li>ndhmd4tex 0.38.2~0.38.3 / ndhmd2html 0.17.1 을 따른다. 정보 문자열에 옵션이 붙은 코드 펜스(<code>```python title="a.py"</code>, <code>```{.r .numberLines}</code>, <code>```{r, echo=FALSE}</code>)를 펜스로 알아보고 언어 이름만 뽑아 <code>#raw(lang: …)</code> 에 준다. 이전에는 이런 여는 펜스를 못 알아봐 닫는 <code>```</code> 를 여는 펜스로 착각해 뒤의 문단이 코드로 말려 들어갔다. (0.38.2 의 포함·흐름·external 쪽 펜스 판정 수정은 ndhmd4tex 안의 일이라 따로 고칠 것이 없다.)</li>

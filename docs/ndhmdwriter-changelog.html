@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#02120">0.21.20</a></li>
 <li><a href="#02119">0.21.19</a></li>
 <li><a href="#02118">0.21.18</a></li>
 <li><a href="#02117">0.21.17</a></li>
@@ -332,6 +333,10 @@
     </div>
 <h1 id="changelog">CHANGELOG<a class="anchor" href="#changelog" aria-label="링크">#</a></h1>
 <p>버전은 <code>__version__</code> 하나로 관리한다(파일 맨 위). 수정이 있을 때마다 마지막 자리(patch)를 하나씩 올린다. 최신 항목이 위에 온다.</p>
+<h2 id="02120">0.21.20<a class="anchor" href="#02120" aria-label="링크">#</a></h2>
+<ul>
+<li>고침: ndhmd2typst 0.1.28 부터 남는 <strong>직접 고친 <code>ndhmd.typ</code></strong> 을 <code>Typst 산출물 지우기…</code> 가 함께 지우고 작업공간 zip 이 빼던 문제. 변환기의 표식으로 가려, 손대지 않은 사본만 산출물로 본다. 고쳤거나 표식이 없는 파일은 따로 체크한 때만 지우고 zip 에는 넣는다. 서랍 설명과 설명서도 맞췄다.</li>
+</ul>
 <h2 id="02119">0.21.19<a class="anchor" href="#02119" aria-label="링크">#</a></h2>
 <ul>
 <li>고침: <code>```external tool=x</code>, <code>```python title="a.py"</code>, <code>```c++</code>처럼 정보 문자열에 옵션이나 기호가 붙은 코드 펜스를 못 알아보고 닫는 펜스를 여는 펜스로 착각해, 그 뒤의 <code>{{포함}}</code>이 서랍과 내보내기에서 빠지던 문제. 주석 판별과 문단 태그도 같이 고쳤다(ndhmd4tex 0.38.3과 같은 규칙).</li>

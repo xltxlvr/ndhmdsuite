@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.26 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.28 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -33,7 +33,10 @@
 <li><a href="#만들어지는-파일">만들어지는 파일</a></li>
 <li><a href="#꾸미기-원고_styletyp">꾸미기 (원고_style.typ)</a></li>
 <li><a href="#raw-typst-typst">raw Typst ({=typst})</a></li>
-<li><a href="#되는-것">되는 것</a></li>
+<li><details><summary><a href="#되는-것">되는 것</a></summary><ul>
+<li><a href="#ndhmdtyp-의-갱신-0128">ndhmd.typ 의 갱신 (0.1.28)</a></li>
+</ul></details></li>
+<li><a href="#환경-속성-넘기기-0127">환경 속성 넘기기 (0.1.27)</a></li>
 <li><a href="#조건반복태그-포함-0125">조건·반복·태그 포함 (0.1.25)</a></li>
 <li><a href="#external-0124">external (0.1.24)</a></li>
 <li><a href="#아직-안-되는-것">아직 안 되는 것</a></li>
@@ -52,9 +55,9 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.26 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.28 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0126-시제품">ndhmd2typst 0.1.26 (시제품)<a class="anchor" href="#ndhmd2typst-0126-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0128-시제품">ndhmd2typst 0.1.28 (시제품)<a class="anchor" href="#ndhmd2typst-0128-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -80,7 +83,7 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <tr>
 <td><code>ndhmd.typ</code></td>
 <td>기본 함수 정의</td>
-<td>매번</td>
+<td>변환기가 놓은 그대로면 매번 새 판으로 바꾼다. 직접 고친 것은 그대로 둔다</td>
 </tr>
 <tr>
 <td><code>원고_style.typ</code></td>
@@ -120,6 +123,10 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 </ul>
 <h2 id="되는-것">되는 것<a class="anchor" href="#되는-것" aria-label="링크">#</a></h2>
 <p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, 설명 리스트와 긴 설명(<code>:::{description}</code>), 머릿표 목록(<code>:::{enumerate}</code>, <code>:::{itemize}</code>), <code>{{포함}}</code>, <code>external</code> 블록과 <code>{{=변수}}</code>(아래 "external"), 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
+<h3 id="ndhmdtyp-의-갱신-0128">ndhmd.typ 의 갱신 (0.1.28)<a class="anchor" href="#ndhmdtyp-의-갱신-0128" aria-label="링크">#</a></h3>
+<p>변환기가 놓는 <code>ndhmd.typ</code> 끝에는 <code>// @ndhmd2typst-managed sha256=…</code> 표식이 붙는다. 변환할 때 이 표식이 내용과 맞으면(고치지 않은 사본) 새 판으로 바꾸고, 내용을 고쳤거나 표식이 없으면(<code>--init-setup</code> 으로 꺼낸 것, 예전 사본) 사용자 파일로 보아 그대로 둔다. 표식 없는 파일의 판(<code>ndhmd-typ-version</code>)이 내장본과 다르면 알림을 낸다. 낡은 사본을 새로 받으려면 그 파일을 지우고 다시 변환한다.</p>
+<h2 id="환경-속성-넘기기-0127">환경 속성 넘기기 (0.1.27)<a class="anchor" href="#환경-속성-넘기기-0127" aria-label="링크">#</a></h2>
+<p><code>:::{환경 title="…" author="…" price=1200}</code> 의 속성을 모두 그 환경의 Typst 함수에 이름 붙은 인자로 넘긴다. <code>title</code> 은 종전처럼 내용(<code>title: [..]</code>)이고 나머지는 문자열이다(<code>author: "…", price: "1200"</code>). 그래서 <code>_style.typ</code> 에서 <code>#let env-book(title: none, author: none, price: none, body) = …</code> 처럼 정의하면 속성이 그대로 들어오고 우회 블록이 필요 없다. LaTeX 쪽은 템플릿, HTML 은 <code>data-*</code> 로 받는 것과 같은 뜻이다. 조판 전용 속성(<code>raw</code> <code>place</code> <code>align</code> <code>widest</code> <code>label</code> <code>caption</code> <code>dblfloat</code>)은 넘기지 않는다. 속성 이름은 Typst 식별자여야 한다. 인자를 받지 않는 함수에 넘기면 Typst 가 "unexpected argument" 로 알려 주므로 정의에 <code>..extra</code> 를 두면 된다. 내장 환경(<code>env-quote</code> 등)은 새 ndhmd.typ 에서 <code>..extra</code> 를 받는다. 작업 폴더에 예전 ndhmd.typ 가 남아 있으면 내장 환경에는 속성을 넘기지 않고 경고한다(파일을 지우고 다시 변환).</p>
 <h2 id="조건반복태그-포함-0125">조건·반복·태그 포함 (0.1.25)<a class="anchor" href="#조건반복태그-포함-0125" aria-label="링크">#</a></h2>
 <p>ndhmd4tex 0.38.0 의 <code>:::{if 이름=값}</code>, <code>:::{ifnot …}</code>, <code>:::{for 변수 in 값목록}</code>, <code>{{파일#태그}}</code>(파일의 일부만 포함)를 ndhmd4tex·ndhmd2html 과 같은 규칙으로 푼다. 값은 front matter 의 <code>define:</code> 이나 <code>--define 이름=값</code> 으로 주고(여러 번 가능, 명령줄이 우선) <code>{{=이름}}</code> 으로도 쓴다. 태그 목록을 보거나 표지를 다는 <code>--list-tags</code> <code>--autotag</code> 는 ndhmd4tex 쪽 도구다. 옆의 ndhmd4tex 가 0.38.0 보다 옛 판이면 <code>:::{for}</code>/<code>:::{if}</code> 를 풀지 못하고 경고한다.</p>
 <h2 id="external-0124">external (0.1.24)<a class="anchor" href="#external-0124" aria-label="링크">#</a></h2>
@@ -171,7 +178,7 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <li>문서 중간의 다단: <code>:::{multicols raw="{2}"}</code> … <code>:::</code> (ndhmd4tex 의 <code>\begin{multicols}{2}</code> 와 같은 원고). Typst 의 columns 는 단 높이의 균형을 맞추지 않으므로 한 단 폭으로 잰 높이를 단 수로 나누고 두 줄 여유를 더해 높이로 준다(단 길이가 두 줄 안팎 다를 수 있다). 위아래 간격은 <code>\multicolsep</code> 처럼 12pt.</li>
 <li><code>dblfloat</code>(LaTeX 의 <code>figure*</code>, <code>table*</code>): 그림 <code>!설명 (그림){dblfloat}</code>, 환경 <code>:::{figure dblfloat …}</code> 또는 <code>:::{figure* …}</code>, 표 <code>:::{table* …}</code>. 2단 문서에서는 두 단에 걸쳐 쪽 위에 띄우고(<code>#dblfloat[…]</code>), 1단 문서에서는 평범한 float 로 둔다. <code>dblfloat</code> 키를 읽으려면 ndhmd4tex 0.30.0 이상이 필요하다(이전 판은 이 키를 무시한다). wrap 그림이나 대체텍스트·캡션이 없는 그림·표에는 쓰이지 않고 경고한다.</li>
 <li>아직 없음: 단 사이 세로선(<code>\columnseprule</code>).</li>
-<li>변경 내역은 ndhmd2typst 변경 이력 (ndhmd2typst-changelog.html).</li>
+<li>변경 내역은 <a href="./ndhmd2typst-changelog.html">ndhmd2typst 변경 이력</a>.</li>
 <li>각주 <code>{markonly}</code> / <code>{textonly}</code>(ndhmd4tex 0.31.0 이상): LaTeX 의 <code>\footnotemark</code>/<code>\footnotetext</code> 짝이다. Typst 의 footnote 는 설명 목록의 용어 칸 같은 곳에서도 본문이 살아 있으므로, <code>markonly</code> 자리에서 번호와 본문을 함께 내고 <code>textonly</code> 는 아무것도 내지 않는다(각주가 두 번 나오지 않는다). <code>{textonly, opt=1}</code> 처럼 옵션이 붙어도 같다.</li>
 <li><code>toplevel: chapter</code>(report/book 꼴): <code>#</code> 이 장이 된다. <code>_style.typ</code> 에 <code>chapters: true</code> 가 적히고, 장 제목은 새 쪽에서 "제 N 장"/"Chapter N"(<code>\huge</code>) 줄과 제목(<code>\Huge</code>)으로 나온다(위 50pt, 아래 40pt). 절 이하는 한 단계씩 내려 article 의 장·절 값으로 조판한다. 그림·표·수식·정리 번호는 <code>1.1</code> 처럼 장 번호가 앞에 붙고 장마다 0 으로 돌아간다. <code>\maketitle</code> 은 제목 쪽을 따로 만들고 다음 쪽을 1쪽으로 센다. 차례는 장을 굵게, 절을 1.5em 안쪽으로 둔다.</li>
 <li><code>toplevel: part</code>: <code>#</code> 이 부(<code>제 I 부</code>/<code>Part I</code>, 쪽 가운데)가 되고 <code>##</code> 이 장이다. 부는 차례에 오르지만 장 번호를 세지 않는다.</li>
