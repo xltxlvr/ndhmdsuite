@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0129-2027-01-01">0.1.29 (2027-01-01)</a></li>
 <li><a href="#0128-2027-01-01">0.1.28 (2027-01-01)</a></li>
 <li><a href="#0127-2027-01-01">0.1.27 (2027-01-01)</a></li>
 <li><a href="#0126-2027-01-01">0.1.26 (2027-01-01)</a></li>
@@ -67,6 +68,12 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0129-2027-01-01">0.1.29 (2027-01-01)<a class="anchor" href="#0129-2027-01-01" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.39.0 의 표 파일 반복(<code>:::{for s in 명단.xlsx}</code>, <code>!시트</code>, <code>.csv</code> <code>.tsv</code>, <code>where 조건</code>, <code>{{=s.열}}</code> <code>{{=s.#}}</code>)을 검토했다. 풀이가 모두 <code>expand_flow</code> 안에서 끝나므로 변환기 코드는 고칠 것이 없었고, 그대로 따라간다. ndhmd4tex 가 0.39.0 보다 옛 판이면 표 파일 반복이 있을 때 까닭을 알리는 경고를 낸다.</li>
+<li>확인(ndhmd4tex 0.39.0): xlsx 의 행 반복, <code>where 학년=1</code>, 시트 지정, cp949 csv, 반복 안의 <code>:::{if s.학년=2}</code> 가 풀려 PDF 가 나온다. 없는 열은 "있는 열: …" 오류로 멈춘다. 기존 샘플 4개의 <code>.typ</code> 이 그대로다. 0.38.3 에서는 xlsx 를 텍스트로 읽으려다 멈춘다.</li>
+<li>참고: 0.39.0 은 환경 속성 <code>name=</code> 을 환경 이름으로 예약해 버린다고 경고한다. ndhmd2typst 는 <code>name</code> 도 다른 속성처럼 넘기므로 Typst 함수 쪽에서는 쓸 수 있지만, 세 출력의 동작을 맞추려면 다른 이름을 권한다.</li>
+</ul>
 <h2 id="0128-2027-01-01">0.1.28 (2027-01-01)<a class="anchor" href="#0128-2027-01-01" aria-label="링크">#</a></h2>
 <ul>
 <li>원고 폴더에 남은 옛 <code>ndhmd.typ</code> 를 새 변환기가 계속 쓰던 문제를 고쳤다. README 는 "매번 덮어쓴다"고 했으나 실제로는 원고 폴더의 사본을 먼저 찾아 쓰기 때문에 한 번 생긴 사본이 갱신되지 않았다. 이제 변환기가 놓는 사본 끝에 내용 해시가 든 표식(<code>@ndhmd2typst-managed</code>)을 붙이고, 표식이 맞는(고치지 않은) 사본은 새 판으로 바꾼다. 고친 파일과 표식 없는 파일(<code>--init-setup</code> 으로 꺼낸 것, 0.1.27 이전 사본)은 사용자 파일로 보아 보존하고, 표식 없는 파일의 <code>ndhmd-typ-version</code> 이 내장본과 다르면 알림을 낸다. 0.1.27 이전에 생긴 사본은 표식이 없어 한 번은 지워야 한다.</li>

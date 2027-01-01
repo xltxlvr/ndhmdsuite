@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.28 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.29 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -55,9 +55,9 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.28 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.29 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0128-시제품">ndhmd2typst 0.1.28 (시제품)<a class="anchor" href="#ndhmd2typst-0128-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0129-시제품">ndhmd2typst 0.1.29 (시제품)<a class="anchor" href="#ndhmd2typst-0129-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -129,6 +129,7 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <p><code>:::{환경 title="…" author="…" price=1200}</code> 의 속성을 모두 그 환경의 Typst 함수에 이름 붙은 인자로 넘긴다. <code>title</code> 은 종전처럼 내용(<code>title: [..]</code>)이고 나머지는 문자열이다(<code>author: "…", price: "1200"</code>). 그래서 <code>_style.typ</code> 에서 <code>#let env-book(title: none, author: none, price: none, body) = …</code> 처럼 정의하면 속성이 그대로 들어오고 우회 블록이 필요 없다. LaTeX 쪽은 템플릿, HTML 은 <code>data-*</code> 로 받는 것과 같은 뜻이다. 조판 전용 속성(<code>raw</code> <code>place</code> <code>align</code> <code>widest</code> <code>label</code> <code>caption</code> <code>dblfloat</code>)은 넘기지 않는다. 속성 이름은 Typst 식별자여야 한다. 인자를 받지 않는 함수에 넘기면 Typst 가 "unexpected argument" 로 알려 주므로 정의에 <code>..extra</code> 를 두면 된다. 내장 환경(<code>env-quote</code> 등)은 새 ndhmd.typ 에서 <code>..extra</code> 를 받는다. 작업 폴더에 예전 ndhmd.typ 가 남아 있으면 내장 환경에는 속성을 넘기지 않고 경고한다(파일을 지우고 다시 변환).</p>
 <h2 id="조건반복태그-포함-0125">조건·반복·태그 포함 (0.1.25)<a class="anchor" href="#조건반복태그-포함-0125" aria-label="링크">#</a></h2>
 <p>ndhmd4tex 0.38.0 의 <code>:::{if 이름=값}</code>, <code>:::{ifnot …}</code>, <code>:::{for 변수 in 값목록}</code>, <code>{{파일#태그}}</code>(파일의 일부만 포함)를 ndhmd4tex·ndhmd2html 과 같은 규칙으로 푼다. 값은 front matter 의 <code>define:</code> 이나 <code>--define 이름=값</code> 으로 주고(여러 번 가능, 명령줄이 우선) <code>{{=이름}}</code> 으로도 쓴다. 태그 목록을 보거나 표지를 다는 <code>--list-tags</code> <code>--autotag</code> 는 ndhmd4tex 쪽 도구다. 옆의 ndhmd4tex 가 0.38.0 보다 옛 판이면 <code>:::{for}</code>/<code>:::{if}</code> 를 풀지 못하고 경고한다.</p>
+<p>표 파일 반복(ndhmd4tex 0.39.0 이상): <code>:::{for s in 명단.xlsx}</code>(<code>명단.xlsx!시트</code>, <code>.csv</code>, <code>.tsv</code> 도 된다)는 첫 행을 머리글로 삼아 행마다 본문을 되풀이하고, <code>{{=s.이름}}</code> 처럼 열 값을, <code>{{=s.#}}</code> 로 행 번호를 쓴다. <code>where 학년=1</code> 로 행을 거를 수 있고 반복 안에서 <code>:::{if s.학년=2}</code> 도 쓴다. 풀이는 ndhmd4tex 가 하므로 ndhmd2typst 가 따로 하는 일은 없다. xlsx 는 openpyxl 이 있어야 한다.</p>
 <h2 id="external-0124">external (0.1.24)<a class="anchor" href="#external-0124" aria-label="링크">#</a></h2>
 <p>mapping 의 <code>external:</code> 에 등록한 도구를 부르는 <code>```external</code> 블록을 ndhmd4tex·ndhmd2html 과 같은 규칙과 같은 캐시(<code>_external/</code>)로 푼다. 실행하려면 <code>--external</code> 을 준다(결과가 캐시에 이미 있으면 없어도 된다).</p>
 <ul>

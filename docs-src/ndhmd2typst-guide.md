@@ -1,4 +1,4 @@
-# ndhmd2typst 0.1.28 (시제품)
+# ndhmd2typst 0.1.29 (시제품)
 
 ndhmd 원고를 Typst 로 바꾼다. `ndhmd2typst.py` 와 `ndhmd.typ` 를 `ndhmd4tex.py` 가 있는 폴더(저장소의 `script/`)에 둔다.
 
@@ -74,6 +74,8 @@ ndhmd 원고를 Typst 로 바꾼다. `ndhmd2typst.py` 와 `ndhmd.typ` 를 `ndhmd
 
 ndhmd4tex 0.38.0 의 `:::{if 이름=값}`, `:::{ifnot …}`, `:::{for 변수 in 값목록}`, `{{파일#태그}}`(파일의 일부만 포함)를 ndhmd4tex·ndhmd2html 과 같은 규칙으로 푼다. 값은 front matter 의 `define:` 이나 `--define 이름=값` 으로 주고(여러 번 가능, 명령줄이 우선) `{{=이름}}` 으로도 쓴다. 태그 목록을 보거나 표지를 다는 `--list-tags` `--autotag` 는 ndhmd4tex 쪽 도구다. 옆의 ndhmd4tex 가 0.38.0 보다 옛 판이면 `:::{for}`/`:::{if}` 를 풀지 못하고 경고한다.
 
+표 파일 반복(ndhmd4tex 0.39.0 이상): `:::{for s in 명단.xlsx}`(`명단.xlsx!시트`, `.csv`, `.tsv` 도 된다)는 첫 행을 머리글로 삼아 행마다 본문을 되풀이하고, `{{=s.이름}}` 처럼 열 값을, `{{=s.#}}` 로 행 번호를 쓴다. `where 학년=1` 로 행을 거를 수 있고 반복 안에서 `:::{if s.학년=2}` 도 쓴다. 풀이는 ndhmd4tex 가 하므로 ndhmd2typst 가 따로 하는 일은 없다. xlsx 는 openpyxl 이 있어야 한다.
+
 ## external (0.1.24)
 
 mapping 의 `external:` 에 등록한 도구를 부르는 ```` ```external ```` 블록을 ndhmd4tex·ndhmd2html 과 같은 규칙과 같은 캐시(`_external/`)로 푼다. 실행하려면 `--external` 을 준다(결과가 캐시에 이미 있으면 없어도 된다).
@@ -127,7 +129,7 @@ mapping 의 `external:` 에 등록한 도구를 부르는 ```` ```external ```` 
 - 문서 중간의 다단: `:::{multicols raw="{2}"}` … `:::` (ndhmd4tex 의 `\begin{multicols}{2}` 와 같은 원고). Typst 의 columns 는 단 높이의 균형을 맞추지 않으므로 한 단 폭으로 잰 높이를 단 수로 나누고 두 줄 여유를 더해 높이로 준다(단 길이가 두 줄 안팎 다를 수 있다). 위아래 간격은 `\multicolsep` 처럼 12pt.
 - `dblfloat`(LaTeX 의 `figure*`, `table*`): 그림 `![설명](그림){dblfloat}`, 환경 `:::{figure dblfloat …}` 또는 `:::{figure* …}`, 표 `:::{table* …}`. 2단 문서에서는 두 단에 걸쳐 쪽 위에 띄우고(`#dblfloat[…]`), 1단 문서에서는 평범한 float 로 둔다. `dblfloat` 키를 읽으려면 ndhmd4tex 0.30.0 이상이 필요하다(이전 판은 이 키를 무시한다). wrap 그림이나 대체텍스트·캡션이 없는 그림·표에는 쓰이지 않고 경고한다.
 - 아직 없음: 단 사이 세로선(`\columnseprule`).
-- 변경 내역은 [ndhmd2typst 변경 이력](ndhmd2typst-changelog.html).
+- 변경 내역은 `CHANGELOG.md`.
 - 각주 `{markonly}` / `{textonly}`(ndhmd4tex 0.31.0 이상): LaTeX 의 `\footnotemark`/`\footnotetext` 짝이다. Typst 의 footnote 는 설명 목록의 용어 칸 같은 곳에서도 본문이 살아 있으므로, `markonly` 자리에서 번호와 본문을 함께 내고 `textonly` 는 아무것도 내지 않는다(각주가 두 번 나오지 않는다). `{textonly, opt=1}` 처럼 옵션이 붙어도 같다.
 - `toplevel: chapter`(report/book 꼴): `#` 이 장이 된다. `_style.typ` 에 `chapters: true` 가 적히고, 장 제목은 새 쪽에서 "제 N 장"/"Chapter N"(`\huge`) 줄과 제목(`\Huge`)으로 나온다(위 50pt, 아래 40pt). 절 이하는 한 단계씩 내려 article 의 장·절 값으로 조판한다. 그림·표·수식·정리 번호는 `1.1` 처럼 장 번호가 앞에 붙고 장마다 0 으로 돌아간다. `\maketitle` 은 제목 쪽을 따로 만들고 다음 쪽을 1쪽으로 센다. 차례는 장을 굵게, 절을 1.5em 안쪽으로 둔다.
 - `toplevel: part`: `#` 이 부(`제 I 부`/`Part I`, 쪽 가운데)가 되고 `##` 이 장이다. 부는 차례에 오르지만 장 번호를 세지 않는다.

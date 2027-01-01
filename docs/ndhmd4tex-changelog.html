@@ -29,6 +29,8 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#ndhmd4tex-0391">ndhmd4tex 0.39.1</a></li>
+<li><a href="#ndhmd4tex-0390--ndhmd2html-0172">ndhmd4tex 0.39.0 / ndhmd2html 0.17.2</a></li>
 <li><a href="#ndhmd4tex-0385">ndhmd4tex 0.38.5</a></li>
 <li><a href="#ndhmd4tex-0384">ndhmd4tex 0.38.4</a></li>
 <li><a href="#ndhmd4tex-0383--ndhmd2html-0171">ndhmd4tex 0.38.3 / ndhmd2html 0.17.1</a></li>
@@ -231,6 +233,15 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd4tex-변경-이력">ndhmd4tex 변경 이력<a class="anchor" href="#ndhmd4tex-변경-이력" aria-label="링크">#</a></h1>
+<h2 id="ndhmd4tex-0391">ndhmd4tex 0.39.1<a class="anchor" href="#ndhmd4tex-0391" aria-label="링크">#</a></h2>
+<ul>
+<li><code>:::{if …}</code> 조건에 <strong>대소 비교</strong> <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code> <code>&gt;=</code> (이어 쓰기 가능: <code>20&lt;=샘플.나이&lt;=30</code>). 수는 수끼리, <code>t200</code> 같은 라벨(ASCII 글자 + 숫자)은 같은 머리글자끼리 번호로, 그 밖은 글 사전순으로 견준다. 종류가 다르면 오류, 빈 값이 끼면 거짓.</li>
+</ul>
+<h2 id="ndhmd4tex-0390--ndhmd2html-0172">ndhmd4tex 0.39.0 / ndhmd2html 0.17.2<a class="anchor" href="#ndhmd4tex-0390--ndhmd2html-0172" aria-label="링크">#</a></h2>
+<ul>
+<li><strong><code>:::{for 변수 in 표파일}</code></strong>: <code>.csv</code> <code>.tsv</code> <code>.xlsx</code> 의 행을 돈다. 열은 <code>{{=r.머리글}}</code>, 행 번호는 <code>{{=r.#}}</code>, 조건은 <code>:::{if r.구분=VIP}</code>, 태그 자리는 <code>{{a.md#=r.태그}}</code>. <code>where 열=값</code> 으로 행을 거르고, <code>명단.xlsx!시트</code> 로 시트를 고른다. CSV 는 구분자 자동 판별, UTF-8(BOM) 또는 CP949. xlsx 는 <code>openpyxl</code> 이 있어야 하며 수식은 저장된 계산 결과를 읽고(없으면 경고), 날짜는 ISO 로 넘긴다.</li>
+<li>없는 열·시트는 있는 것을 알려 주는 오류다.</li>
+</ul>
 <h2 id="ndhmd4tex-0385">ndhmd4tex 0.38.5<a class="anchor" href="#ndhmd4tex-0385" aria-label="링크">#</a></h2>
 <ul>
 <li><code>:::{환경 name="…"}</code> 처럼 속성 이름을 <code>name</code> 으로 주면, 템플릿의 <code>%(name)s</code> 가 환경 이름으로 고정되어 있어 값이 조용히 버려지던 것을 <strong>경고</strong>한다(환경마다 한 번). 가이드에 <code>name</code> 도 <code>raw</code> 처럼 예약어임을 적었다.</li>
