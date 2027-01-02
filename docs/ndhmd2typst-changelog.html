@@ -29,6 +29,7 @@
     <button class="side-toggle" id="sideToggle" type="button">목차</button>
     <nav class="toc" aria-label="목차">
 <ul class="toc-list">
+<li><a href="#0130-2027-01-02">0.1.30 (2027-01-02)</a></li>
 <li><a href="#0129-2027-01-01">0.1.29 (2027-01-01)</a></li>
 <li><a href="#0128-2027-01-01">0.1.28 (2027-01-01)</a></li>
 <li><a href="#0127-2027-01-01">0.1.27 (2027-01-01)</a></li>
@@ -68,6 +69,12 @@
       <p class="doc-sub">최신 항목이 위에 있습니다</p>
     </div>
 <h1 id="ndhmd2typst-변경-내역">ndhmd2typst 변경 내역<a class="anchor" href="#ndhmd2typst-변경-내역" aria-label="링크">#</a></h1>
+<h2 id="0130-2027-01-02">0.1.30 (2027-01-02)<a class="anchor" href="#0130-2027-01-02" aria-label="링크">#</a></h2>
+<ul>
+<li>ndhmd4tex 0.40.0 의 표 모양(mapping <code>tablestyle:</code>, 표 속성 <code>style=booktabs|plain|modern[+색]</code>)을 받는다. 표는 <code>#ndhmd-table(style:, color:, header:, rows:, …)</code> 로 나가고 <code>ndhmd.typ</code> 가 모양을 그린다(booktabs: 위·아래·머리글 아래 선, plain: 모든 선, modern: 머리글 색 바탕과 줄무늬). grid 표의 머리글 행은 <code>table.header</code> 로 묶는다. <strong>기본 모양이 Typst 기본(모든 선)에서 booktabs 로 바뀐다.</strong></li>
+<li>표 모양 읽기는 ndhmd4tex 의 <code>_table_style</code> 을 쓰지 않고 같은 규칙으로 따로 구현했다. 0.40.0 의 그 함수는 "modern 이 아닌 모양에 색을 준" 경우에 경고를 내다 <code>TypeError</code> 로 멈춘다(<code>_style_warn</code> 에 <code>file=</code> 인자를 잘못 넘김).</li>
+<li>확인: 파이프 표와 grid 표, 캡션·라벨 붙은 표, 표 속성이 mapping 보다 앞서는 것, 잘못된 모양·색 경고가 PDF 까지 나온다. 기존 샘플 4개의 <code>.typ</code> 이 그대로다(표 없음).</li>
+</ul>
 <h2 id="0129-2027-01-01">0.1.29 (2027-01-01)<a class="anchor" href="#0129-2027-01-01" aria-label="링크">#</a></h2>
 <ul>
 <li>ndhmd4tex 0.39.0 의 표 파일 반복(<code>:::{for s in 명단.xlsx}</code>, <code>!시트</code>, <code>.csv</code> <code>.tsv</code>, <code>where 조건</code>, <code>{{=s.열}}</code> <code>{{=s.#}}</code>)을 검토했다. 풀이가 모두 <code>expand_flow</code> 안에서 끝나므로 변환기 코드는 고칠 것이 없었고, 그대로 따라간다. ndhmd4tex 가 0.39.0 보다 옛 판이면 표 파일 반복이 있을 때 까닭을 알리는 경고를 낸다.</li>

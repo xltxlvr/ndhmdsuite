@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd4tex 방언 사양서 — ndhmdSuite</title>
-<meta name="description" content="ndhmd4tex 0.39.1 기준 · ndhmarkdown 문법 전체">
+<meta name="description" content="ndhmd4tex 0.40.1 기준 · ndhmarkdown 문법 전체">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -131,7 +131,7 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd4tex 방언 사양서</h1>
-      <p class="doc-sub">ndhmd4tex 0.39.1 기준 · ndhmarkdown 문법 전체</p>
+      <p class="doc-sub">ndhmd4tex 0.40.1 기준 · ndhmarkdown 문법 전체</p>
     </div>
 
 <p>이 문서는 <code>ndhmd4tex.py</code>가 인식하는 markdown → LaTeX 변환 문법을 정리한 참조 가이드다. 표준 Pandoc markdown과 여러 지점에서 다르므로, 특히 <strong>따옴표</strong>, <strong>리스트 이어쓰기</strong>, <strong>설명 리스트(<code>::</code>)</strong>, <strong>커스텀 환경(<code>:::</code>)</strong> 부분은 꼭 확인하고 쓰는 것이 좋다.</p>
@@ -1517,8 +1517,19 @@ mdash: '\ndhmdash{}'                  # 자체 매크로(preamble에 정의 필�
 <li>첫 줄=헤더, 둘째 줄=정렬 구분선(<code>:---</code>, <code>:---:</code>, <code>---:</code>, <code>---</code>), 그 다음이 본문 행. <code>\begin{tblr}{정렬}...\end{tblr}</code> (booktabs 스타일 <code>\toprule</code> / <code>\midrule</code> / <code>\bottomrule</code> 사용, <code>tabularray</code> 패키지 필요)로 변환된다.</li>
 <li>열 개수는 <strong>헤더 행의 열 개수</strong>로 고정되며, 본문 행이 모자라면 빈 칸으로 채우고 넘치면 잘린다.</li>
 <li><strong>긴 셀은 자동으로 줄바꿈된다.</strong> 표의 추정 폭이 줄 폭을 넘을 것 같으면 폭이 큰 열(대략 한글 8자 이상)만 <code>l/c/r</code> 대신 tabularray의 <code>X[l]</code>/<code>X[c]</code>/ <code>X[r]</code>(폭 비율을 <code>co=</code>로 준다)로 바꿔서 그 열 안에서 줄바꿈되게 한다. 추정 폭은 한글·CJK 한 글자를 2, 그 밖을 1로 세는 근사값이고, 이 값이 기준 <code>tablewrap</code>(기본 70 ≈ 한글 35자) 이하인 표는 <strong>전혀 바뀌지 않는다.</strong> <code>X</code> 열이 하나라도 있으면 tabularray가 표를 줄 폭 전체로 늘리기 때문에, 넘칠 것 같은 표에만 적용하는 것이다. 폭이 큰 열이 없는데 짧은 열만 많아 넘치는 표는 이 규칙으로 해결되지 않는다(raw <code>tblr</code>로 직접 짠다). <code>tablewrap</code>은 <strong>mapping 키</strong>다(front matter가 아니다): <code>mapping.yaml</code> 또는 <code>mappingrule:</code>에서 <code>tablewrap: 60</code>처럼 바꾸고, <code>0</code>/<code>false</code>면 끈다. 이 규칙은 파이프 표에만 적용되며 raw <code>tblr</code>/<code>tabular</code>는 건드리지 않는다.</li>
-<li><strong>표 속성 줄 — 쪽나눔 표(<code>longtblr</code>).</strong> 마지막 행 <strong>바로 다음 줄</strong>(빈 줄 없이)에 <code>{…}</code>만 쓴 줄을 두면 그 표의 속성이 된다.</li>
+<li><strong>표의 괘선 모양 (<code>tablestyle</code>, 0.40.0).</strong> 표 모양은 셋 중에서 고르기만 한다.</li>
 </ul>
+<div class="tablewrap"><table>
+<thead>
+<tr><th>값</th><th>모양</th></tr>
+</thead>
+<tbody>
+<tr><td><code>booktabs</code> (기본)</td><td><code>\toprule</code> <code>\midrule</code> <code>\bottomrule</code> 세 줄</td></tr>
+<tr><td><code>plain</code></td><td>모든 가로선과 세로선(<code>hlines,vlines</code>)</td></tr>
+<tr><td><code>modern</code></td><td>머리글 배경색과 본문 줄무늬, 위아래 굵은 줄</td></tr>
+</tbody>
+</table></div>
+<p><code>modern</code> 은 뒤에 <code>+색</code>을 붙여 색을 고른다: <code>modern+azure</code>. 색 이름은 ninecolors 의 <code>red orange yellow lime green teal cyan azure blue violet magenta rose gray</code> 이고 (안 주면 <code>cyan</code>), <code>azure</code> 라면 <code>azure4</code>(머리글)·<code>azure8!20</code>(줄무늬)로 나간다. 기본 헤더(<code>ndhmd-default.nmd</code>)가 <code>ninecolors</code> 를 불러 오므로 따로 넣지 않아도 된다. 자기 헤더를 쓰는 문서는 preamble 에서 <code>\usepackage{ninecolors}</code> 를 직접 불러야 한다. 문서 전체는 <code>mappingrule:</code> 에서 <code>tablestyle: modern+azure</code> 로, 표 하나는 속성 줄의 <code>style=plain</code> 으로 고른다(속성이 우선). 괘선 모양을 더 꾸미는 문법은 두지 않는다 — 다른 모양이 필요하면 raw <code>tblr</code> 로 직접 쓴다. <code>plain</code>·<code>modern</code> 에서는 <code>\cmidrule</code> (grid 표 머리글의 부분 구분선)과 바닥글 구분선이 나가지 않는다. ndhmd2html 은 <code>&lt;table class="tbl-plain|tbl-modern"&gt;</code> 로 비슷하게 꾸민다(색은 대략값). - <strong>표 속성 줄 — 쪽나눔 표(<code>longtblr</code>).</strong> 마지막 행 <strong>바로 다음 줄</strong>(빈 줄 없이)에 <code>{…}</code>만 쓴 줄을 두면 그 표의 속성이 된다.</p>
 <pre><code class="language-markdown">| 구분 | 두보 | 이하 |
 |:---:|:---:|:---:|
 | … | … | … |

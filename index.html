@@ -213,7 +213,7 @@
 
 <main id="top">
   <div class="wrap hero">
-    <span class="eyebrow">Version 5.14 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
+    <span class="eyebrow">Version 5.15 · Windows · macOS</span><a class="badge" href="https://github.com/xltxlvr/ndhmd4tex/blob/main/guide/ndhmd4tex_cheatsheet.pdf" target="_blank" rel="noopener">📄 <span data-l="ko">치트시트</span><span data-l="en">Cheatsheet</span> (PDF)</a>
     <div class="herohead">
       <img src="assets/icon-192.png" alt="ndhmdSuite icon" width="88" height="88">
       <h1>ndhmdSuite</h1>
@@ -615,9 +615,9 @@ $$
       </p>
       <div class="vers">
         <div class="ver"><b>ndhmdwriter</b><span class="n">0.21.21</span></div>
-        <div class="ver"><b>ndhmd4tex</b><span class="n">0.39.1</span></div>
-        <div class="ver"><b>ndhmd2html</b><span class="n">0.17.2</span></div>
-        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.29</span></div>
+        <div class="ver"><b>ndhmd4tex</b><span class="n">0.40.1</span></div>
+        <div class="ver"><b>ndhmd2html</b><span class="n">0.18.0</span></div>
+        <div class="ver"><b>ndhmd2typst</b><span class="n">0.1.30</span></div>
         <div class="ver"><b>ndhmdsync</b><span class="n">0.5.6</span></div>
         <div class="ver"><b>hwpx2ndhmd</b><span class="n">0.1.0</span></div>
         <div class="ver"><b>ksruncltex</b><span class="n">rev8</span></div>
@@ -636,11 +636,11 @@ $$
         <div class="box log">
           <h3>ndhmd4tex · ndhmd2html · ndhmd2typst</h3>
           <ul>
+            <li><i>0.40.1</i><span><span data-l="ko">표 모양 <code>tablestyle</code> 추가: <code>booktabs</code>(기본)·<code>plain</code>·<code>modern+색</code>. 표마다 <code>style=</code>로도 지정 (ndhmd2html 0.18.0, 0.40.0–0.40.1)</span><span data-l="en">new table styles with <code>tablestyle</code>: <code>booktabs</code> (default), <code>plain</code> and <code>modern+colour</code>, also per table with <code>style=</code> (ndhmd2html 0.18.0, 0.40.0–0.40.1)</span></span></li>
+            <li><i>ndhmd2typst 0.1.30</i><span><span data-l="ko">같은 표 모양 지원. <b>Typst 출력의 기본 표 모양이 모든 선에서 <code>booktabs</code>로 바뀜</b></span><span data-l="en">supports the same table styles; <b>the default table look in Typst output changes from all rules to <code>booktabs</code></b></span></span></li>
             <li><i>0.39.1</i><span><span data-l="ko"><code>:::{for}</code>가 표 파일(<code>.csv</code>·<code>.tsv</code>·<code>.xlsx</code>)의 행을 돌 수 있게 됨(<code>where</code>로 행 거르기). <code>:::{if}</code>에 대소 비교 추가 (ndhmd2html 0.17.2, 0.39.0–0.39.1)</span><span data-l="en"><code>:::{for}</code> can now loop over the rows of a <code>.csv</code>, <code>.tsv</code> or <code>.xlsx</code> file (with <code>where</code> filtering); <code>:::{if}</code> gains ordering comparisons (ndhmd2html 0.17.2, 0.39.0–0.39.1)</span></span></li>
             <li><i>ndhmd2typst 0.1.29</i><span><span data-l="ko">표 파일 반복을 ndhmd4tex과 같은 방식으로 처리</span><span data-l="en">loops over table files work as in ndhmd4tex</span></span></li>
             <li><i>0.38.5</i><span><span data-l="ko"><code>external</code> 도구의 <code>deps</code>에 xlsx 같은 이진 파일을 넣을 수 있게 고침. 환경 속성 <code>name=</code>은 버려지므로 경고 (0.38.4–0.38.5)</span><span data-l="en">binary files such as xlsx now work in an <code>external</code> tool's <code>deps</code>; a warning for the reserved <code>name=</code> environment attribute (0.38.4–0.38.5)</span></span></li>
-            <li><i>ndhmd2typst 0.1.28</i><span><span data-l="ko">환경의 속성을 Typst 함수 인자로 모두 전달. 고치지 않은 <code>ndhmd.typ</code>은 새 판으로 자동 갱신 (0.1.27–0.1.28)</span><span data-l="en">all environment attributes are passed to the Typst functions; an unmodified <code>ndhmd.typ</code> is now updated automatically (0.1.27–0.1.28)</span></span></li>
-            <li><i>0.38.3</i><span><span data-l="ko">오류 수정: 옵션이 붙은 코드 펜스(<code>```python title="a.py"</code> 등)가 글자로 찍히거나, 그 뒤의 <code>{{포함}}</code>이 풀리지 않던 문제 (ndhmd2html 0.17.1, 0.38.2–0.38.3)</span><span data-l="en">bug fix: code fences with options (e.g. <code>```python title="a.py"</code>) were printed as text, and <code>{{include}}</code> lines after them were not expanded (ndhmd2html 0.17.1, 0.38.2–0.38.3)</span></span></li>
           </ul>
         </div>
       </div>
@@ -650,7 +650,7 @@ $$
 
 <footer>
   <div class="wrap">
-    <span>ndhmdSuite 5.14 · Publisher: ndhmd</span>
+    <span>ndhmdSuite 5.15 · Publisher: ndhmd</span>
     <span>
       <a href="https://github.com/xltxlvr/ndhmdwriter" target="_blank" rel="noopener">ndhmdwriter</a> ·
       <a href="https://github.com/xltxlvr/ndhmd4tex" target="_blank" rel="noopener">ndhmd4tex</a> ·

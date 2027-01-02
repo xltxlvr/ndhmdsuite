@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ndhmd2typst 사용법 — ndhmdSuite</title>
-<meta name="description" content="ndhmd2typst 0.1.29 (시제품) · ndhmd 원고를 Typst 로">
+<meta name="description" content="ndhmd2typst 0.1.30 (시제품) · ndhmd 원고를 Typst 로">
 <link rel="icon" href="../assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
@@ -36,6 +36,7 @@
 <li><details><summary><a href="#되는-것">되는 것</a></summary><ul>
 <li><a href="#ndhmdtyp-의-갱신-0128">ndhmd.typ 의 갱신 (0.1.28)</a></li>
 </ul></details></li>
+<li><a href="#표-모양-0130">표 모양 (0.1.30)</a></li>
 <li><a href="#환경-속성-넘기기-0127">환경 속성 넘기기 (0.1.27)</a></li>
 <li><a href="#조건반복태그-포함-0125">조건·반복·태그 포함 (0.1.25)</a></li>
 <li><a href="#external-0124">external (0.1.24)</a></li>
@@ -55,9 +56,9 @@
   <main class="doc">
     <div class="doc-head">
       <h1 class="doc-title">ndhmd2typst 사용법</h1>
-      <p class="doc-sub">ndhmd2typst 0.1.29 (시제품) · ndhmd 원고를 Typst 로</p>
+      <p class="doc-sub">ndhmd2typst 0.1.30 (시제품) · ndhmd 원고를 Typst 로</p>
     </div>
-<h1 id="ndhmd2typst-0129-시제품">ndhmd2typst 0.1.29 (시제품)<a class="anchor" href="#ndhmd2typst-0129-시제품" aria-label="링크">#</a></h1>
+<h1 id="ndhmd2typst-0130-시제품">ndhmd2typst 0.1.30 (시제품)<a class="anchor" href="#ndhmd2typst-0130-시제품" aria-label="링크">#</a></h1>
 <p>ndhmd 원고를 Typst 로 바꾼다. <code>ndhmd2typst.py</code> 와 <code>ndhmd.typ</code> 를 <code>ndhmd4tex.py</code> 가 있는 폴더(저장소의 <code>script/</code>)에 둔다.</p>
 <h2 id="실행">실행<a class="anchor" href="#실행" aria-label="링크">#</a></h2>
 <pre><code>pip install pyyaml typst
@@ -125,6 +126,31 @@ python ndhmd2typst.py 원고.md --fetch-images --pdf   # URL 그림을 _images/ 
 <p>제목·저자·날짜, 목차·그림 차례, 헤딩, 문단과 <code>||</code>, 인라인 서식·방점, 각주, 색인(<code>!</code> <code>@</code> 포함), 상호참조(<code>[#..]</code> <code>[page:..]</code> <code>[E:..]</code> 등)와 조사, 그림(참조식 <code>![][이름]</code>, URL, <code>width=</code> <code>height=</code> <code>wrap</code>), 링크(참조식 포함), 운문, pipe/grid 표, 목록, 인용문, 코드, 수식(mitex), 정리류·abstract·boxedt 환경, 설명 리스트와 긴 설명(<code>:::{description}</code>), 머릿표 목록(<code>:::{enumerate}</code>, <code>:::{itemize}</code>), <code>{{포함}}</code>, <code>external</code> 블록과 <code>{{=변수}}</code>(아래 "external"), 문헌 인용과 목록(<code>.bib</code> 파일을 <code>bibliography:</code> 로 지정하고 <code>[@키]</code> 로 인용하는 방식, 아래 "문헌 목록과 인용").</p>
 <h3 id="ndhmdtyp-의-갱신-0128">ndhmd.typ 의 갱신 (0.1.28)<a class="anchor" href="#ndhmdtyp-의-갱신-0128" aria-label="링크">#</a></h3>
 <p>변환기가 놓는 <code>ndhmd.typ</code> 끝에는 <code>// @ndhmd2typst-managed sha256=…</code> 표식이 붙는다. 변환할 때 이 표식이 내용과 맞으면(고치지 않은 사본) 새 판으로 바꾸고, 내용을 고쳤거나 표식이 없으면(<code>--init-setup</code> 으로 꺼낸 것, 예전 사본) 사용자 파일로 보아 그대로 둔다. 표식 없는 파일의 판(<code>ndhmd-typ-version</code>)이 내장본과 다르면 알림을 낸다. 낡은 사본을 새로 받으려면 그 파일을 지우고 다시 변환한다.</p>
+<h2 id="표-모양-0130">표 모양 (0.1.30)<a class="anchor" href="#표-모양-0130" aria-label="링크">#</a></h2>
+<p>표 속성 <code>{style=modern+azure}</code> 이나 mapping 의 <code>tablestyle:</code> 로 모양을 고른다(ndhmd4tex 0.40.0 과 같은 규칙: 표 속성이 mapping 보다 앞선다). 변환기는 <code>#ndhmd-table(style: "modern", color: "azure", header: 1, rows: 5, …)</code> 로 내고 그리는 일은 <code>ndhmd.typ</code> 가 한다.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>모양</th>
+<th>그림</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>booktabs</code>(기본)</td>
+<td>위·아래 굵은 선과 머리글 아래 가는 선(LaTeX 의 <code>\toprule</code> 류)</td>
+</tr>
+<tr>
+<td><code>plain</code></td>
+<td>모든 가로·세로선</td>
+</tr>
+<tr>
+<td><code>modern</code></td>
+<td>머리글 색 바탕에 흰 글씨, 본문 줄무늬. <code>modern+색</code> 으로 ninecolors 색을 고른다(기본 cyan)</td>
+</tr>
+</tbody>
+</table></div>
+<p>색은 ninecolors 의 이름만 받고 대략값이다(LaTeX 쪽 색과 똑같지는 않다). 모르는 모양이나 색은 경고하고 booktabs/cyan 으로 처리한다. 예전에는 표에 Typst 기본 모양(모든 선)이 나갔으므로 <strong>기본 모양이 바뀐다.</strong> 옛 모양을 원하면 <code>tablestyle: plain</code>. 새 <code>ndhmd.typ</code> 가 필요하다(옛것이 작업 폴더에 남아 있으면 표가 컴파일되지 않는다. 변환기가 놓은 사본은 자동으로 갱신된다).</p>
 <h2 id="환경-속성-넘기기-0127">환경 속성 넘기기 (0.1.27)<a class="anchor" href="#환경-속성-넘기기-0127" aria-label="링크">#</a></h2>
 <p><code>:::{환경 title="…" author="…" price=1200}</code> 의 속성을 모두 그 환경의 Typst 함수에 이름 붙은 인자로 넘긴다. <code>title</code> 은 종전처럼 내용(<code>title: [..]</code>)이고 나머지는 문자열이다(<code>author: "…", price: "1200"</code>). 그래서 <code>_style.typ</code> 에서 <code>#let env-book(title: none, author: none, price: none, body) = …</code> 처럼 정의하면 속성이 그대로 들어오고 우회 블록이 필요 없다. LaTeX 쪽은 템플릿, HTML 은 <code>data-*</code> 로 받는 것과 같은 뜻이다. 조판 전용 속성(<code>raw</code> <code>place</code> <code>align</code> <code>widest</code> <code>label</code> <code>caption</code> <code>dblfloat</code>)은 넘기지 않는다. 속성 이름은 Typst 식별자여야 한다. 인자를 받지 않는 함수에 넘기면 Typst 가 "unexpected argument" 로 알려 주므로 정의에 <code>..extra</code> 를 두면 된다. 내장 환경(<code>env-quote</code> 등)은 새 ndhmd.typ 에서 <code>..extra</code> 를 받는다. 작업 폴더에 예전 ndhmd.typ 가 남아 있으면 내장 환경에는 속성을 넘기지 않고 경고한다(파일을 지우고 다시 변환).</p>
 <h2 id="조건반복태그-포함-0125">조건·반복·태그 포함 (0.1.25)<a class="anchor" href="#조건반복태그-포함-0125" aria-label="링크">#</a></h2>
